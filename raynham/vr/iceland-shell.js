@@ -29,11 +29,11 @@
   document.write('<link rel="icon" href="/raynham/vr/img/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/raynham/vr/img/apple-touch-icon.png"><style>' + css + '</style><div id="icl-load"><div class="c"><b>ICELAND REFUGE</b><span id="icl-load-s">Flying in over the North Atlantic...</span><i></i></div></div>' +
     '<script src="/raynham/vr/xrhold.js?v=1" data-features=\'' + feats + '\'><\/script><script src="https://aframe.io/releases/1.5.0/aframe.min.js"><\/script>' +
     '<script>window.FP_ICELAND_SHELL_A&&FP_ICELAND_SHELL_A()<\/script><script src="/raynham/vr/locomotion.js?v=19"><\/script>' + scene +
-    '<a id="icl-home" href="/">Raynham</a><div id="icl-toast"></div><script>window.FP_ICELAND_SHELL_B&&FP_ICELAND_SHELL_B()<\/script>');
+    '<a id="icl-home" href="/raynham/">Raynham</a><div id="icl-toast"></div><script>window.FP_ICELAND_SHELL_B&&FP_ICELAND_SHELL_B()<\/script>');
 
   function fail(msg) { var d = document.getElementById('icl-load'); if (!d) return; d.className = 'fail'; d.innerHTML = '<div class="c"><b>ICELAND REFUGE</b><span></span><br><button id="icl-retry">Try again</button><button id="icl-world">Open Raynham</button></div>';
     d.querySelector('span').textContent = msg; d.querySelector('#icl-retry').onclick = function () { var u = new URL(location.href); u.searchParams.set('r', Date.now()); location.replace(u.toString()); };
-    d.querySelector('#icl-world').onclick = function () { location.assign('/'); }; }
+    d.querySelector('#icl-world').onclick = function () { location.assign('/raynham/'); }; }
   window.addEventListener('error', function (e) { if (!window.ICL_READY && e && e.message && !/ResizeObserver/.test(e.message)) console.warn('iceland shell: ' + e.message); });
 
   /* after A-Frame: the world's XR fixes (granted-session hand-off, msdf text log depth), the walk physics */
@@ -81,7 +81,7 @@
       rp.x += x - cw.x; rp.z += z - cw.z; rp.y = (y !== undefined ? y : room.ground(x, z)); if (yaw !== undefined) rig.object3D.rotation.y = THREE.MathUtils.degToRad(yaw);
       var ph = rig.components['icl-phys']; if (ph) ph.prev.copy(rp); }
     function leave(o) { var kind = (o && o.kind) || 'rocket'; var d = document.getElementById('icl-load'); if (d) { d.className = ''; d.style.opacity = 1; var s = document.getElementById('icl-load-s'); if (s) s.textContent = 'Flying home to Raynham...'; }
-      location.assign(kind === 'saucer' ? '/?spot=iceland-saucer-pad&from=iceland' : '/?spot=launchpad&from=iceland'); return Promise.resolve(true); }
+      location.assign(kind === 'saucer' ? '/raynham/?spot=iceland-saucer-pad&from=iceland' : '/raynham/?spot=launchpad&from=iceland'); return Promise.resolve(true); }
     async function mount() { if (started || !room || !sc.hasLoaded) return; started = true;
       try { var el = document.createElement('a-entity'); el.id = 'fproom-iceland'; sc.appendChild(el); if (!el.hasLoaded) await new Promise(function (r) { el.addEventListener('loaded', r, {once: true}); });
         var env = room.env || {}, s3 = sc.object3D; s3.background = new THREE.Color(env.background || 0); s3.fog = env.fog ? new THREE.Fog(env.fog[0], env.fog[1], env.fog[2]) : null;

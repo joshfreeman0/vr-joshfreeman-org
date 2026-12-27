@@ -97,6 +97,8 @@
     const hb = document.getElementById('helpbtn'); if (hb) inbox.appendChild(hb);   // Help and credits now lives in Settings > More (tab row: 4 tabs + Hide)
     const tb = document.getElementById('tabbar'); tb.querySelectorAll('.tab').forEach(t => t.remove());
     const first = tb.firstChild; TABS.forEach(([k, l]) => { const b = el('button', {class: 'tab', 'data-tab': k, type: 'button'}); b.textContent = l; tb.insertBefore(b, first); });
+    const pin = id => { const a = document.getElementById(id); if (a) tb.insertBefore(a, tb.firstChild); };
+    pin('jf-capitals-menu'); pin('jf-home-menu');
     const note = document.getElementById('note'), mkPane = k => { const p = el('div', {class: 'pane', id: 'pane-' + k}); ui.insertBefore(p, note || inbox); return p; };
     const open = (lsGet('jfvr_sec2d') || (window.innerWidth >= 900 ? 'pond' : '')).split(',');
     const pg = mkPane('go');
@@ -255,7 +257,11 @@
       mkBtn(bar, 'jfv-fpc-come', (window.FP_GUIDE && FP_GUIDE.label()) || 'Guide: call', '#ffd9a0', () => { if (window.FP_GUIDE) FP_GUIDE.toggle(); else { const a = fpc(); a && a.comeHere && a.comeHere(); } });
       mkBtn(bar, 'jfv-fpc-talk', 'Talk to the guide', '#ffd9a0', () => { const a = fpc(); a && a.listen && a.listen(); }); }
     if (!document.getElementById('jfv-title')) { const t = document.createElement('a-text'); t.id = 'jfv-title'; t.setAttribute('value', 'RAYNHAM MENU'); t.setAttribute('align', 'center');
-      t.setAttribute('color', '#FFD700'); t.setAttribute('width', 3); t.setAttribute('position', '0 1.25 0'); bar.appendChild(t); }
+      t.setAttribute('color', '#FFD700'); t.setAttribute('width', 3); t.setAttribute('position', '0 1.48 0'); bar.appendChild(t); }
+    if (!document.getElementById('jfv-home')) { const p = plane(bar, 'jfv-home', 'Home', '#C59B27', () => { location.assign('https://joshfreeman.org/'); }, 1.15, 0.26);
+      p.setAttribute('position', '-2.05 1.22 0'); }
+    if (!document.getElementById('jfv-capitals')) { const p = plane(bar, 'jfv-capitals', 'Capitals tour', '#13294B', () => { location.assign('/'); }, 1.45, 0.26);
+      const tx = p.querySelector('a-text'); if (tx) tx.setAttribute('color', '#fff'); p.setAttribute('position', '2.05 1.22 0'); }
     if (!document.getElementById('jfv-hint')) { const t = document.createElement('a-text'); t.id = 'jfv-hint'; t.setAttribute('value', 'Left stick or Y hides the menu.'); t.setAttribute('align', 'center');
       t.setAttribute('color', '#ffe9a8'); t.setAttribute('width', 2.6); bar.appendChild(t); }
     TABS.forEach(([k, l], i) => { if (!document.getElementById('jfv-tab-' + k)) { const p = plane(bar, 'jfv-tab-' + k, l, '#c9a24a', () => { tabVR = k; layoutVR(); }, 1.3, 0.32); p.dataset.vtab = k;
@@ -263,7 +269,7 @@
     SECS.forEach(([k, l], i) => { if (!document.getElementById('jfv-sec-' + k)) { const p = plane(bar, 'jfv-sec-' + k, l, '#8a7440', () => { secVR = k; layoutVR(); }, 0.88, 0.26);
       p.dataset.vsec = k; p.querySelector('a-text').setAttribute('width', 2.0); p.setAttribute('position', ((i - 2.5) * 0.93).toFixed(2) + ' 0.6 0'); } });
   }
-  const STRUCT = /^jfv-(tab-|sec-|title|hint|bg)/;
+  const STRUCT = /^jfv-(tab-|sec-|title|hint|bg|home|capitals)/;
   function layoutVR() {
     const bar = document.getElementById('vrbar'); if (!bar) return; extras(bar);
     const old = bar.querySelector(':scope > a-text:not([id])'); if (old && /3D WORLD/.test(old.getAttribute('value') || '')) old.setAttribute('visible', false);
@@ -284,7 +290,7 @@
       p.setAttribute('material', 'shader:flat;color:' + (k === curSec ? '#ffe9a8' : '#8a7440')); });
     const h = document.getElementById('jfv-hint'); if (h) { h.setAttribute('value', !list.length ? 'Nothing here yet.  Left stick or Y hides the menu.' : 'Left stick or Y hides the menu.');
       h.setAttribute('position', '0 ' + (y0 - Math.max(rows, 1) * DY + 0.1).toFixed(2) + ' 0'); }
-    const bg = ensureBg(bar), top = 1.4, bot = y0 - Math.max(rows, 1) * DY - 0.05; bg.setAttribute('height', (top - bot).toFixed(2)); bg.setAttribute('position', '0 ' + ((top + bot) / 2).toFixed(2) + ' -0.02');
+    const bg = ensureBg(bar), top = 1.64, bot = y0 - Math.max(rows, 1) * DY - 0.05; bg.setAttribute('height', (top - bot).toFixed(2)); bg.setAttribute('position', '0 ' + ((top + bot) / 2).toFixed(2) + ' -0.02');
     setTimeout(() => document.querySelectorAll('[raycaster]').forEach(r => r.components.raycaster && r.components.raycaster.refreshObjects()), 50);
   }
   function ensureBg(bar) { let b = document.getElementById('jfv-bg'); if (b) return b;

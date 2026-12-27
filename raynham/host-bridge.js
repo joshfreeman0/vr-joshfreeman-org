@@ -5,10 +5,11 @@
   'use strict';
   var API = 'https://fowlingpond.com/api';
   var WORLD = '/raynham/vr/';
-  var BLOCK = /(?:^|[/?#])(turtle|hunt\/se-ma|hunt\/sw-ma|vesta|vestals|atrium-vestae|tesseract)(?:$|[/?#=&])/i;
+  var BLOCK = /(?:^|[/?#])(turtle|hunt\/se-ma|hunt\/sw-ma|vesta|vestals|atrium-vestae)(?:$|[/?#=&])/i;
 
   function rewriteUrl(url) {
     if (!url || typeof url !== 'string') return url;
+    if (url.indexOf('/?spot=') === 0) return '/raynham/' + url;
     if (url.indexOf('/vr/') === 0) return '/raynham' + url;
     if (url.indexOf('/vr?') === 0) return '/raynham/vr/' + url.slice(3);
     if (url === '/vr' || url === '/vr/') return WORLD;
@@ -65,7 +66,7 @@
     var a = ev.target && ev.target.closest && ev.target.closest('a[href]');
     if (!a) return;
     var href = a.getAttribute('href') || '';
-    if (href.indexOf('/vr/') === 0 || href === '/vr' || href === '/vr/') {
+    if (href.indexOf('/?spot=') === 0 || href.indexOf('/vr/') === 0 || href === '/vr' || href === '/vr/') {
       a.setAttribute('href', rewriteUrl(href));
     }
   }, true);

@@ -133,9 +133,9 @@
          here (e.g. a page change that would end the VR session) ever shows up inside VR. No ids / data-w, so menutabs.js leaves them here. */
       const btn = (t, href, f, p) => { const b = el('a', {href, class: 'fpux-b' + (p ? ' p' : '')}); b.innerHTML = t; if (f) b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); f(); }); bd.appendChild(b); };
       btn('Take the 4-stop tour', '/raynham/?tour=1', () => UX.tour(), 1);
-      btn('Pond overlook', '/?spot=home', () => go('home'));
-      btn("King's Pond", '/?spot=kp-bridge', () => go('kp-bridge'));
-      btn('Restored lake overview', '/?spot=restored-lake', () => go('restored-lake'));
+      btn('Pond overlook', '/raynham/?spot=home', () => go('home'));
+      btn("King's Pond", '/raynham/?spot=kp-bridge', () => go('kp-bridge'));
+      btn('Restored lake overview', '/raynham/?spot=restored-lake', () => go('restored-lake'));
       btn('Read the Restoration Plan', '/raynham/about/');
       btn('Full plan, budget &amp; timeline', '/raynham/vr/plan/');
       pg.insertBefore(st, pg.firstChild); pg.insertBefore(top, st);

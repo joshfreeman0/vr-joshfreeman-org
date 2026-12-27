@@ -189,7 +189,7 @@ function setF(k){cur=k;[].forEach.call(chips.children,function(b){b.setAttribute
 grid.addEventListener('click',function(e){var a=e.target.closest('a.ph');if(!a)return;e.preventDefault();var id=a.dataset.id;idx=list.findIndex(function(p){return p.id===id});if(idx<0){setF('all');idx=list.findIndex(function(p){return p.id===id})}open(true)});
 var lb=document.getElementById('lb'),im=document.getElementById('lbi'),isOpen=false;
 function show(){var p=list[idx];im.src='img/'+p.id+'.webp';im.alt=p.t;document.getElementById('lbt').textContent=p.t;document.getElementById('lbd').textContent=p.d;
- document.getElementById('lbn').textContent=(idx+1)+' / '+list.length;document.getElementById('lb3').href='/?spot='+p.s;
+ document.getElementById('lbn').textContent=(idx+1)+' / '+list.length;document.getElementById('lb3').href='/raynham/?spot='+p.s;
  [1,-1].forEach(function(d){var q=list[(idx+d+list.length)%list.length];if(q){var i=new Image();i.src='img/'+q.id+'.webp'}})}
 function open(push){lb.hidden=false;lb.classList.add('on');document.body.style.overflow='hidden';isOpen=true;show();if(push){try{history.pushState({lb:1},'')}catch(e){}}}
 function close(fromPop){if(!isOpen)return;lb.classList.remove('on');lb.hidden=true;document.body.style.overflow='';isOpen=false;im.removeAttribute('src');if(!fromPop&&history.state&&history.state.lb){try{history.back()}catch(e){}}}

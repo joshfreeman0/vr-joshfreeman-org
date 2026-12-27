@@ -25,13 +25,13 @@ h2{color:#cfe3f2;font-size:19px;margin:22px 0 8px}.foot{color:var(--mute);font-s
 <h2>Route legs</h2><table id="legs"><thead><tr><th>Leg</th><th>Delta-V</th><th>Transit</th><th>Departure window</th><th>Notes</th></tr></thead><tbody></tbody></table>
 <h2>Stops</h2><table id="nodes"><thead><tr><th>Stop</th><th>Where</th><th>Distance</th><th>Radio delay</th><th>Go</th></tr></thead><tbody></tbody></table>
 <p class="foot" id="note"></p><p class="foot" id="src"></p>
-<p class="foot"><a href="/">Open Raynham</a> &middot; <a href="/raynham/">Front page</a></p>
+<p class="foot"><a href="/raynham/">Open Raynham</a> &middot; <a href="/raynham/">Front page</a></p>
 </main>
 <script>
 (async function(){
  const D = await fetch('/raynham/vr/space/network/network.json?v=2').then(r=>r.json());
  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const spotUrl = s => location.origin + '/?spot=' + encodeURIComponent(s);
+ const spotUrl = s => location.origin + '/raynham/?spot=' + encodeURIComponent(s);
  const by = {}; D.nodes.forEach(n => by[n.id] = n);
  const J = [['Moon Base','moon-base'],['Moon Base (aerial)','moon-base-air'],['Dispatch Terminal','moon-base-terminal'],['3D Network map','solar-network'],['Jupiter System','jupiter-hub'],['Saturn System','saturn-hub'],['Mars Colony','mars'],['Earth: Raynham pad','launchpad'],['Earth: Starbase','starbase'],['Whole Earth','whole-earth']];
  document.getElementById('jump').innerHTML = J.map(([l,s]) => '<a href="' + spotUrl(s) + '">' + esc(l) + '</a>').join('');

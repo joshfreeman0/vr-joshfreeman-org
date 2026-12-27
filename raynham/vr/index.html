@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<script src="/raynham/host-bridge.js?v=1"></script>
+<script src="/raynham/host-bridge.js?v=2"></script>
 <script src="/load-meter.js?v=3" data-world="raynham"></script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -20,7 +20,7 @@ document.write('<title>VR World · Josh Freeman</title><link rel="icon" href="/r
 +'<script>document.getElementById("fpm3d").onclick=function(e){e.preventDefault();try{sessionStorage.setItem("fp3d","1")}catch(x){}location.replace("/raynham/?3d=1")};<\/script><plaintext style="display:none">');
 })();</script>
 <script id="fp-iceland">/* Iceland Refuge fast path: ?spot=iceland | iceland-inside | iceland-pad opens the refuge page (vr/iceland-shell.js) without building the whole world; ?world=1 opens it inside the world */
-(function(){var q=new URLSearchParams(location.search),s=(q.get('spot')||'').toLowerCase();if(!/^iceland(-[a-z]+)?$/.test(s)||s==='iceland-saucer-pad'||q.get('world')==='1'||window.FP_MGATE)return;window.FP_ICELAND_DIRECT=s;document.write('<script src="/raynham/vr/iceland-shell.js?v=1"><\/script><plaintext style="display:none">');})();</script>
+(function(){var q=new URLSearchParams(location.search),s=(q.get('spot')||'').toLowerCase();if(!/^iceland(-[a-z]+)?$/.test(s)||s==='iceland-saucer-pad'||q.get('world')==='1'||window.FP_MGATE)return;window.FP_ICELAND_DIRECT=s;document.write('<script src="/raynham/vr/iceland-shell.js?v=2"><\/script><plaintext style="display:none">');})();</script>
 <title>VR World · Josh Freeman</title>
 <meta name="description" content="Josh Freeman's VR world: the Raynham pond restoration, Boston, MIT, other cities, and Mars. Works on Meta Quest, desktop and phone.">
 <meta property="og:type" content="website">
@@ -62,8 +62,8 @@ var pv=lite?['ortho_t_lite_p.webp?v=1','ring_mid_lite_p.webp?v=1','ring_far_lite
 pv.forEach(function(u){add(u,'image',1);});}catch(e){}})();</script>
 <script src="/raynham/vr/fx/instant.js?v=4"></script>
 <div id="fpsplash"><div class="c"><b>VR WORLD</b><span id="fpsplash-s">Building the 3D world...</span><i></i></div></div>
-<script src="/raynham/vr/fx/fpux.js?v=1"></script>
-<script src="/raynham/vr/fx/fpsearch.js?v=6" defer></script>
+<script src="/raynham/vr/fx/fpux.js?v=2"></script>
+<script src="/raynham/vr/fx/fpsearch.js?v=7" defer></script>
 <script src="/raynham/vr/xrhold.js?v=2" data-features='{"requiredFeatures":["local-floor"],"optionalFeatures":["bounded-floor"]}'></script>
 <script src="/raynham/vr/lib/aframe-1.5.0.min.js?v=1"></script>
 <script src="/raynham/vr/fx/perf.js?v=6"></script>
@@ -248,6 +248,9 @@ body{margin:0;font-family:system-ui,sans-serif}
 #load.fail button{font-size:17px;margin:10px 6px 0;padding:10px 16px;border-radius:10px;border:0;background:#FFD700;color:#111}
 #note{font-size:12px;opacity:.85;margin-top:4px}
 #tabbar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px}
+#ui #tabbar a#jf-home-menu,#ui #tabbar a#jf-capitals-menu{display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;padding:8px 12px;border-radius:8px;text-decoration:none;margin:2px;min-height:40px;box-sizing:border-box}
+#ui #tabbar a#jf-home-menu{background:#C59B27;color:#13294B}
+#ui #tabbar a#jf-capitals-menu{background:#13294B;color:#fff;border:1px solid #C59B27}
 #ui #tabbar button.tab{font-size:17px;font-weight:700;padding:10px 16px;background:#3a3320;color:#ffe9a8;border:2px solid #c9a24a;margin:2px}
 #ui #tabbar button.tab.cur{background:#FFD700;color:#111;border-color:#fff}
 #ui #tabbar button.mini{font-size:14px;padding:8px 10px;background:#333;color:#ffe9a8}
@@ -257,7 +260,7 @@ body{margin:0;font-family:system-ui,sans-serif}
 #ui .sec{display:block;font-size:13px;opacity:.85;margin:4px 6px 2px;color:#ffe9a8;text-transform:uppercase;letter-spacing:.04em}
 #ui .vsub a{color:#ffd700;text-decoration:none}
 #ui a.lnk{display:inline-block;font-size:15px;margin:3px;padding:8px 12px;border-radius:8px;color:#111;text-decoration:none}
-@media (max-width:600px){#ui #tabbar button.tab{font-size:15px;padding:9px 10px}#ui button{font-size:14px;padding:8px 10px}}
+@media (max-width:600px){#ui #tabbar button.tab{font-size:15px;padding:9px 10px}#ui button{font-size:14px;padding:8px 10px}#ui #tabbar a#jf-home-menu,#ui #tabbar a#jf-capitals-menu{font-size:14px;padding:8px 10px}}
 </style></head><body>
 <a-scene device-orientation-permission-ui="enabled: false" vr-mode-ui="enabled: true" light="defaultLightsEnabled: false" renderer="antialias: true; colorManagement: true; toneMapping: ACESFilmic; exposure: 1.0; highRefreshRate: false; foveationLevel: 1; logarithmicDepthBuffer: true; anisotropy: 16; maxCanvasWidth: 3840; maxCanvasHeight: 2160; precision: high" hd-renderer="scale: 1.0" w3d-anim>
   <a-entity id="sky" visible="false"></a-entity>
@@ -310,7 +313,7 @@ body{margin:0;font-family:system-ui,sans-serif}
 <button id="uitog">Show menu</button>
 <div id="load">Building the 3D world...</div>
 <div id="ui">
-  <div id="tabbar"><button class="tab" data-tab="go">Go to</button><button class="tab" data-tab="worlds">Other worlds</button><button class="tab" data-tab="bank">Bank</button><button class="tab" data-tab="set">Settings</button><button id="hidebtn" class="mini" title="Hide the menu">Hide</button><button id="helpbtn" class="mini" title="Help and credits">Help</button></div>
+  <div id="tabbar"><a id="jf-home-menu" href="https://joshfreeman.org/">Home</a><a id="jf-capitals-menu" href="/">Capitals tour</a><button class="tab" data-tab="go">Go to</button><button class="tab" data-tab="worlds">Other worlds</button><button class="tab" data-tab="bank">Bank</button><button class="tab" data-tab="set">Settings</button><button id="hidebtn" class="mini" title="Hide the menu">Hide</button><button id="helpbtn" class="mini" title="Help and credits">Help</button></div>
   <div class="pane" id="pane-go">
   <div class="grp" id="go-centre"><span class="sec">Centre of Raynham</span></div>
   <div class="grp" id="go-bank"><span class="sec">Bank compound</span>
@@ -330,7 +333,7 @@ body{margin:0;font-family:system-ui,sans-serif}
   <button data-w="houseboat">Houseboat (sleep aboard)</button>
   <button data-w="greenhouse">Greenhouse</button>
   <button data-w="pond-dock">Pond Dock</button>
-  <a id="jf-home-menu" href="https://joshfreeman.org/" style="display:inline-flex;align-items:center;padding:8px 12px;border-radius:999px;background:#C59B27;color:#13294B;font-weight:700;text-decoration:none;margin:4px">Home</a><a id="jf-capitals-menu" href="/" style="display:inline-flex;align-items:center;padding:8px 12px;border-radius:999px;background:#13294B;color:#fff;font-weight:700;text-decoration:none;margin:4px;border:1px solid #C59B27">Capitals tour</a><button data-w="home" style="background:#9ffcff">Home: Raynham (H)</button></div>
+  <button data-w="home" style="background:#9ffcff">Home: Raynham (H)</button></div>
   <div class="grp" id="go-far"><span class="sec">Bridgewater and beyond</span>
   <button data-w="launchpad">Launch pad (Bridgewater)</button>
   <button data-w="starfleet">Department of the Star Fleet (base)</button>
@@ -520,7 +523,7 @@ document.getElementById('helpbtn').onclick=()=>ui.classList.toggle('help');})();
 <script src="/raynham/vr/w3d/fp-justice.js?v=1"></script>
 <script src="/raynham/vr/w3d/pondwalkgate.js?v=3"></script>
 <script src="w3d/fowlinggreen.js?v=8"></script>
-<script src="w3d/menutabs.js?v=64"></script>
+<script src="w3d/menutabs.js?v=65"></script>
 <script src="w3d/worldrooms.js?v=2"></script>
 <script src="w3d/globe.js?v=5"></script>
 <script type="fp/defer" data-room="debhotel" src="/raynham/vr/fx/debhotel.js?v=2"></script>
