@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Open the 3D/VR tour
+    url: https://vr.joshfreeman.org
+    about: Walk the live rooms before filing a note.
+  - name: Visit joshfreeman.org
+    url: https://joshfreeman.org
+    about: Parent site, presentations, and related pages.
