@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Raynham VR Demo · Gravel Pit Layout</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/raynham/icons/icon-192.png">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#cfe2f0;font:14px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+canvas{display:block;touch-action:none}
+#load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;background:linear-gradient(#bcd8ee,#e9f1e4);color:#24384a;font-size:20px;z-index:20;transition:opacity .4s}
+#load .bar{width:240px;height:6px;border-radius:3px;background:#fff8;margin-top:14px;overflow:hidden}
+#load .bar i{display:block;height:100%;width:30%;background:#3b6ea5;animation:mv 1s infinite ease-in-out alternate}
+@keyframes mv{from{margin-left:0}to{margin-left:70%}}
+#ui{position:fixed;left:10px;top:10px;z-index:10;background:rgba(18,28,40,.78);color:#fff;border-radius:12px;padding:10px 12px;max-width:300px;backdrop-filter:blur(4px)}
+#ui h1{font-size:15px;margin:0 0 4px}#ui p{margin:0 0 8px;font-size:12px;color:#cfe0ee}
+#ui .g{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#ui button{font:12px system-ui,sans-serif;padding:7px 6px;border:0;border-radius:7px;background:#e8eef4;color:#13283c;cursor:pointer;text-align:left}
+#ui button:hover{background:#ffd84a}
+#ui button.wide{grid-column:span 2;text-align:center;font-weight:600}
+#ui button.vr{background:#3b6ea5;color:#fff}
+#ui button.on{background:#ffd84a}
+#ui .min{position:absolute;right:8px;top:6px;background:none;color:#fff;padding:2px 6px;font-size:14px}
+#ui.hide .body{display:none}
+#help{font-size:11px;color:#b9cbdc;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="load"><div>Building Raynham's 3D graphics...</div><div class="bar"><i></i></div></div>
+<div id="ui">
+  <button class="min" id="min" title="Hide or show">–</button>
+  <div class="body">
+  <h1>Raynham · Gravel Pit Layout (Demo)</h1>
+  <p>All nine landmarks inside the yellow loop on the Aggregate Industries pit. Preview only. The main world is unchanged.</p>
+  <div class="g" id="spots"></div>
+  <div id="help">Desktop: drag to look · WASD / arrows to walk · Shift = run · Space / C = up / down.<br>Quest: left stick = walk · right stick = snap turn (push up/down to fly) · trigger on the ground = teleport · X/A or Y/B = menu (also on your left wrist).</div>
+  </div>
+</div>
+<script type="module" src="./demo.js?v=1"></script>
+</body>
+</html>

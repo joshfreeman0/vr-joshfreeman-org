@@ -1,0 +1,62 @@
+{
+ "id": "SC-101", "title": "Starship Crew Cabin: Pre-Launch Checklist", "short": "Crew Cabin Pre-Launch", "station": "cabin", "par": 150, "minutes": 10,
+ "sbir": ["procedure walkthrough", "crew autonomy", "fault detection, isolation & recovery", "objective performance scoring"],
+ "scenario": "T-minus 20 minutes. You are the commander. Work the pre-launch checklist in order. Mission Control is on a delayed loop, so the SI coach is your decision support.",
+ "juniorScenario": "You are the captain of a Starship! Let's get the rocket ready for launch, one button at a time.",
+ "lesson": {"title": "Why astronauts use checklists", "text": "Rockets have thousands of parts that must all be ready at the same moment. Pilots and astronauts read checklists out loud, in order, so nothing is forgotten even when they are excited or tired. Strapping in, connecting suit oxygen and sealing the hatch all protect the crew if cabin pressure is lost during the climb to orbit."},
+ "controls": [
+  {"id": "harness", "label": "Harness lock", "jr": "Seat belt"},
+  {"id": "suit-o2", "label": "Suit O2 connect", "jr": "Suit air"},
+  {"id": "comms", "label": "Comms check", "jr": "Radio"},
+  {"id": "ant", "label": "Backup antenna", "jr": "Spare antenna"},
+  {"id": "batt", "label": "Battery bus A/B", "jr": "Batteries"},
+  {"id": "xtie", "label": "Bus crosstie", "jr": "Power link"},
+  {"id": "avionics", "label": "Avionics power", "jr": "Computers"},
+  {"id": "nav", "label": "Nav align", "jr": "Map"},
+  {"id": "press", "label": "Cabin pressure page", "jr": "Air gauge"},
+  {"id": "hatch", "label": "Hatch seal", "jr": "Door seal"},
+  {"id": "abort", "label": "Abort system arm", "jr": "Safety system"},
+  {"id": "sys", "label": "Systems page", "jr": "Check systems"},
+  {"id": "ready", "label": "Crew GO report", "jr": "Ready!"}
+ ],
+ "readouts": [
+  {"id": "press", "label": "Cabin pressure", "unit": "psi", "nominal": 14.7, "lo": 14.2},
+  {"id": "bus", "label": "Avionics bus", "unit": "V", "nominal": 28.0, "lo": 26.0},
+  {"id": "link", "label": "Comm link", "unit": "%", "nominal": 98, "lo": 60}
+ ],
+ "steps": [
+  {"ctl": "harness", "say": "Step 1. Lock your five-point harness.", "junior": "Buckle your seat belt so you stay safe in your seat."},
+  {"ctl": "suit-o2", "say": "Connect suit oxygen to the cabin supply.", "junior": "Plug in your space suit's air hose."},
+  {"ctl": "batt", "say": "Close battery buses A and B.", "junior": "Turn on the batteries."},
+  {"ctl": "avionics", "say": "Avionics power on.", "junior": "Wake up the flight computers."},
+  {"ctl": "nav", "say": "Align the navigation platform.", "junior": "Load the map to space.", "jr": false},
+  {"ctl": "comms", "say": "Comms check with the launch director.", "junior": "Say hello on the radio."},
+  {"ctl": "press", "say": "Verify cabin pressure, 14.7 psi nominal.", "junior": "Check the air gauge says the cabin is full of air.", "jr": false},
+  {"ctl": "hatch", "say": "Confirm the hatch is sealed.", "junior": "Make sure the door is shut tight."},
+  {"ctl": "abort", "say": "Arm the launch abort system.", "junior": "Turn on the safety system.", "jr": false},
+  {"ctl": "ready", "say": "Give the crew GO report.", "junior": "Tell everyone you're ready to fly!"}
+ ],
+ "faults": [
+  {"id": "hatch-seal", "title": "Hatch seal leak", "alarm": "MASTER CAUTION: cabin pressure 14.1 psi and falling", "jrAlarm": "Beep beep! A little air is leaking out of the door!",
+   "effect": {"press": 14.1}, "cause": "The pressure drop started right after hatch close, so the hatch seal is the likely leak. Open the pressure page, re-seat the hatch, then confirm.",
+   "steps": [
+    {"ctl": "press", "say": "Open the cabin pressure page to confirm the leak.", "junior": "Look at the air gauge."},
+    {"ctl": "hatch", "say": "Isolate the leak: re-seat the hatch seal.", "junior": "Push the door seal tight again."},
+    {"ctl": "press", "say": "Verify pressure is stable at 14.7 psi.", "junior": "Check the air gauge is happy again.", "jr": false}
+   ]},
+  {"id": "bus-b-uv", "title": "Avionics bus B undervoltage", "alarm": "MASTER CAUTION: avionics bus B undervoltage, 24.6 volts", "jrAlarm": "Uh-oh! One of the batteries is getting weak!",
+   "effect": {"bus": 24.6}, "cause": "Bus B voltage fell while bus A is normal. Diagnose on the systems page, close the bus crosstie so bus A carries the load, then cycle avionics.",
+   "steps": [
+    {"ctl": "sys", "say": "Open the systems page and identify the failing bus.", "junior": "Press Check systems to find the problem."},
+    {"ctl": "xtie", "say": "Close the bus crosstie so bus A powers both sides.", "junior": "Press Power link to share power from the good battery."},
+    {"ctl": "avionics", "say": "Cycle avionics power and confirm 28 volts.", "junior": "Restart the computers.", "jr": false}
+   ], "cascade": "comm-loss"},
+  {"id": "comm-loss", "title": "Primary antenna loss of signal", "alarm": "CAUTION: comm link 22 percent, primary antenna loss of signal", "jrAlarm": "The radio went fuzzy!",
+   "effect": {"link": 22}, "cause": "Link strength dropped on the primary antenna only. Diagnose, switch to the backup antenna, then redo the comms check.",
+   "steps": [
+    {"ctl": "sys", "say": "Open the systems page to isolate the comm fault.", "junior": "Press Check systems."},
+    {"ctl": "ant", "say": "Select the backup antenna.", "junior": "Switch on the spare antenna."},
+    {"ctl": "comms", "say": "Repeat the comms check.", "junior": "Say hello on the radio again."}
+   ]}
+ ]
+}

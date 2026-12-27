@@ -1,0 +1,61 @@
+{
+ "id": "EVA-201", "title": "Mars EVA Suit Check & Airlock Egress", "short": "EVA Suit & Airlock", "station": "airlock", "par": 180, "minutes": 12,
+ "sbir": ["Mars EVA safety", "suit checks", "procedure walkthrough", "fault detection, isolation & recovery", "objective performance scoring"],
+ "scenario": "Sol 214 at the Mars habitat. You are EVA crew member 1, suiting up for a geology walk. One-way radio delay to Earth is 14 minutes, so the crew and the SI coach work the procedure together.",
+ "juniorScenario": "Time to explore Mars! Let's put on the space suit safely and go out through the airlock.",
+ "lesson": {"title": "Why space suits need checks", "text": "Mars air is about 1 percent as thick as Earth's, far too thin to breathe or to keep your blood from boiling. A suit is a small spaceship: it holds pressure around you, gives you oxygen and removes the carbon dioxide you breathe out. A tiny leak at a glove or helmet ring can empty it, so crews test every seal and do a leak check before the outer hatch ever opens. The airlock lets you leave without letting the habitat's air out."},
+ "controls": [
+  {"id": "helmet", "label": "Helmet lock ring", "jr": "Helmet"},
+  {"id": "gloves", "label": "Glove locks", "jr": "Gloves"},
+  {"id": "o2", "label": "Suit O2 on", "jr": "Suit air"},
+  {"id": "pzr", "label": "Pressurize 4.3 psi", "jr": "Puff up suit"},
+  {"id": "leak", "label": "Leak check", "jr": "Leak test"},
+  {"id": "co2", "label": "CO2 canister swap", "jr": "Air filter"},
+  {"id": "scomm", "label": "Suit comms check", "jr": "Helmet radio"},
+  {"id": "dcm", "label": "Suit status page", "jr": "Suit screen"},
+  {"id": "inner", "label": "Inner hatch close", "jr": "Inside door"},
+  {"id": "depress", "label": "Airlock depress valve", "jr": "Let air out"},
+  {"id": "equal", "label": "Equalize valve", "jr": "Even out"},
+  {"id": "outer", "label": "Outer hatch open", "jr": "Outside door"}
+ ],
+ "readouts": [
+  {"id": "suit", "label": "Suit pressure", "unit": "psi", "nominal": 4.3, "lo": 4.0},
+  {"id": "co2", "label": "Suit CO2", "unit": "mmHg", "nominal": 2.0, "hi": 7.6},
+  {"id": "lock", "label": "Airlock pressure", "unit": "psi", "nominal": 10.2}
+ ],
+ "steps": [
+  {"ctl": "helmet", "say": "Lock the helmet ring and verify the indicator.", "junior": "Click your helmet on."},
+  {"ctl": "gloves", "say": "Lock both glove rings.", "junior": "Snap your gloves on."},
+  {"ctl": "o2", "say": "Suit oxygen on, primary tank.", "junior": "Turn on your suit's air."},
+  {"ctl": "pzr", "say": "Pressurize the suit to 4.3 psi.", "junior": "Puff up your suit with air."},
+  {"ctl": "leak", "say": "Run the one-minute leak check. Decay must be under 0.1 psi.", "junior": "Do the leak test to make sure no air escapes.", "jr": false},
+  {"ctl": "scomm", "say": "Suit comms check with the habitat.", "junior": "Test your helmet radio."},
+  {"ctl": "dcm", "say": "Review the suit status page. All green.", "junior": "Look at your suit screen.", "jr": false},
+  {"ctl": "inner", "say": "Close and latch the inner hatch.", "junior": "Close the inside door behind you."},
+  {"ctl": "depress", "say": "Open the depress valve to pump the airlock down.", "junior": "Let the air out of the airlock."},
+  {"ctl": "equal", "say": "Equalize with Mars ambient pressure.", "junior": "Even out with the air outside.", "jr": false},
+  {"ctl": "outer", "say": "Open the outer hatch. You are cleared for egress.", "junior": "Open the outside door. Welcome to Mars!"}
+ ],
+ "faults": [
+  {"id": "glove-leak", "title": "Suit pressure decay (left glove)", "alarm": "SUIT WARNING: pressure decay 0.3 psi per minute", "jrAlarm": "Your suit is losing a little air!", "after": "pzr",
+   "effect": {"suit": 3.9}, "cause": "Decay began after glove lock. A glove ring that is not fully seated is the most common cause. Check the suit page, re-seat the gloves, then repeat the leak check.",
+   "steps": [
+    {"ctl": "dcm", "say": "Open the suit status page to isolate the leak.", "junior": "Look at your suit screen."},
+    {"ctl": "gloves", "say": "Re-seat and lock the left glove ring.", "junior": "Snap your gloves on tighter."},
+    {"ctl": "leak", "say": "Repeat the leak check.", "junior": "Do the leak test again."}
+   ]},
+  {"id": "co2-high", "title": "Suit CO2 high", "alarm": "SUIT CAUTION: CO2 7.9 millimeters, canister saturating", "jrAlarm": "Your suit's air filter is full!", "after": "o2",
+   "effect": {"co2": 7.9}, "cause": "CO2 is rising with normal oxygen flow, so the CO2 canister is saturated. Swap the canister and confirm on the suit page.",
+   "steps": [
+    {"ctl": "dcm", "say": "Check the suit page and confirm CO2 is high.", "junior": "Look at your suit screen."},
+    {"ctl": "co2", "say": "Swap the CO2 canister.", "junior": "Put in a fresh air filter."},
+    {"ctl": "dcm", "say": "Verify CO2 is back under 4 millimeters.", "junior": "Check the screen is happy.", "jr": false}
+   ]},
+  {"id": "depress-stall", "title": "Airlock depress stalled", "alarm": "AIRLOCK CAUTION: depress stalled at 5.1 psi", "jrAlarm": "The airlock got stuck halfway!", "after": "depress",
+   "effect": {"lock": 5.1}, "cause": "A stalled depress with the inner hatch closed usually means the hatch latch is not fully sealed and habitat air is leaking back. Re-latch the inner hatch and cycle the depress valve.",
+   "steps": [
+    {"ctl": "inner", "say": "Re-latch the inner hatch to stop the backflow.", "junior": "Push the inside door shut tight."},
+    {"ctl": "depress", "say": "Cycle the depress valve.", "junior": "Let the air out again."}
+   ], "cascade": "co2-high"}
+ ]
+}

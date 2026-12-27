@@ -1262,14 +1262,14 @@ export async function buildNL3(renderer) {
   // 11. IN-VR TRAVEL PORTALS (ALL CLICKS KEEP USER INSIDE VR)
   // ==========================================================================
   // Forecourt of the Grand Palace of Rhenania
-  const pFp  = makeVrPortal('fowling', 'Fowling Pond', 'Fly Back to Raynham 1600', -24, 0.25, PAV_Z + 82, faceTo(-24, PAV_Z + 82, 0, PAV_Z + 56));
+  const pFp  = makeVrPortal('fowling', 'Raynham', 'Fly Back to Raynham 1600', -24, 0.25, PAV_Z + 82, faceTo(-24, PAV_Z + 82, 0, PAV_Z + 56));
   const pAlb = makeVrPortal('albion',  'Albion',       'Direct North Sea Express (~420 km)', 24, 0.25, PAV_Z + 82, faceTo(24, PAV_Z + 82, 0, PAV_Z + 56));
   const pDan = makeVrPortal('danubia', 'Danubia',      'European Federal Capital', 0, 0.25, PAV_Z + 102, faceTo(0, PAV_Z + 102, 0, PAV_Z + 56));
   group.add(pFp.group, pAlb.group, pDan.group);
   portals.push(pFp.hitMesh, pAlb.hitMesh, pDan.hitMesh);
 
   // Terminus Platform Portals (Direct Rhenania ↔ Albion North Sea Express)
-  const tFp  = makeVrPortal('fowling', 'Fowling Pond', 'Fly Back to Raynham 1600', TX - 130, 1.6, TZ - 15, faceTo(TX - 130, TZ - 15, TX - 90, TZ));
+  const tFp  = makeVrPortal('fowling', 'Raynham', 'Fly Back to Raynham 1600', TX - 130, 1.6, TZ - 15, faceTo(TX - 130, TZ - 15, TX - 90, TZ));
   const tAlb = makeVrPortal('albion',  'Albion',       'Direct North Sea Express (~420 km)', TX - 130, 1.6, TZ + 15, faceTo(TX - 130, TZ + 15, TX - 90, TZ));
   group.add(tFp.group, tAlb.group);
   portals.push(tFp.hitMesh, tAlb.hitMesh);

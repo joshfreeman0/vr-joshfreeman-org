@@ -1708,7 +1708,7 @@ export async function buildRoma() {
   const pDanTerm = makeVrPortal('danubia',  'Danubia Express',  'Direct High-Speed Rail to Danubia', TERM_X - 88, 2.0, TERM_Z - 26, faceTo(TERM_X - 88, TERM_Z - 26, TERM_X, TERM_Z));
   const pCarTerm = makeVrPortal('carthage', 'Carthage Express', 'Direct Mediterranean Corridor',       TERM_X - 66, 2.0, TERM_Z - 48, faceTo(TERM_X - 66, TERM_Z - 48, TERM_X, TERM_Z));
   const pLugTerm = makeVrPortal('lugdunum', 'Lugdunum Express', 'Direct Corridor to Roman Gaul',       TERM_X - 44, 2.0, TERM_Z - 70, faceTo(TERM_X - 44, TERM_Z - 70, TERM_X, TERM_Z));
-  const pFowTerm = makeVrPortal('fowling',  'Fowling Pond',     'Return to Raynham 1600',              TERM_X - 108, 2.0, TERM_Z - 6, faceTo(TERM_X - 108, TERM_Z - 6, TERM_X, TERM_Z));
+  const pFowTerm = makeVrPortal('fowling',  'Raynham',     'Return to Raynham 1600',              TERM_X - 108, 2.0, TERM_Z - 6, faceTo(TERM_X - 108, TERM_Z - 6, TERM_X, TERM_Z));
   group.add(pDanTerm.group, pCarTerm.group, pLugTerm.group, pFowTerm.group);
   portals.push(pDanTerm.hitMesh, pCarTerm.hitMesh, pLugTerm.hitMesh, pFowTerm.hitMesh);
 

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Civic desk · Raynham · Josh Freeman</title>
+<meta name="description" content="Spots, events, guestbook, RSVP, and cotillion for the Raynham 3D world by Josh Freeman.">
+<link rel="canonical" href="https://vr.joshfreeman.org/raynham/civic/">
+<meta name="theme-color" content="#13294B">
+<style>
+:root{--navy:#13294B;--gold:#C59B27;--red:#9E1B32;--cream:#FBF8F0;--ink:#1d2a38}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:var(--navy);color:#fff;padding:14px 16px;border-bottom:4px solid var(--gold);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+header a{color:#fff;text-decoration:none;font-weight:700}
+header .brand{color:var(--gold);letter-spacing:.08em;margin-right:auto}
+main{max-width:880px;margin:0 auto;padding:18px 16px 40px}
+section{background:#fff;border:1px solid #e3d9bf;border-top:4px solid var(--gold);padding:16px;margin:16px 0}
+h1,h2{font-family:Georgia,serif;color:var(--navy);font-weight:normal}
+h1{margin:0 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button,.btn{border:0;border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer;background:var(--navy);color:#fff;text-decoration:none;display:inline-flex}
+button.gold,.btn.gold{background:var(--gold);color:var(--navy)}
+button.red{background:var(--red)}
+input,textarea,select{width:100%;padding:9px 10px;border:1px solid #cbb98a;border-radius:8px;font:inherit;margin:4px 0 10px}
+.muted{color:#6a5a40;font-size:14px}
+.card{border-bottom:1px solid #eee;padding:8px 0}
+.err{color:var(--red)}
+</style>
+<script src="/raynham/host-bridge.js?v=1"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="/raynham/">RAYNHAM</a>
+  <a href="https://joshfreeman.org/">Home</a>
+  <a href="/">Capitals tour</a>
+  <a href="/raynham/vr/">Enter 3D world</a>
+</header>
+<main>
+  <h1>Civic desk</h1>
+  <p class="muted">Spots, events, guestbook, RSVP, and cotillion are served by the shared Worker. Venue links open inside this Raynham world.</p>
+
+  <section>
+    <h2>Spots</h2>
+    <div id="spots" class="muted">Loading spots…</div>
+  </section>
+
+  <section>
+    <h2>Events</h2>
+    <div id="events" class="muted">Loading events…</div>
+    <form id="rsvp-form">
+      <h3>RSVP</h3>
+      <label>Event id <input name="event_id" required></label>
+      <label>Name <input name="name" required></label>
+      <label>Email <input name="email" type="email"></label>
+      <label>Guests <input name="guests" type="number" min="1" value="1"></label>
+      <button class="gold" type="submit">Send RSVP</button>
+      <p id="rsvp-msg" class="muted"></p>
+    </form>
+  </section>
+
+  <section>
+    <h2>Guestbook</h2>
+    <div id="guestbook" class="muted">Loading guestbook…</div>
+    <form id="guest-form">
+      <label>Name <input name="name" required></label>
+      <label>Message <textarea name="message" rows="3" required></textarea></label>
+      <button class="gold" type="submit">Sign guestbook</button>
+      <p id="guest-msg" class="muted"></p>
+    </form>
+  </section>
+
+  <section>
+    <h2>Cotillion</h2>
+    <form id="cotillion-form">
+      <label>Name <input name="name" required></label>
+      <label>Email <input name="email" type="email"></label>
+      <label>Note <textarea name="note" rows="3"></textarea></label>
+      <button class="red" type="submit">Send cotillion note</button>
+      <p id="cotillion-msg" class="muted"></p>
+    </form>
+  </section>
+</main>
+<script>
+(function () {
+  var A = window.JF_API;
+  function show(el, html) { el.innerHTML = html; }
+  function fail(el, err) { el.innerHTML = '<p class="err">' + (err && err.message ? err.message : 'Could not load') + '</p>'; }
+  A.spots().then(function (rows) {
+    if (!rows.length) return show(document.getElementById('spots'), '<p class="muted">No public spots yet.</p>');
+    show(document.getElementById('spots'), rows.map(function (s) {
+      return '<div class="card"><a href="' + (s.url || '/raynham/vr/') + '"><b>' + (s.title || s.id) + '</b></a></div>';
+    }).join(''));
+  }).catch(function (e) { fail(document.getElementById('spots'), e); });
+  A.events().then(function (rows) {
+    if (!rows.length) return show(document.getElementById('events'), '<p class="muted">No events posted yet.</p>');
+    show(document.getElementById('events'), rows.map(function (e) {
+      var href = e.venue_url || '/raynham/vr/';
+      return '<div class="card"><b>' + (e.title || e.id) + '</b><div class="muted">' + (e.starts_at || '') + ' · ' + (e.venue || '') + '</div><div>' + (e.blurb || '') + '</div><a href="' + href + '">Open venue</a></div>';
+    }).join(''));
+  }).catch(function (e) { fail(document.getElementById('events'), e); });
+  A.guestbook().then(function (rows) {
+    if (!rows.length) return show(document.getElementById('guestbook'), '<p class="muted">No guestbook notes yet.</p>');
+    show(document.getElementById('guestbook'), rows.map(function (g) {
+      return '<div class="card"><b>' + (g.name || 'Guest') + '</b><div>' + (g.message || g.text || '') + '</div></div>';
+    }).join(''));
+  }).catch(function (e) { fail(document.getElementById('guestbook'), e); });
+
+  function form(id, msgId, send) {
+    document.getElementById(id).addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var fd = new FormData(ev.target);
+      var body = {};
+      fd.forEach(function (v, k) { body[k] = v; });
+      var msg = document.getElementById(msgId);
+      msg.textContent = 'Sending…';
+      send(body).then(function () { msg.textContent = 'Sent.'; ev.target.reset(); })
+        .catch(function (e) { msg.textContent = e.message || 'Could not send'; });
+    });
+  }
+  form('guest-form', 'guest-msg', A.postGuestbook);
+  form('rsvp-form', 'rsvp-msg', A.rsvp);
+  form('cotillion-form', 'cotillion-msg', A.cotillion);
+})();
+</script>
+</body>
+</html>

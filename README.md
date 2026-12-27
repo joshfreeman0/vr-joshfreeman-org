@@ -7,13 +7,13 @@ Interactive 3D and WebXR tour of reconstructed landscapes, classical palaces, ca
 
 [![Danubia in the 3D tour](docs/preview.png)](https://vr.joshfreeman.org/?spot=danubia)
 
-Open the tour in a desktop or phone browser, or enter the same worlds with a WebXR headset. The homepage loads Fowling Pond as it may have looked about 1600. Use **All Cities & Palaces** to jump to another room, or open a direct `?spot=` link.
+Open the tour in a desktop or phone browser, or enter the same worlds with a WebXR headset. The homepage loads Raynham as it may have looked about 1600. Use **All Cities & Palaces** to jump to another room, or open a direct `?spot=` link.
 
-[Enter the tour](https://vr.joshfreeman.org) · [Danubia](https://vr.joshfreeman.org/?spot=danubia) · [Palaces](https://vr.joshfreeman.org/?spot=palaces) · [World map](https://vr.joshfreeman.org/?spot=world) · [Washington, D.C.](https://vr.joshfreeman.org/dc-vr/) · [Fowling Pond 2026](https://vr.joshfreeman.org/vr/2026/) · [2D map](https://vr.joshfreeman.org/map/)
+[Enter the tour](https://vr.joshfreeman.org) · [Danubia](https://vr.joshfreeman.org/?spot=danubia) · [Palaces](https://vr.joshfreeman.org/?spot=palaces) · [World map](https://vr.joshfreeman.org/?spot=world) · [Washington, D.C.](https://vr.joshfreeman.org/dc-vr/) · [Raynham restoration](https://vr.joshfreeman.org/raynham/) · [Raynham 2026](https://vr.joshfreeman.org/vr/2026/) · [2D map](https://vr.joshfreeman.org/map/)
 
 ## What you can explore
 
-**Fowling Pond.** The default view rebuilds Pine Swamp in Raynham / Taunton, Massachusetts, as open water, villages, footpaths, and old-growth woods. The shoreline is a respectful estimate. A separate [2026 Fowling Pond world](https://vr.joshfreeman.org/vr/2026/) fills the pond again and adds the Pharøs lighthouse, King Philip Street bridges, and the railroad tunnel.
+**Raynham.** The default view rebuilds Pine Swamp in Raynham / Taunton, Massachusetts, as open water, villages, footpaths, and old-growth woods. The shoreline is a respectful estimate. A separate [2026 Raynham world](https://vr.joshfreeman.org/vr/2026/) fills the pond again and adds the Pharøs lighthouse, King Philip Street bridges, and the railroad tunnel. The later restoration world, with the pond, bank compound, and nearby exhibits, is at [vr.joshfreeman.org/raynham/](https://vr.joshfreeman.org/raynham/).
 
 **European capitals.** Walk [Danubia](https://vr.joshfreeman.org/?spot=danubia) on the Danube, [Nordia](https://vr.joshfreeman.org/?spot=nordia) at the Øresund, [Scandia](https://vr.joshfreeman.org/?spot=scandia) at Svinesund, [Magdeburg](https://vr.joshfreeman.org/?spot=magdeburg) on the Elbe, [Albion](https://vr.joshfreeman.org/?spot=albion) at Venonis, and [Rhenania](https://vr.joshfreeman.org/?spot=rhenania) in the Groene Hart. [Franconia](https://vr.joshfreeman.org/?spot=franconia) and [Książ Castle](https://vr.joshfreeman.org/?spot=ksiaz) currently live on the unified world map.
 
@@ -33,7 +33,7 @@ On the main tour, left-drag pans across the ground. Right-drag, or Shift / Ctrl 
 
 Press **Fly** or **F** to leave orbit mode. Drag to look, WASD to move, Space or E to climb, Shift or Q to descend, and hold B to boost. Press **F** again to land.
 
-On PBR capitals, **Daylight** cycles Daylight, Golden Hour, and Dusk. Other rooms use **Night** / **Day**. The [2026 Fowling Pond world](https://vr.joshfreeman.org/vr/2026/) and the [D.C. model](https://vr.joshfreeman.org/dc-vr/) use drag-to-orbit. In D.C., WASD walks and Shift speeds up.
+On PBR capitals, **Daylight** cycles Daylight, Golden Hour, and Dusk. Other rooms use **Night** / **Day**. The [2026 Raynham world](https://vr.joshfreeman.org/vr/2026/) and the [D.C. model](https://vr.joshfreeman.org/dc-vr/) use drag-to-orbit. In D.C., WASD walks and Shift speeds up.
 
 ### Mobile
 
@@ -70,7 +70,7 @@ This is a static site. There is no package install and no compile step.
 | --- | --- |
 | `index.html` | Public homepage for the main tour |
 | `vr/` | Worlds, palaces, terrain, models, and Three.js |
-| `vr/2026/` | Separate Fowling Pond 2026 scene |
+| `vr/2026/` | Separate Raynham 2026 scene |
 | `dc-vr/` | Washington, D.C. and White House model |
 | `map/` | 2D unified map, KML, and GeoJSON |
 | `docs/preview.png` | README preview captured from the Danubia view |

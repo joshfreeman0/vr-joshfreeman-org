@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Raynham — Quick Mobile Guide</title>
+<meta name="description" content="A fast phone guide to Raynham: a living virtual restoration of historic the pond in Raynham and Taunton, Massachusetts, with an art museum, architectural project plans, a civic and school network, and a Solar System spaceport. Real screenshots, one tap into the 3D world.">
+<meta property="og:title" content="Raynham — Quick Mobile Guide">
+<meta property="og:description" content="A living virtual restoration of historic Raynham: art museum, project plans, school network and a Solar System spaceport.">
+<meta property="og:image" content="https://vr.joshfreeman.org/raynham/vr/img/og-raynham-logo.jpg?v=2">
+<meta property="og:url" content="https://vr.joshfreeman.org/raynham/mobile/">
+<meta name="theme-color" content="#14324a">
+<link rel="icon" href="/raynham/vr/img/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/raynham/vr/img/apple-touch-icon.png">
+<link rel="preload" as="image" href="/raynham/mobile/img/pond.webp">
+<style>
+:root{--ink:#1d2430;--mute:#5d6878;--bg:#f7f3ea;--card:#fff;--line:#e6dfd0;--gold:#b8892a;--deep:#14324a;--sky:#2f6fa8}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+a{color:inherit}
+.hero{position:relative;color:#fff;background:#2b5f8c url(/raynham/mobile/img/pond.webp) center/cover;min-height:62vh;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(22px + env(safe-area-inset-top)) 20px 26px}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,28,44,.15) 0%,rgba(10,28,44,.35) 45%,rgba(10,28,44,.88) 100%)}
+.hero>*{position:relative}
+.brand{font:700 13px/1 Georgia,serif;letter-spacing:.28em;color:#ffd977;margin:0 0 10px}
+h1{font:700 34px/1.12 Georgia,"Times New Roman",serif;margin:0 0 12px}
+.hero p{margin:0 0 18px;font-size:17px;color:#e9f0f6}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:14px;font-weight:700;font-size:17px;text-decoration:none;padding:0 18px}
+.btn.gold{background:#ffd34d;color:#1b2430}.btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.45);margin-top:10px}
+.note{font-size:14px;color:#cfdbe6;margin-top:12px}
+nav.chips{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px 16px;background:rgba(247,243,234,.96);border-bottom:1px solid var(--line);-webkit-overflow-scrolling:touch;scrollbar-width:none}
+nav.chips::-webkit-scrollbar{display:none}
+nav.chips a{flex:none;text-decoration:none;font-size:15px;font-weight:600;padding:9px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--deep)}
+section{padding:26px 16px 6px}
+h2{font:700 24px/1.2 Georgia,serif;margin:0 0 4px;color:var(--deep)}
+section>p{margin:0 0 14px;color:var(--mute);font-size:16px}
+.row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.card{flex:0 0 78%;max-width:340px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(30,40,60,.06)}
+.card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#dfe7ee}
+.card .t{padding:12px 14px 4px;font-weight:700;font-size:17px;color:var(--ink)}
+.card .d{padding:0 14px 12px;font-size:15px;color:var(--mute);flex:1}
+.card .go{margin:0 14px 14px;padding:11px 0;text-align:center;border-radius:10px;background:#eef3f8;color:var(--sky);font-weight:700;font-size:15px}
+.card.txt{flex-basis:62%}.card.txt .t{padding-top:16px}
+.about{margin:24px 16px 0;padding:18px;background:#fff;border:1px solid var(--line);border-radius:16px;font-size:16px}
+.about h2{font-size:20px}.about ul{margin:8px 0 0;padding-left:20px}.about li{margin:4px 0}
+footer{padding:22px 16px 10px;color:var(--mute);font-size:14px;text-align:center}
+footer a{color:var(--sky)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(20,50,74,.97);display:flex;gap:10px}
+.dock a{flex:1;min-height:50px;font-size:16px}
+.dock .btn.ghost{margin:0}
+</style></head><body>
+<header class="hero">
+<div class="brand">RAYNHAM</div>
+<h1>A historic pond, brought back to life in 3D</h1>
+<p>the pond in Raynham &amp; Taunton, Massachusetts was a gathering place for thousands of years. This site restores it as a living virtual world: an art museum, architectural project plans, a civic &amp; school network, and a Solar System spaceport.</p>
+<a class="btn gold" href="/raynham/?3d=1">Enter the full 3D / VR world</a>
+<a class="btn ghost" href="/raynham/guide/#photos">Browse photos (no 3D)</a>
+<a class="btn ghost" href="/raynham/guide/raynham-guide.pdf" download>Download guide (PDF)</a>
+<a class="btn ghost" href="#pond">Take the quick tour ↓</a>
+<div class="note">On a computer or a Meta Quest headset, <b>vr.joshfreeman.org/raynham</b> opens straight into the full 3D/VR world.</div>
+</header>
+<nav class="chips" aria-label="Sections">
+<a href="#pond">Pond</a><a href="#art">Art Museum</a><a href="#plans">Project Plans</a><a href="#space">Space</a><a href="#civic">Civic &amp; Schools</a>
+</nav>
+
+<section id="pond"><h2>Raynham &amp; Restoration</h2><p>Real USGS terrain, clear water, restored shoreline.</p>
+<div class="row">
+<a class="card" href="/?spot=lake-extent"><img src="/raynham/mobile/img/shore.webp" width="640" height="311" alt="Restored grassy shoreline looking across Raynham"><div class="t">The Pond &amp; Lake Extent</div><div class="d">Walk the restored shore and see the pond at its historic full size.</div><div class="go">Open in 3D →</div></a>
+<a class="card" href="/?spot=walker-memorial"><img src="/raynham/mobile/img/walker.webp" width="640" height="312" loading="lazy" alt="Walker Memorial building from the air"><div class="t">Walker Memorial</div><div class="d">A full walkable restoration plan, from the front steps to the gym.</div><div class="go">Open in 3D →</div></a>
+<a class="card" href="/?spot=walker-memorial"><img src="/raynham/mobile/img/walker-hall.webp" width="640" height="312" loading="lazy" alt="Walker Memorial main hall with murals and tables"><div class="t">Walker Memorial Hall</div><div class="d">The main hall with its murals, balcony and event space.</div><div class="go">Open in 3D →</div></a>
+</div></section>
+
+<section id="art"><h2>Art Museum &amp; Exhibition Hall</h2><p>Original artwork by multiple artists, each with a museum plaque.</p>
+<div class="row">
+<a class="card" href="/?spot=pondside-museum"><img src="/raynham/mobile/img/museum.webp" width="640" height="432" loading="lazy" alt="Raynham Museum entrance and gallery corridor"><div class="t">Raynham Museum</div><div class="d">The pondside entrance to the multi-artist exhibition hall.</div><div class="go">Open in 3D →</div></a>
+<a class="card txt" href="/?spot=multi-artist-gallery"><div class="t">Multi-Artist Gallery</div><div class="d">The central corridor and artist directory, with the North Gallery of original drawings and digital works.</div><div class="go">Open in 3D →</div></a>
+<a class="card txt" href="/?spot=visiting-artists"><div class="t">Visiting Artists</div><div class="d">Open alcoves ready for new artists' work.</div><div class="go">Open in 3D →</div></a>
+</div></section>
+
+<section id="plans"><h2>Architectural Project Plans</h2><p>Real project plans, built at full scale in their own walkable room.</p>
+<div class="row">
+<a class="card" href="/raynham/vr/plans/"><img src="/raynham/mobile/img/plans.webp" width="640" height="415" loading="lazy" alt="Drive Project Plans concourse with plan pylons"><div class="t">Project Plans Catalog</div><div class="d">Every plan on one simple page, with a jump into each build.</div><div class="go">Open catalog →</div></a>
+<a class="card" href="/?spot=widett-stadium"><img src="/raynham/mobile/img/widett.webp" width="640" height="415" loading="lazy" alt="Widett Circle Stadium with towers, from the air"><div class="t">Widett Circle Stadium</div><div class="d">An 80,000-seat retractable-roof stadium with a park deck and station.</div><div class="go">Open in 3D →</div></a>
+<a class="card" href="/?spot=thermae-vita"><img src="/raynham/mobile/img/thermae.webp" width="640" height="415" loading="lazy" alt="Thermae Vita Roman-style bathhouse with pool"><div class="t">Thermae Vita</div><div class="d">A Roman-style bathhouse and wellness spa.</div><div class="go">Open in 3D →</div></a>
+<a class="card" href="/?spot=bsu-tennis"><img src="/raynham/mobile/img/bsu-tennis.webp" width="640" height="415" loading="lazy" alt="BSU Tennis Complex building with plan board"><div class="t">BSU Tennis Complex</div><div class="d">Six indoor and eight outdoor courts.</div><div class="go">Open in 3D →</div></a>
+<a class="card txt" href="/?spot=barn-of-animals"><div class="t">Barn of Animals</div><div class="d">The all-ages family barn: hay-loft music, pool, rooftop pasture and a hay maze.</div><div class="go">Open in 3D →</div></a>
+<a class="card txt" href="/?spot=drive-plans"><div class="t">Plans Concourse</div><div class="d">Walk among all the plan pylons in 3D.</div><div class="go">Open in 3D →</div></a>
+</div></section>
+
+<section id="space"><h2>Space &amp; Solar System Network</h2><p>Launch from the pond to the Moon, Mars, Jupiter and Saturn.</p>
+<div class="row">
+<a class="card" href="/raynham/vr/space/network/"><img src="/raynham/mobile/img/solar.webp" width="640" height="429" loading="lazy" alt="3D Solar System orrery with transport routes"><div class="t">Solar Network Map</div><div class="d">Every stop and route, with travel times, on one phone-friendly page.</div><div class="go">Open map →</div></a>
+<a class="card" href="/?spot=moon-base"><img src="/raynham/mobile/img/moon.webp" width="640" height="429" loading="lazy" alt="Moon Base domes on the lunar surface"><div class="t">Moon Base</div><div class="d">A walkable base on the rim of Shackleton crater.</div><div class="go">Open in 3D →</div></a>
+<a class="card" href="/?spot=mars"><img src="/raynham/mobile/img/mars.webp" width="640" height="311" loading="lazy" alt="Mars colony landing pad on red ground"><div class="t">Mars</div><div class="d">The Mars colony, hotel and return shuttle.</div><div class="go">Open in 3D →</div></a>
+<a class="card txt" href="/?spot=starbase"><div class="t">SpaceX, Tesla &amp; xAI Sites</div><div class="d">Starbase, the Gigafactories, KSC 39A and more on the 3D Earth.</div><div class="go">Open in 3D →</div></a>
+</div></section>
+
+<section id="civic"><h2>Civic, Education &amp; Future</h2><p>Family-friendly learning spaces and future-focused programs.</p>
+<div class="row">
+<a class="card" href="/raynham/vr/civic/school-network/"><img src="/raynham/mobile/img/school.webp" width="640" height="429" loading="lazy" alt="School network plaza with colorful pavilions"><div class="t">School &amp; Education Network</div><div class="d">Learning tracks for nature, Earth, space, civics and culture.</div><div class="go">Open guide →</div></a>
+<a class="card" href="/raynham/vr/civic/demographic-futures/"><img src="/raynham/mobile/img/demographic.webp" width="640" height="415" loading="lazy" alt="Demographic Futures plaza under a green aurora"><div class="t">Demographic Futures</div><div class="d">The family program campus, with an interactive network diagram.</div><div class="go">Open page →</div></a>
+<a class="card txt" href="/raynham/vr/tech/grokbot/"><div class="t">Grok Bot Roadmap</div><div class="d">Ideas from the feed and which ones are already live in Raynham.</div><div class="go">Open page →</div></a>
+</div></section>
+
+<div class="about"><h2>How to visit</h2><ul>
+<li><b>iPhone / Android:</b> tap <b>Enter 3D</b>. Drag to look, use the on-screen controls to move.</li>
+<li><b>Computer:</b> open vr.joshfreeman.org/raynham and use the keyboard and mouse.</li>
+<li><b>Meta Quest:</b> open vr.joshfreeman.org/raynham in the headset browser for full VR.</li></ul></div>
+<footer>Screenshots are real views from the 3D world.<br><a href="/raynham/?3d=1">Open the full 3D world</a> · <a href="/raynham/vr/plans/">Project Plans</a> · <a href="/raynham/vr/space/network/">Solar Network</a></footer>
+<div class="dock"><a class="btn gold" href="/raynham/?3d=1">Enter 3D World</a><a class="btn ghost" href="/raynham/guide/">Photos &amp; PDF</a></div>
+</body></html>

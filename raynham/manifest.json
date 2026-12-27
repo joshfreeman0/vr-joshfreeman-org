@@ -1,0 +1,26 @@
+{
+  "name": "VR World \u00b7 Josh Freeman",
+  "short_name": "VR World",
+  "description": "Walk Josh Freeman's VR world: the Raynham pond, Boston, MIT, other cities, and Mars.",
+  "id": "/raynham/",
+  "start_url": "/raynham/",
+  "scope": "/raynham/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0b1320",
+  "theme_color": "#0b1320",
+  "icons": [
+    {
+      "src": "/raynham/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/raynham/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

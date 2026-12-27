@@ -1,0 +1,381 @@
+{
+ "name": "Raynham Space & Future Tech Museum",
+ "version": 1,
+ "updated": "2026-12-02",
+ "about": "Data for the Space & Future Tech Museum on the Bridgewater launch field (vr.joshfreeman.org/raynham/?spot=frontier-tech and ?spot=musk-display). Boards are drawn from this file at run time. To add a company or insight, append an object to `companies` or `insights` (newest last is fine; the hall sorts by date) and redeploy only /raynham/vr/tech/frontier-watch.json. Every quote must be the exact public text of the linked post. Family-friendly, public facts only.",
+ "schema": {
+  "companies[]": "{id, name, hall: 'frontier'|'musk', watched_by: ['frontier'|'elon'], kicker, tagline, color, facts: [string], quote?: {text, who, date, url}, fp_upgrade?: string, sources: [string], added}",
+  "insights[]": "{id, date, who: 'elon'|'frontier', topic, text (exact quote or a clearly labelled summary), kind: 'quote'|'summary', url, fp_upgrade, company?, added}",
+  "latest[]": "{date, who, name, note, url} - the 'Latest Watched Companies' slot on the Planetary Intelligence board; routines append here first"
+ },
+ "watchers": {
+  "elon": {
+   "name": "Elon Musk",
+   "role": "SpaceX, Tesla, Neuralink, The Boring Company, xAI",
+   "feed": "https://x.com/elonmusk"
+  },
+  "frontier": {
+   "name": "Frontier watch",
+   "role": "Public posts on space and frontier technology",
+   "feed": ""
+  }
+ },
+ "companies": [
+  {
+   "id": "spacex",
+   "name": "SpaceX",
+   "hall": "frontier",
+   "watched_by": [
+    "frontier",
+    "elon"
+   ],
+   "kicker": "REUSABLE LAUNCH",
+   "color": "#1d2a3a",
+   "tagline": "Starship caught from orbit on the first try",
+   "facts": [
+    "Flight 15, November 14, 2026: Ship 42 flew to orbit, came back to Starbase, Texas, and was caught by the launch tower's 'chopstick' arms on the first attempt.",
+    "Super Heavy boosters have been caught by the tower since October 2024. Catching the ship too means every part of the rocket can fly again.",
+    "A widely shared photo of the catch was captioned 'Starship caught on the first try.'",
+    "Walk outside to see the 1:1 catch tower and ship replica (?spot=starship-catch). The SpaceX, Tesla & xAI wing next door tells the full SpaceX story, from Falcon 1 to Starship and Mars."
+   ],
+   "quote": {
+    "text": "If both are successful, it will mark the first time that all parts of an orbital rocket return to Earth intact.",
+    "who": "Elon Musk",
+    "date": "2026-11-06",
+    "url": "https://x.com/elonmusk/status/2118732082843435305"
+   },
+   "sources": [
+    "Photo caption, Nov 14 2026: 'Starship caught on the first try.'",
+    "x.com/elonmusk/status/2118732082843435305",
+    "x.com/elonmusk/status/2122114284779925897"
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "anthropic",
+   "name": "Anthropic",
+   "hall": "frontier",
+   "watched_by": [
+    "frontier"
+   ],
+   "kicker": "AI FRONTIER",
+   "color": "#3b2f27",
+   "tagline": "AI safety and research company, maker of the Claude models",
+   "facts": [
+    "Founded in 2021 to build AI systems that are safe, reliable and understandable.",
+    "On MOONSHOTS EP #314, \"The Singularity IPO\" (Nov 22, 2026), Anthropic was named one of the three AI companies that matter most in the long run, with SpaceX and Google."
+   ],
+   "sources": [
+    "MOONSHOTS EP #314 (youtube.com/watch?v=_7FICfOHTV8)",
+    "anthropic.com/company"
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "google",
+   "name": "Google",
+   "hall": "frontier",
+   "watched_by": [
+    "frontier"
+   ],
+   "kicker": "AI FRONTIER",
+   "color": "#203a2c",
+   "tagline": "Search, Gemini models and Google DeepMind",
+   "facts": [
+    "Google DeepMind's AlphaFold predicts the 3D shapes of proteins; Demis Hassabis and John Jumper shared the 2024 Nobel Prize in Chemistry for it.",
+    "On MOONSHOTS EP #314, Google was grouped with SpaceX and Anthropic as the long-term AI frontier."
+   ],
+   "sources": [
+    "MOONSHOTS EP #314 (youtube.com/watch?v=_7FICfOHTV8)",
+    "nobelprize.org (Chemistry 2024)"
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "longevity",
+   "name": "Longevity & Superintelligence",
+   "hall": "frontier",
+   "watched_by": [
+    "frontier"
+   ],
+   "kicker": "BIG QUESTIONS · PUBLIC SCIENCE",
+   "color": "#2e2a45",
+   "tagline": "Could AI help people live much longer, healthier lives?",
+   "facts": [
+    "'Inverse Doomers' (Nov 25, 2026): philosopher Nick Bostrom argues the bigger risk may be NOT building superintelligence, because without it aging stays unsolved.",
+    "With it, Bostrom suggests, healthy lifespans of about 1,400 years might one day be possible. Scientists debate this; it is an idea, not a result.",
+    "The post was paired with a short video on Jack Hidary's book AI or Die.",
+    "Ask yourself: which problems would you want AI to help solve first?"
+   ],
+   "sources": [
+    "Nick Bostrom",
+    "Jack Hidary, AI or Die"
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "frontier-overview",
+   "name": "Planetary Intelligence & Next-Gen Tech",
+   "hall": "frontier",
+   "watched_by": [
+    "frontier"
+   ],
+   "kicker": "OVERVIEW",
+   "color": "#1f3340",
+   "tagline": "Space, AI, longevity and the companies shaping the future",
+   "facts": [
+    "This museum gathers spaceflight artifacts, reusable rockets, and the companies pushing AI, biology and planetary science.",
+    "Planetary Intelligence (Nov 5, 2026): ten years of daily satellite pictures of the whole Earth. See the Planetary Intelligence deck at Raynham (?spot=planetary-intelligence).",
+    "Flown Gemini XII artifacts are on display in the west wing.",
+    "New companies from the space and tech watch appear below."
+   ],
+   "sources": [],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "starship",
+   "name": "SpaceX · From Falcon 1 to Starship",
+   "hall": "musk",
+   "watched_by": [
+    "elon",
+    "frontier"
+   ],
+   "kicker": "SPACEX · REUSABLE SPACEFLIGHT",
+   "color": "#1d2a3a",
+   "tagline": "Falcon, Dragon, Starship and a path to Mars",
+   "facts": [
+    "Founded in 2002 by Elon Musk. In 2008, Falcon 1 became the first privately developed liquid-fuel rocket to reach Earth orbit.",
+    "Falcon 9 first landed an orbital-class booster in December 2015, then flew used boosters again — a breakthrough that cut the cost of getting to space.",
+    "Dragon was the first private spacecraft to visit the ISS (2012). Crew Dragon Demo-2 in 2020 carried NASA astronauts to the station: the first private crewed orbital mission.",
+    "Super Heavy plus Starship is the largest rocket ever flown, built to make life multiplanetary, with Mars as the long-term goal. Flight 15 (Nov 14, 2026): the tower caught Ship 42 after a trip to orbit.",
+    "Walk outside to the 1:1 catch tower (?spot=starship-catch). Starlink, SpaceX's global satellite internet, has its own board in this hall."
+   ],
+   "quote": {
+    "text": "Starship is the most powerful moving object of any kind made by humans",
+    "who": "Elon Musk",
+    "date": "2026-11-07",
+    "url": "https://x.com/elonmusk/status/2118875601654436061"
+   },
+   "sources": [
+    "x.com/elonmusk/status/2118875601654436061",
+    "x.com/elonmusk/status/2122408454325416322"
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "xai",
+   "name": "xAI · Grok · Colossus",
+   "hall": "musk",
+   "watched_by": [
+    "elon"
+   ],
+   "kicker": "FRONTIER AI & SUPERCOMPUTERS",
+   "color": "#202020",
+   "tagline": "Grok, Grok Bots and the Colossus supercomputer",
+   "facts": [
+    "xAI, founded in 2023, builds Grok — a frontier AI assistant — and Grok Bots that can take specialised roles, with a manager bot coordinating them.",
+    "Colossus is xAI's training supercomputer. Colossus 2 is being connected to the TVA power grid; a Colossus 3 site is planned in Arizona.",
+    "Visit the Colossus site exhibit on this field (?spot=xai-colossus)."
+   ],
+   "quote": {
+    "text": "The goal with Grok Bots is to enable you to build a whole company!",
+    "who": "Elon Musk",
+    "date": "2026-11-27",
+    "url": "https://x.com/elonmusk/status/2126428324012446090"
+   },
+   "sources": [
+    "x.com/elonmusk/status/2126428324012446090",
+    "x.com/elonmusk/status/2127108500866126131",
+    "x.com/elonmusk/status/2125667762324541673"
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "tesla",
+   "name": "Tesla & Optimus",
+   "hall": "musk",
+   "watched_by": [
+    "elon"
+   ],
+   "kicker": "ELECTRIC CARS · ENERGY · HUMANOID ROBOT",
+   "color": "#3a1f22",
+   "tagline": "Model Y, Megapack, FSD and the Optimus robot",
+   "facts": [
+    "Tesla, with Elon Musk as CEO, makes electric cars used worldwide. The Model Y has been the world's best-selling car; the lineup also includes the Model 3, Model S, Model X, Cybertruck and Semi.",
+    "Tesla Energy builds Megapack utility-scale batteries and Powerwall home storage, plus solar, so clean electricity can be stored and used when the grid needs it.",
+    "Full Self-Driving (FSD) is Tesla's camera-based driver-assistance software, improved by learning from the fleet.",
+    "Optimus is Tesla's humanoid robot. Elon Musk (Nov 22, 2026): 'Optimus is awesome. It will be our finest product ever and (I think) the best product of all time of any kind.' A model stands in the Tesla exhibit (?spot=tesla)."
+   ],
+   "quote": {
+    "text": "Tesla Model Y is the best-selling car on Earth",
+    "who": "Elon Musk",
+    "date": "2026-11-29",
+    "url": "https://x.com/elonmusk/status/2126959524456079404"
+   },
+   "sources": [
+    "x.com/elonmusk/status/2126959524456079404",
+    "x.com/elonmusk/status/2124466805263470612"
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "starlink",
+   "name": "Starlink",
+   "hall": "musk",
+   "watched_by": [
+    "elon"
+   ],
+   "kicker": "GLOBAL SATELLITE INTERNET",
+   "color": "#16263a",
+   "tagline": "Internet from space for schools, ships and remote places",
+   "facts": [
+    "Starlink is SpaceX's constellation of low-Earth-orbit satellites, built to bring internet to places fiber and cell towers cannot easily reach.",
+    "Shared by Elon Musk: Honduras plans to connect 8,000 schools with Starlink (Dec 1, 2026), and every rural school in Tamaulipas, Mexico is now connected (Nov 28).",
+    "Shared rescues: stranded travellers in Kazakhstan's snow and a drifting yacht crew reached help through Starlink."
+   ],
+   "quote": {
+    "text": "Starlink connects schools",
+    "who": "Elon Musk",
+    "date": "2026-12-01",
+    "url": "https://x.com/elonmusk/status/2127648715968328164"
+   },
+   "sources": [
+    "x.com/elonmusk/status/2127648715968328164",
+    "x.com/elonmusk/status/2126813848846123230",
+    "x.com/elonmusk/status/2127773957495595124",
+    "x.com/elonmusk/status/2127428344585114036"
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "neuralink",
+   "name": "Neuralink",
+   "hall": "musk",
+   "watched_by": [
+    "elon"
+   ],
+   "kicker": "BRAIN-COMPUTER INTERFACES",
+   "color": "#2b2340",
+   "tagline": "Helping people move, communicate and see",
+   "facts": [
+    "Neuralink, founded in 2016, builds brain-computer interfaces. The first human implant was placed in 2024, so a person with paralysis could control a computer by thought.",
+    "Blindsight is Neuralink's implant for the visual cortex, meant to help people who are blind to see. Elon Musk (Nov 20, 2026): it is now waiting for regulatory approval.",
+    "Elon Musk (Nov 7, 2026): 'In the coming years, @Neuralink will enable people to walk and use their hands again.'"
+   ],
+   "quote": {
+    "text": "Neuralink’s Blindsight product is now just waiting for regulatory approval",
+    "who": "Elon Musk",
+    "date": "2026-11-20",
+    "url": "https://x.com/elonmusk/status/2123817232849567933"
+   },
+   "sources": [
+    "x.com/elonmusk/status/2123817232849567933",
+    "x.com/elonmusk/status/2118884500201787770"
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "boring",
+   "name": "The Boring Company",
+   "hall": "musk",
+   "watched_by": [
+    "elon"
+   ],
+   "kicker": "HIGH-SPEED UNDERGROUND TUNNELS",
+   "color": "#3a2f1d",
+   "tagline": "Loop tunnels under Las Vegas — and a faster way to move cities",
+   "facts": [
+    "The Boring Company, founded in 2016, digs tunnels for electric vehicles so traffic can move underground at high speed.",
+    "Shared Nov 26, 2026: new twin tunnels run 2.3 miles from the Westgate Resort to UNLV's Thomas & Mack Center, with 14 more Loop stations to open with them. Elon Musk: 'Boring Co has built a lot of tunnels under Vegas.'",
+    "Ride a model Loop tunnel on this field (?spot=boring)."
+   ],
+   "quote": {
+    "text": "Boring Co has built a lot of tunnels under Vegas",
+    "who": "Elon Musk",
+    "date": "2026-11-26",
+    "url": "https://x.com/elonmusk/status/2125877031816630636"
+   },
+   "sources": [
+    "x.com/elonmusk/status/2125877031816630636"
+   ],
+   "added": "2026-12-01"
+  }
+ ],
+ "insights": [
+  {
+   "id": "bot-roles",
+   "date": "2026-11-27",
+   "who": "elon",
+   "topic": "Specialised AI teams",
+   "kind": "quote",
+   "company": "xai",
+   "text": "When using Grok Bots, it is important to create Bots with specialized roles, just like a human company. You can then have a manager bot oversee and coordinate their work.",
+   "url": "https://x.com/elonmusk/status/2126413886576590925",
+   "fp_upgrade": "Raynham is built by specialised bots: builder, watcher and verifier routines, each with its own job, checked before every deploy."
+  },
+  {
+   "id": "full-reuse",
+   "date": "2026-11-06",
+   "who": "elon",
+   "topic": "Reuse everything",
+   "kind": "quote",
+   "company": "starship",
+   "text": "If both are successful, it will mark the first time that all parts of an orbital rocket return to Earth intact.",
+   "url": "https://x.com/elonmusk/status/2118732082843435305",
+   "fp_upgrade": "Reusable exhibit kits: the same modules mount anywhere in Raynham (and on Mars) instead of being rebuilt."
+  },
+  {
+   "id": "schools",
+   "date": "2026-12-01",
+   "who": "elon",
+   "topic": "Connect every school",
+   "kind": "quote",
+   "company": "starlink",
+   "text": "Starlink connects schools",
+   "url": "https://x.com/elonmusk/status/2127648715968328164",
+   "fp_upgrade": "School-safe and light: exhibits load only when you walk up, so classrooms on slow links still get in fast."
+  },
+  {
+   "id": "power",
+   "date": "2026-11-29",
+   "who": "elon",
+   "topic": "Power is the limit",
+   "kind": "quote",
+   "company": "xai",
+   "text": "Connecting @SpaceX Colossus 2 to TVA at half a megavolt! ⚡️ This will provide almost a gigawatt of additional power.",
+   "url": "https://x.com/elonmusk/status/2127108500866126131",
+   "fp_upgrade": "Do more with less: merged geometry and lazy textures keep this whole pavilion to a handful of draw calls."
+  },
+  {
+   "id": "weekly",
+   "date": "2026-11-27",
+   "who": "elon",
+   "topic": "Ship every week",
+   "kind": "quote",
+   "company": "xai",
+   "text": "Major improvements land every week for Grok Bot",
+   "url": "https://x.com/elonmusk/status/2126426934431404067",
+   "fp_upgrade": "Weekday watch routines read Elon Musk's public posts and append new spotlights to this wall."
+  }
+ ],
+ "latest": [
+  {
+   "date": "2026-12-01",
+   "who": "elon",
+   "name": "Starlink",
+   "note": "Starlink connects schools",
+   "url": "https://x.com/elonmusk/status/2127648715968328164"
+  },
+  {
+   "date": "2026-11-29",
+   "who": "elon",
+   "name": "xAI · Colossus 2",
+   "note": "Almost a gigawatt of additional power",
+   "url": "https://x.com/elonmusk/status/2127108500866126131"
+  }
+ ],
+ "gemini_xii": {
+  "credit": "Replica models of hardware flown on Gemini XII, shown for the mission's 60th anniversary (November 2026).",
+  "url": ""
+ }
+}
