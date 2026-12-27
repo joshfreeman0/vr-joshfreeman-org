@@ -382,7 +382,7 @@ export async function buildAlbion(waterMat, renderer) {
     })
   ]);
 
-  // Decode 16-bit RG elevation grid (identical to Fowling Pond)
+  // Decode 16-bit RG elevation grid (identical to Raynham)
   const hg = geo.heightGrid || 256;
   const hCv = document.createElement('canvas');
   hCv.width = hCv.height = hg;
@@ -2743,9 +2743,9 @@ export async function buildAlbion(waterMat, renderer) {
   }
 
   // ============================================================================
-  // 8. IN-VR WORLD PORTALS (FOWLING POND, DANUBIA, NORDIA, PALACES)
+  // 8. IN-VR WORLD PORTALS (RAYNHAM, DANUBIA, NORDIA, PALACES)
   // ============================================================================
-  const pFp  = makeVrPortal('fowling', 'Fowling Pond', 'Fly Back to Raynham 1600', -24, 0.16, 74, faceTo(-24, 74, 0, 58));
+  const pFp  = makeVrPortal('fowling', 'Raynham', 'Fly Back to Raynham 1600', -24, 0.16, 74, faceTo(-24, 74, 0, 58));
   const pDan = makeVrPortal('danubia', 'Danubia', 'European Federal Capital', 24, 0.16, 74, faceTo(24, 74, 0, 58));
   const pNor = makeVrPortal('nordia',  'Nordia',  'Nordic Federal Capital',  -36, 0.16, 66, faceTo(-36, 66, 0, 58));
   const pPal = makeVrPortal('palaces', 'Palaces', '17 Palaces & Conservatory', 36, 0.16, 66, faceTo(36, 66, 0, 58));

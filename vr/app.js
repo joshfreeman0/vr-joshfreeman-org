@@ -23,7 +23,7 @@ const $ = (id) => document.getElementById(id);
 const status = (t) => { const s = $('status'); if (s) { s.textContent = t; s.classList.toggle('loading', /^(Loading|Building)\b/.test(t || '')); } };
 
 
-// Fowling Pond, about the year 1600: no landfills, no roads, no bridges. Footpaths, old-growth woods and Wampanoag villages.
+// Raynham, about the year 1600: no landfills, no roads, no bridges. Footpaths, old-growth woods and Wampanoag villages.
 const world = await (await fetch('world.json?v=1600-2')).json();
 const M = world.meta;
 // ---------- heights (R,G = height, B = water flag: 255 pond, 128 river) ----------
@@ -297,19 +297,19 @@ function buildVillage(v, o) {
   return { V, shore };
 }
 const SV = buildVillage(world.villages.summer, { seed: 1, houses: 12, ring: 30, longhouse: true, extraFires: 2, racks: 5, fields: [26, 16], canoes: 5,
-  title: 'Summer village at Fowling Pond (about 1600)', signTitle: 'Summer Village, about 1600',
+  title: 'Summer village at Raynham (about 1600)', signTitle: 'Summer Village, about 1600',
   sign: [
     'The Massachusetts Heritage Landscape Inventory (Raynham Reconnaissance Report) says Pine Swamp was a large pond in the 1600s and that King Philip had a summer camp here. In 1600 Metacom (King Philip) was not yet born; his father Ousamequin (Massasoit) led the Pokanoket Wampanoag.',
     'Wampanoag families moved with the seasons: summer villages beside fields and fishing water, winter camps in sheltered woods. Wetus were domes of bent saplings covered with woven cattail mats in summer and bark in winter. The nush wetu (long house) held several families.',
-    'J. W. Barber (1839) wrote that "the Fowling Pond, still so called, has become a thick swamp," and that Indian weapons were found on its borders. This village is a respectful interpretation; its exact layout is not from an excavation or survey.'
+    'J. W. Barber (1839) wrote that "the Raynham, still so called, has become a thick swamp," and that Indian weapons were found on its borders. This village is a respectful interpretation; its exact layout is not from an excavation or survey.'
   ], signH: 3.4,
-  canoeSign: ['A mishoon was a dugout canoe, made by burning and scraping out a single pine or chestnut log. Barber (1839) recorded an old man\'s memory of paddling a canoe and fishing on Fowling Pond.'] });
+  canoeSign: ['A mishoon was a dugout canoe, made by burning and scraping out a single pine or chestnut log. Barber (1839) recorded an old man\'s memory of paddling a canoe and fishing on Raynham.'] });
 const RV = buildVillage(world.villages.river, { seed: 20, houses: 6, ring: 16, longhouse: false, extraFires: 1, racks: 6, fields: [12, 8], canoes: 4,
   title: 'Fishing camp on the Taunton River', signTitle: 'Spring Fishing Camp',
   sign: ['Each spring, herring (alewives) ran up the Taunton River, the Great River of the Wampanoag, toward Nemasket. Families camped on the bluffs to catch them with nets and stake weirs, then split and smoked the fish on racks for the year ahead.',
     'Wampanoag communities such as Cohannet, Nemasket and Titicut lived along these rivers, linked by footpaths and canoe routes. This camp is an interpretation, not a mapped site.'] });
 const FV = buildVillage(world.villages.fowling, { seed: 40, houses: 4, ring: 12, longhouse: false, extraFires: 0, racks: 2, fields: null, canoes: 3,
-  title: 'Fowling camp, north shore', signTitle: 'Fowling Camp',
+  title: 'North shore camp, north shore', signTitle: 'North shore camp',
   sign: ['The pond was named for its waterfowl. In fall and spring, ducks and geese rested here by the thousands, and hunters came by canoe and footpath with bows, nets and decoys.',
     'Small bark wetus like these sheltered hunting parties for a few days or weeks. This camp is an interpretation, not a mapped site.'], signH: 2.4 });
 // fish weir: a V of stakes in the river below the fishing camp
@@ -345,7 +345,7 @@ const streamMat = new THREE.MeshPhongMaterial({ color: 0x2c5f78, specular: 0x9ab
 { const k = world.lake && world.lake[0]; if (k) { let cx = 0, cz = 0; for (const [x, z] of k.outer) { cx += x; cz += z; } cx /= k.outer.length; cz /= k.outer.length; label('Great pond (today Lake Sabbatia)', cx, M.lakeY + 30, cz, 1.0, { bg: 'rgba(20,60,110,0.7)' }); } }
 
 // ---------- pond labels ----------
-label('Fowling Pond, about 1600 (estimated)', 0, 40, 0, 1.4, { bg: 'rgba(20,60,110,0.78)' });
+label('Raynham, about 1600 (estimated)', 0, 40, 0, 1.4, { bg: 'rgba(20,60,110,0.78)' });
 { const r = world.river[0]; if (r) { const p = r.outer[Math.floor(r.outer.length * 0.3)]; label('Taunton River (Great River)', p[0], M.riverY + 30, p[1], 1.0, { bg: 'rgba(20,60,110,0.7)' }); } }
 
 // ---------- day / night ----------
@@ -366,7 +366,7 @@ const WORLD_VIEWS = {
   scandia:   [['s-overview','Fjord Overview'],['s-parliament','Parliament'],['s-bridges','Twin Bridges'],['s-terraces','Fjord Terraces'],['s-fortress','Fredriksten'],['s-court','High Court'],['s-ring','Boundary Ring']],
   albion:    [['a-overview','Octagon Overview'],['a-plaza','Capitol Plaza'],['a-rotunda','Capitol Rotunda'],['a-parliament','Parliament Hall'],['a-staircase','Grand Staircase'],['a-mirrors','Hall of Mirrors'],['a-court','Supreme Court'],['a-highcross','High Cross 1712'],['a-ring','32 Stones Ring']],
   tristate:  [['t-arrival','Arrival'],['t-pavilion','Grand Palace'],['t-interior','Palace Interior'],['t-boulevard','Park Boulevard'],['t-terminus','HSR Terminus'],['t-canal','Oude Rijn Canal'],['t-overview','Oval Overview'],['t-oval','8 × 5 km Oval']],
-  fowling:   [['overview','Overview'],['village','Summer village'],['landing','Canoe landing'],['river','River camp'],['fowling','Fowling camp']],
+  fowling:   [['overview','Overview'],['village','Summer village'],['landing','Canoe landing'],['river','River camp'],['fowling','North shore camp']],
   roma:      [['roma:t-overview','Rome Overview'],['roma:t-vesta-close','Temple of Vesta'],['roma:t-atrium-close','House of the Vestals']],
 };
 function syncViewSelect(worldName) {
@@ -507,7 +507,7 @@ for (const [id, w] of Object.entries(romanWorlds())) {
   for (const [k, v] of Object.entries(w.views || {})) views[id + ':' + k] = v;
 }
 
-// VR Portals inside Fowling Pond (near Summer Village spawn) to enter Danubia or Palaces without leaving VR
+// VR Portals inside Raynham (near Summer Village spawn) to enter Danubia or Palaces without leaving VR
 const fpPortal = makeVrPortal(
   'danubia', 'Danubia', 'European Federal Capital',
   SV.V.x - 14, fpGroundAt(SV.V.x - 14, SV.V.z + 5), SV.V.z + 5,
@@ -545,7 +545,7 @@ danubia.group.add(danAlbionPortal.group);
 danubia.portals.push(danAlbionPortal.hitMesh);
 const fpAlbionPortal = makeVrPortal('albion', 'Albion', 'UK Federal Capital · Venonis Core', SV.V.x + 16, fpGroundAt(SV.V.x + 16, SV.V.z - 3), SV.V.z - 3, faceTo(SV.V.x + 16, SV.V.z - 3, SV.V.x, SV.V.z));
 fpGroup.add(fpAlbionPortal.group);
-// Fowling Pond → Tristate / NL3 Groene Hart Oval (Tristate City Capital)
+// Raynham → Tristate / NL3 Groene Hart Oval (Tristate City Capital)
 const fpNl3Portal = makeVrPortal('tristate', 'Rhenania', 'Tristate Capital · Groene Hart Oval', SV.V.x + 16, fpGroundAt(SV.V.x + 16, SV.V.z + 5), SV.V.z + 5, faceTo(SV.V.x + 16, SV.V.z + 5, SV.V.x, SV.V.z));
 fpGroup.add(fpNl3Portal.group);
 
@@ -623,7 +623,7 @@ function focusWorldRegion(region, opts = {}) {
     tPos = new THREE.Vector3(cx, 0, cz);
     cPos = new THREE.Vector3(cx, 1250 * aspScale, cz + 720 * aspScale);
   } else {
-    // Full unified view showing Americas (Fowling Pond & D.C.) + all 4 European Capitals + Palaces
+    // Full unified view showing Americas (Raynham & D.C.) + all 4 European Capitals + Palaces
     const [cx, cz] = worldMap.latLonToXZ(48.5, -28.0);
     tPos = new THREE.Vector3(cx, 0, cz);
     cPos = new THREE.Vector3(cx, 9200 * aspScale, cz + 3200 * aspScale);
@@ -698,7 +698,7 @@ async function switchWorld(name, opts = {}) {
   for (const id of Object.keys(ROMAN_WORLDS)) document.body.classList.toggle('world-' + id, name === id);
   document.querySelectorAll('[data-world]').forEach(b => b.classList.toggle('active', b.dataset.world === name));
   const titleEl = $('info-title'), bodyWorld = $('info-world'), bodyFp = $('info-fp'), bodyDan = $('info-danubia'), bodyNor = $('info-nordia'), bodySca = $('info-scandia'), bodyMag = $('info-magdeburg'), bodyAlb = $('info-albion'), bodyNl3 = $('info-tristate'), bodyPal = $('info-palaces');
-  if (titleEl) titleEl.textContent = name === 'world' ? 'VR · Unified World Map' : name === 'danubia' ? 'VR · Danubia' : name === 'nordia' ? 'VR · Nordia' : name === 'scandia' ? 'VR · Scandia' : name === 'magdeburg' ? 'VR · Magdeburg' : name === 'albion' ? 'VR · Albion' : name === 'tristate' ? 'VR · Rhenania' : name === 'palaces' ? 'VR · Palaces' : isRomanWorld(name) ? ROMAN_WORLDS[name].title : 'VR · Fowling Pond';
+  if (titleEl) titleEl.textContent = name === 'world' ? 'VR · Unified World Map' : name === 'danubia' ? 'VR · Danubia' : name === 'nordia' ? 'VR · Nordia' : name === 'scandia' ? 'VR · Scandia' : name === 'magdeburg' ? 'VR · Magdeburg' : name === 'albion' ? 'VR · Albion' : name === 'tristate' ? 'VR · Rhenania' : name === 'palaces' ? 'VR · Palaces' : isRomanWorld(name) ? ROMAN_WORLDS[name].title : 'VR · Raynham';
   if (bodyWorld) bodyWorld.style.display = name === 'world' ? '' : 'none';
   if (bodyFp) bodyFp.style.display = name === 'fowling' ? '' : 'none';
   if (bodyDan) bodyDan.style.display = name === 'danubia' ? '' : 'none';
@@ -739,7 +739,7 @@ async function switchWorld(name, opts = {}) {
       ? palaces.xrSpotById[targetPalaceSpot]()
       : activeXrSpots()[0]();
     placeRig(xrTarget);
-    showBanner((xrTarget && xrTarget.banner) || (name === 'danubia' ? 'DANUBIA CAPITAL' : name === 'nordia' ? 'NORDIA CAPITAL' : name === 'scandia' ? 'SCANDIA · SVINESUND · NORWAY–SWEDEN' : name === 'magdeburg' ? 'MAGDEBURG · IMPERIAL CAPITAL · ELBE' : name === 'albion' ? 'ALBION · UK FEDERAL CAPITAL' : name === 'tristate' ? 'RHENANIA · TRISTATE CITY CAPITAL' : name === 'palaces' ? 'PALACES SHOWCASE' : isRomanWorld(name) ? ROMAN_WORLDS[name].banner : 'FOWLING POND 1600'));
+    showBanner((xrTarget && xrTarget.banner) || (name === 'danubia' ? 'DANUBIA CAPITAL' : name === 'nordia' ? 'NORDIA CAPITAL' : name === 'scandia' ? 'SCANDIA · SVINESUND · NORWAY–SWEDEN' : name === 'magdeburg' ? 'MAGDEBURG · IMPERIAL CAPITAL · ELBE' : name === 'albion' ? 'ALBION · UK FEDERAL CAPITAL' : name === 'tristate' ? 'RHENANIA · TRISTATE CITY CAPITAL' : name === 'palaces' ? 'PALACES SHOWCASE' : isRomanWorld(name) ? ROMAN_WORLDS[name].banner : 'RAYNHAM 1600'));
   } else if (name === 'world') {
     if (!opts.skipDefaultCamera) focusWorldRegion(opts.region || 'all', { instant: !!opts.instant });
   } else {
@@ -940,7 +940,7 @@ async function flyBetweenWorlds(targetWorld) {
   if (targetWorld === 'world') { if (activeWorld !== 'world') enterWorldMap({ instant: !renderer.xr.isPresenting ? false : true }); return; }
   if (targetWorld === activeWorld) return;
   if (renderer.xr.isPresenting) {
-    showBanner(targetWorld === 'albion' ? 'FLYING TO ALBION · UK FEDERAL CAPITAL' : targetWorld === 'tristate' ? 'FLYING TO RHENANIA · TRISTATE CAPITAL' : targetWorld === 'danubia' ? 'FLYING TO DANUBIA' : targetWorld === 'nordia' ? 'FLYING TO NORDIA' : targetWorld === 'scandia' ? 'FLYING TO SCANDIA · SVINESUND' : 'FLYING TO FOWLING POND 1600');
+    showBanner(targetWorld === 'albion' ? 'FLYING TO ALBION · UK FEDERAL CAPITAL' : targetWorld === 'tristate' ? 'FLYING TO RHENANIA · TRISTATE CAPITAL' : targetWorld === 'danubia' ? 'FLYING TO DANUBIA' : targetWorld === 'nordia' ? 'FLYING TO NORDIA' : targetWorld === 'scandia' ? 'FLYING TO SCANDIA · SVINESUND' : 'FLYING TO RAYNHAM 1600');
     await switchWorld(targetWorld);
     return;
   }
@@ -950,7 +950,7 @@ async function flyBetweenWorlds(targetWorld) {
   const climbP = startP.clone().add(new THREE.Vector3(0, 680, -320));
   const climbT = startT.clone().add(new THREE.Vector3(0, 140, -240));
   fly = null;
-  status(targetWorld === 'albion' ? 'Flying to Albion · Venonis Citadel, High Cross…' : targetWorld === 'tristate' ? 'Flying to Rhenania (NL3 Groene Hart Oval) · Tristate City Capital…' : targetWorld === 'danubia' ? 'Flying to Danubia…' : targetWorld === 'nordia' ? 'Flying to Nordia…' : targetWorld === 'scandia' ? 'Flying to Scandia · Svinesund / Iddefjord…' : 'Flying to Fowling Pond 1600…');
+  status(targetWorld === 'albion' ? 'Flying to Albion · Venonis Citadel, High Cross…' : targetWorld === 'tristate' ? 'Flying to Rhenania (NL3 Groene Hart Oval) · Tristate City Capital…' : targetWorld === 'danubia' ? 'Flying to Danubia…' : targetWorld === 'nordia' ? 'Flying to Nordia…' : targetWorld === 'scandia' ? 'Flying to Scandia · Svinesund / Iddefjord…' : 'Flying to Raynham 1600…');
   worldFlight = { phase: 'climb', t0: performance.now(), dur: 1100, targetWorld, destViewKey, p0: startP, q0: startT, p1: climbP, q1: climbT };
 }
 document.querySelectorAll('[data-fly-world]').forEach(b => b.addEventListener('click', () => flyBetweenWorlds(b.dataset.flyWorld)));

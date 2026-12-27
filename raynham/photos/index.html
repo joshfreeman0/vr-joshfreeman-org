@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Raynham — Photos &amp; PDF Guide</title>
+<meta name="description" content="Fast, no-3D way to see Raynham on any phone: tap-through photos of every major place plus a one-tap PDF guide. Real screenshots from the 3D world.">
+<link rel="canonical" href="https://vr.joshfreeman.org/raynham/guide/">
+<meta property="og:title" content="Raynham — Photos &amp; PDF Guide">
+<meta property="og:description" content="Tap-through photos of every major place at Raynham plus a one-tap PDF guide. No 3D needed.">
+<meta property="og:image" content="https://vr.joshfreeman.org/raynham/guide/img/pond-aerial.webp">
+<meta property="og:url" content="https://vr.joshfreeman.org/raynham/guide/">
+<meta name="theme-color" content="#14324a">
+<link rel="icon" href="/raynham/vr/img/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/raynham/vr/img/apple-touch-icon.png">
+<style>
+:root{--ink:#1d2430;--mute:#5d6878;--bg:#f7f3ea;--card:#fff;--line:#e6dfd0;--gold:#b8892a;--deep:#14324a;--sky:#2f6fa8}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+a{color:inherit}
+.hero{position:relative;color:#fff;background:#2b5f8c url(/raynham/guide/img/t-pond-aerial.webp) center/cover;padding:calc(22px + env(safe-area-inset-top)) 18px 22px}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,28,44,.35),rgba(10,28,44,.8))}
+.hero>*{position:relative;max-width:640px;margin-left:auto;margin-right:auto}
+.brand{font:700 13px/1 Georgia,serif;letter-spacing:.28em;color:#ffd977;margin:0 0 10px}
+h1{font:700 30px/1.15 Georgia,"Times New Roman",serif;margin:0 0 10px}
+.hero p{margin:0 0 16px;font-size:16px;color:#e9f0f6}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:14px;font-weight:700;font-size:17px;text-decoration:none;padding:0 18px;border:0;font-family:inherit;cursor:pointer;text-align:center}
+.btn small{font-weight:600;font-size:13px;opacity:.75}
+.btn.pdf{flex-direction:column;gap:0;line-height:1.2;padding:8px 18px}.btn.gold{background:#ffd34d;color:#1b2430}.btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.5)}.btn.pdf{background:#fff;color:var(--deep)}
+.hero .btn{margin-top:10px}
+.note{font-size:13.5px;color:#cfdbe6;margin-top:12px}
+main{max-width:980px;margin:0 auto}
+section{padding:24px 14px 4px}
+h2{font:700 23px/1.2 Georgia,serif;margin:0 0 4px;color:var(--deep)}
+.sub{margin:0 0 12px;color:var(--mute);font-size:15.5px}
+.pdfs{display:grid;gap:10px;grid-template-columns:1fr}
+.pdfs a{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;min-height:64px;box-shadow:0 2px 10px rgba(30,40,60,.06)}
+.pdfs a.main{border-color:#e0c06a;background:#fffaf0}
+.pdfs .ic{flex:none;width:44px;height:52px;border-radius:6px;background:var(--deep);color:#ffd977;font:700 12px/52px Georgia,serif;text-align:center;letter-spacing:.05em}
+.pdfs .t{font-weight:700;font-size:16.5px;line-height:1.25}.pdfs .d{font-size:13.5px;color:var(--mute)}
+.pdfs .dl{margin-left:auto;flex:none;color:var(--sky);font-weight:700;font-size:15px}
+nav.chips{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px 14px;background:rgba(247,243,234,.96);border-bottom:1px solid var(--line);-webkit-overflow-scrolling:touch;scrollbar-width:none}
+nav.chips::-webkit-scrollbar{display:none}
+nav.chips button{flex:none;font:600 15px/1 inherit;font-family:inherit;padding:10px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--deep);cursor:pointer}
+nav.chips button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ph{position:relative;display:block;border-radius:12px;overflow:hidden;background:#dfe7ee;border:1px solid var(--line);text-decoration:none;aspect-ratio:8/5;padding:0;cursor:pointer}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.ph span{position:absolute;left:0;right:0;bottom:0;padding:22px 9px 7px;color:#fff;font-size:13.5px;font-weight:600;line-height:1.2;background:linear-gradient(transparent,rgba(8,20,32,.82));text-align:left}
+.gh{grid-column:1/-1;margin:12px 0 0;font:700 17px/1.2 Georgia,serif;color:var(--deep)}
+.gh:first-child{margin-top:0}
+.about{margin:24px 14px 0;padding:16px;background:#fff;border:1px solid var(--line);border-radius:16px;font-size:15.5px}
+.about h2{font-size:19px}
+footer{padding:20px 16px 10px;color:var(--mute);font-size:14px;text-align:center}
+footer a{color:var(--sky)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(20,50,74,.97);display:flex;gap:8px}
+.dock a{flex:1;min-height:50px;font-size:15px;padding:0 8px}
+.dock .btn.ghost{margin:0}
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:100;background:#05101a;color:#fff;display:none;flex-direction:column;touch-action:pan-y}
+#lb.on{display:flex}
+#lb .top{display:flex;align-items:center;justify-content:space-between;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;font-size:14px;color:#c9d7e3}
+#lb .x{width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+#lb .stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#lb .stage img{max-width:100%;max-height:100%;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none}
+#lb .nv{position:absolute;top:50%;margin-top:-26px;width:48px;height:52px;border:0;border-radius:12px;background:rgba(0,0,0,.45);color:#fff;font-size:28px;cursor:pointer}
+#lb .pv{left:6px}#lb .nx{right:6px}
+#lb .cap{padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#0a1c2c 30%)}
+#lb .cap b{display:block;font:700 19px/1.25 Georgia,serif;margin-bottom:3px}
+#lb .cap p{margin:0 0 10px;font-size:15px;color:#d5e0ea;line-height:1.45}
+#lb .cap .row{display:flex;gap:8px}
+#lb .cap .btn{flex:1;min-height:48px;font-size:15px;padding:0 10px}#lb .cap .btn.ghost{flex:0 0 88px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}.pdfs{grid-template-columns:1fr 1fr}.hero{padding-left:30px;padding-right:30px}}
+@media(min-width:980px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="brand">RAYNHAM</div>
+<h1>Photos &amp; PDF guide — no 3D needed</h1>
+<p>See every major place at Raynham in seconds, even on a slow phone. These are real screenshots of the 3D world; tap any photo to open it full screen.</p>
+<a class="btn gold" href="#photos" id="browse">Browse Photos</a>
+<a class="btn pdf" href="/raynham/guide/raynham-guide.pdf" download><span>Download Complete Guide</span><small>PDF · 2.1 MB</small></a>
+<a class="btn ghost" href="/raynham/?3d=1" id="enter3d">Enter 3D World</a>
+<div class="note">The 3D world is large and can slow down some phones. Everything on this page loads without 3D.</div>
+</header>
+<main>
+<section id="pdfs">
+<h2>Quick PDF downloads</h2>
+<p class="sub">One tap to save. Open them offline in Files or Books.</p>
+<div class="pdfs">
+<a class="main" href="/raynham/guide/raynham-guide.pdf" download><span class="ic">PDF</span><span><span class="t" style="display:block">Raynham Complete Guide</span><span class="d">Photos, descriptions and links for every major place · 2.1 MB</span></span><span class="dl">Save</span></a>
+<a class="" href="/raynham/vr/plan/Raynham-Master-Plan-Budget-Timeline.pdf" download><span class="ic">PDF</span><span><span class="t" style="display:block">Master Plan, Budget & Timeline</span><span class="d">Concept plan to restore the pond (5 pages) · 41 KB</span></span><span class="dl">Save</span></a>
+<a class="" href="/raynham/vr/structure/Raynham-Structure-and-Budget.pdf" download><span class="ic">PDF</span><span><span class="t" style="display:block">Structure & Budget</span><span class="d">How the project is organized and funded (6 pages) · 57 KB</span></span><span class="dl">Save</span></a>
+<a class="" href="/raynham/maps/Raynham_Topographic_Markup_Map.pdf" download><span class="ic">PDF</span><span><span class="t" style="display:block">Topographic Map</span><span class="d">Printable topographic markup map (3 pages) · 2.8 MB</span></span><span class="dl">Save</span></a>
+</div>
+</section>
+
+<section id="photos">
+<h2>Photo gallery</h2>
+<p class="sub">34 real views from 10 major places. Tap a photo, then swipe left or right.</p>
+</section>
+<nav class="chips" id="chips" aria-label="Filter photos"></nav>
+<section style="padding-top:14px"><div class="grid" id="grid">
+<h3 class="gh" data-g="pond">Raynham &amp; </h3>
+<a class="ph" href="/raynham/guide/img/pond-aerial.webp" data-id="pond-aerial" data-g="pond"><img src="/raynham/guide/img/t-pond-aerial.webp" width="480" height="300" loading="eager" decoding="async" alt="Raynham &amp; Temple Terrace"><span>Raynham &amp; Temple Terrace</span></a>
+<a class="ph" href="/raynham/guide/img/vesta-temple.webp" data-id="vesta-temple" data-g="pond"><img src="/raynham/guide/img/t-vesta-temple.webp" width="480" height="300" loading="lazy" decoding="async" alt=""><span></span></a>
+<a class="ph" href="/raynham/guide/img/vesta-aerial.webp" data-id="vesta-aerial" data-g="pond"><img src="/raynham/guide/img/t-vesta-aerial.webp" width="480" height="300" loading="lazy" decoding="async" alt=" from Above"><span> from Above</span></a>
+<a class="ph" href="/raynham/guide/img/pond-extent.webp" data-id="pond-extent" data-g="pond"><img src="/raynham/guide/img/t-pond-extent.webp" width="480" height="300" loading="lazy" decoding="async" alt="The Pond at Its Historic Size"><span>The Pond at Its Historic Size</span></a>
+<h3 class="gh" data-g="art">Art Museum &amp; Exhibition Hall</h3>
+<a class="ph" href="/raynham/guide/img/museum-aerial.webp" data-id="museum-aerial" data-g="art"><img src="/raynham/guide/img/t-museum-aerial.webp" width="480" height="300" loading="lazy" decoding="async" alt="Raynham Museum"><span>Raynham Museum</span></a>
+<a class="ph" href="/raynham/guide/img/museum-entrance.webp" data-id="museum-entrance" data-g="art"><img src="/raynham/guide/img/t-museum-entrance.webp" width="480" height="300" loading="lazy" decoding="async" alt="Museum Entrance &amp; Exhibition Hall"><span>Museum Entrance &amp; Exhibition Hall</span></a>
+<a class="ph" href="/raynham/guide/img/gallery-corridor.webp" data-id="gallery-corridor" data-g="art"><img src="/raynham/guide/img/t-gallery-corridor.webp" width="480" height="300" loading="lazy" decoding="async" alt="Multi-Artist Gallery"><span>Multi-Artist Gallery</span></a>
+<a class="ph" href="/raynham/guide/img/north-gallery.webp" data-id="north-gallery" data-g="art"><img src="/raynham/guide/img/t-north-gallery.webp" width="480" height="300" loading="lazy" decoding="async" alt="North Gallery"><span>North Gallery</span></a>
+<h3 class="gh" data-g="heritage">Open Heritage: Keys to Raynham</h3>
+<a class="ph" href="/raynham/guide/img/heritage-aerial.webp" data-id="heritage-aerial" data-g="heritage"><img src="/raynham/guide/img/t-heritage-aerial.webp" width="480" height="300" loading="lazy" decoding="async" alt="Open Heritage Pavilion"><span>Open Heritage Pavilion</span></a>
+<a class="ph" href="/raynham/guide/img/heritage-hall.webp" data-id="heritage-hall" data-g="heritage"><img src="/raynham/guide/img/t-heritage-hall.webp" width="480" height="300" loading="lazy" decoding="async" alt="Open Heritage: Keys to Raynham"><span>Open Heritage: Keys to Raynham</span></a>
+<h3 class="gh" data-g="stavanger">Gamle Stavanger, Vågen Harbour &amp; Sailing Club</h3>
+<a class="ph" href="/raynham/guide/img/stavanger-old.webp" data-id="stavanger-old" data-g="stavanger"><img src="/raynham/guide/img/t-stavanger-old.webp" width="480" height="300" loading="lazy" decoding="async" alt="Gamle Stavanger"><span>Gamle Stavanger</span></a>
+<a class="ph" href="/raynham/guide/img/stavanger-harbour.webp" data-id="stavanger-harbour" data-g="stavanger"><img src="/raynham/guide/img/t-stavanger-harbour.webp" width="480" height="300" loading="lazy" decoding="async" alt="Vågen Harbour"><span>Vågen Harbour</span></a>
+<a class="ph" href="/raynham/guide/img/stavanger-club.webp" data-id="stavanger-club" data-g="stavanger"><img src="/raynham/guide/img/t-stavanger-club.webp" width="480" height="300" loading="lazy" decoding="async" alt="Sailing Club Marina"><span>Sailing Club Marina</span></a>
+<a class="ph" href="/raynham/guide/img/stavanger-dock.webp" data-id="stavanger-dock" data-g="stavanger"><img src="/raynham/guide/img/t-stavanger-dock.webp" width="480" height="300" loading="lazy" decoding="async" alt="Sailing Club Boardwalk"><span>Sailing Club Boardwalk</span></a>
+<h3 class="gh" data-g="bsu">Bridgewater State University Campus &amp; Athletics</h3>
+<a class="ph" href="/raynham/guide/img/bsu-quad.webp" data-id="bsu-quad" data-g="bsu"><img src="/raynham/guide/img/t-bsu-quad.webp" width="480" height="300" loading="lazy" decoding="async" alt="Campus &amp; Boyden Hall"><span>Campus &amp; Boyden Hall</span></a>
+<a class="ph" href="/raynham/guide/img/bsu-green.webp" data-id="bsu-green" data-g="bsu"><img src="/raynham/guide/img/t-bsu-green.webp" width="480" height="300" loading="lazy" decoding="async" alt="Boyden Hall Quad"><span>Boyden Hall Quad</span></a>
+<a class="ph" href="/raynham/guide/img/bsu-tinsley.webp" data-id="bsu-tinsley" data-g="bsu"><img src="/raynham/guide/img/t-bsu-tinsley.webp" width="480" height="300" loading="lazy" decoding="async" alt="Tinsley Center"><span>Tinsley Center</span></a>
+<a class="ph" href="/raynham/guide/img/bsu-iac.webp" data-id="bsu-iac" data-g="bsu"><img src="/raynham/guide/img/t-bsu-iac.webp" width="480" height="300" loading="lazy" decoding="async" alt="Indoor Athletic Complex"><span>Indoor Athletic Complex</span></a>
+<h3 class="gh" data-g="space">Starship Catch Tower, Frontier Tech &amp; Space Collection</h3>
+<a class="ph" href="/raynham/guide/img/starship-tower.webp" data-id="starship-tower" data-g="space"><img src="/raynham/guide/img/t-starship-tower.webp" width="480" height="300" loading="lazy" decoding="async" alt="Orbital Catch Tower"><span>Orbital Catch Tower</span></a>
+<a class="ph" href="/raynham/guide/img/starship-aerial.webp" data-id="starship-aerial" data-g="space"><img src="/raynham/guide/img/t-starship-aerial.webp" width="480" height="300" loading="lazy" decoding="async" alt="Catch Tower from Above"><span>Catch Tower from Above</span></a>
+<a class="ph" href="/raynham/guide/img/gemini-xii.webp" data-id="gemini-xii" data-g="space"><img src="/raynham/guide/img/t-gemini-xii.webp" width="480" height="300" loading="lazy" decoding="async" alt="Gemini XII &amp; Space Collection"><span>Gemini XII &amp; Space Collection</span></a>
+<a class="ph" href="/raynham/guide/img/frontier-tech.webp" data-id="frontier-tech" data-g="space"><img src="/raynham/guide/img/t-frontier-tech.webp" width="480" height="300" loading="lazy" decoding="async" alt="Frontier Tech &amp; Companies Watch"><span>Frontier Tech &amp; Companies Watch</span></a>
+<a class="ph" href="/raynham/guide/img/musk-display.webp" data-id="musk-display" data-g="space"><img src="/raynham/guide/img/t-musk-display.webp" width="480" height="300" loading="lazy" decoding="async" alt="Tech &amp; Companies Display Hall"><span>Tech &amp; Companies Display Hall</span></a>
+<h3 class="gh" data-g="rail">Old Colony Railroad</h3>
+<a class="ph" href="/raynham/guide/img/oldcolony-depot.webp" data-id="oldcolony-depot" data-g="rail"><img src="/raynham/guide/img/t-oldcolony-depot.webp" width="480" height="300" loading="lazy" decoding="async" alt="Old Colony Railroad Depot"><span>Old Colony Railroad Depot</span></a>
+<a class="ph" href="/raynham/guide/img/oldcolony-yard.webp" data-id="oldcolony-yard" data-g="rail"><img src="/raynham/guide/img/t-oldcolony-yard.webp" width="480" height="300" loading="lazy" decoding="async" alt="Old Colony Rail Yard"><span>Old Colony Rail Yard</span></a>
+<h3 class="gh" data-g="legion">American Legion Post 405</h3>
+<a class="ph" href="/raynham/guide/img/legion-aerial.webp" data-id="legion-aerial" data-g="legion"><img src="/raynham/guide/img/t-legion-aerial.webp" width="480" height="300" loading="lazy" decoding="async" alt="American Legion Post 405"><span>American Legion Post 405</span></a>
+<a class="ph" href="/raynham/guide/img/legion-hall.webp" data-id="legion-hall" data-g="legion"><img src="/raynham/guide/img/t-legion-hall.webp" width="480" height="300" loading="lazy" decoding="async" alt="Post 405 Hall &amp; Grounds"><span>Post 405 Hall &amp; Grounds</span></a>
+<a class="ph" href="/raynham/guide/img/legion-pavilion.webp" data-id="legion-pavilion" data-g="legion"><img src="/raynham/guide/img/t-legion-pavilion.webp" width="480" height="300" loading="lazy" decoding="async" alt="Post 405 Pavilion"><span>Post 405 Pavilion</span></a>
+<h3 class="gh" data-g="landmarks">Pharos Lighthouse &amp; Palais de l&#x27;Étang du Roi</h3>
+<a class="ph" href="/raynham/guide/img/pharos.webp" data-id="pharos" data-g="landmarks"><img src="/raynham/guide/img/t-pharos.webp" width="480" height="300" loading="lazy" decoding="async" alt="Pharos Lighthouse"><span>Pharos Lighthouse</span></a>
+<a class="ph" href="/raynham/guide/img/palais.webp" data-id="palais" data-g="landmarks"><img src="/raynham/guide/img/t-palais.webp" width="480" height="300" loading="lazy" decoding="async" alt="Palais de l&#x27;Étang du Roi"><span>Palais de l&#x27;Étang du Roi</span></a>
+<h3 class="gh" data-g="raynham">Raynham Center, Greenhouse &amp; Houseboat</h3>
+<a class="ph" href="/raynham/guide/img/raynham-center.webp" data-id="raynham-center" data-g="raynham"><img src="/raynham/guide/img/t-raynham-center.webp" width="480" height="300" loading="lazy" decoding="async" alt="Raynham Center"><span>Raynham Center</span></a>
+<a class="ph" href="/raynham/guide/img/greenhouse-in.webp" data-id="greenhouse-in" data-g="raynham"><img src="/raynham/guide/img/t-greenhouse-in.webp" width="480" height="300" loading="lazy" decoding="async" alt="The Greenhouse"><span>The Greenhouse</span></a>
+<a class="ph" href="/raynham/guide/img/greenhouse-beach.webp" data-id="greenhouse-beach" data-g="raynham"><img src="/raynham/guide/img/t-greenhouse-beach.webp" width="480" height="300" loading="lazy" decoding="async" alt="Greenhouse, Beach &amp; Ring Road"><span>Greenhouse, Beach &amp; Ring Road</span></a>
+<a class="ph" href="/raynham/guide/img/houseboat.webp" data-id="houseboat" data-g="raynham"><img src="/raynham/guide/img/t-houseboat.webp" width="480" height="300" loading="lazy" decoding="async" alt="Houseboat on the Pond"><span>Houseboat on the Pond</span></a>
+</div></section>
+
+<div class="about">
+<h2>How to visit in 3D</h2>
+<ul style="margin:8px 0 0;padding-left:20px">
+<li><b>iPhone / Android:</b> tap <b>Enter 3D World</b>, or <b>Open this room in 3D</b> inside any photo. Drag to look; use the on-screen controls to move.</li>
+<li><b>Computer:</b> open vr.joshfreeman.org/raynham and use the keyboard and mouse.</li>
+<li><b>Meta Quest:</b> open vr.joshfreeman.org/raynham in the headset browser for full VR.</li>
+<li>Phone slowing down? Tap <b>Photos &amp; PDF</b> inside the 3D world to come back here.</li>
+</ul>
+</div>
+<footer>Screenshots are real views of the 3D world. Concept designs; nothing shown is built.<br>
+<a href="/raynham/mobile/">Quick mobile tour</a> · <a href="/raynham/?3d=1">Full 3D world</a> · <a href="/raynham/vr/plans/">Project Plans</a></footer>
+</main>
+<div class="dock">
+<a class="btn gold" href="/raynham/?3d=1">Enter 3D World</a>
+<a class="btn ghost" href="/raynham/guide/raynham-guide.pdf" download>Guide PDF</a>
+</div>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+<div class="top"><span id="lbn"></span><button class="x" id="lbx" aria-label="Close photo">×</button></div>
+<div class="stage"><img id="lbi" alt=""><button class="nv pv" id="lbp" aria-label="Previous photo">‹</button><button class="nv nx" id="lbq" aria-label="Next photo">›</button></div>
+<div class="cap"><b id="lbt"></b><p id="lbd"></p><div class="row"><a class="btn gold" id="lb3" href="/raynham/?3d=1">Open this room in 3D</a><button class="btn ghost" id="lbc" type="button">Close</button></div></div>
+</div>
+<script>
+(function(){
+var P=[{"id": "pond-aerial", "g": "pond", "t": "Raynham & Temple Terrace", "d": "The restored pond and its shoreline seen from above the temple terrace.", "s": "pond"}, {"id": "vesta-temple", "g": "pond", "t": "", "d": "The round , reached by a wide stair above the water.", "s": "vesta"}, {"id": "vesta-aerial", "g": "pond", "t": " from Above", "d": "The temple among the trees on the shore, looking out over the pond.", "s": "vesta"}, {"id": "pond-extent", "g": "pond", "t": "The Pond at Its Historic Size", "d": "Before 1675 the pond was about two miles long. This view shows the restored open water.", "s": "lake-extent"}, {"id": "museum-aerial", "g": "art", "t": "Raynham Museum", "d": "The pondside museum building and its grounds, from the air.", "s": "pondside-museum"}, {"id": "museum-entrance", "g": "art", "t": "Museum Entrance & Exhibition Hall", "d": "The entrance corridor into the multi-artist exhibition hall.", "s": "pondside-museum"}, {"id": "gallery-corridor", "g": "art", "t": "Multi-Artist Gallery", "d": "The central corridor and artist directory, with alcoves for each artist.", "s": "multi-artist-gallery"}, {"id": "north-gallery", "g": "art", "t": "North Gallery", "d": "A long hall of framed drawings and digital works, each with a museum plaque.", "s": "north-gallery"}, {"id": "heritage-aerial", "g": "heritage", "t": "Open Heritage Pavilion", "d": "The Open Heritage pavilion, set among the trees near the pond.", "s": "open-heritage"}, {"id": "heritage-hall", "g": "heritage", "t": "Open Heritage: Keys to Raynham", "d": "Exhibit panels along the main hall tell the story of the pond.", "s": "open-heritage"}, {"id": "stavanger-old", "g": "stavanger", "t": "Gamle Stavanger", "d": "Rows of white wooden houses with red-tiled roofs in the old quarter.", "s": "gamle-stavanger"}, {"id": "stavanger-harbour", "g": "stavanger", "t": "Vågen Harbour", "d": "Colorful harbour-front houses along the Vågen waterfront.", "s": "stavanger-harbor"}, {"id": "stavanger-club", "g": "stavanger", "t": "Sailing Club Marina", "d": "Sailboats and berths at the sailing club marina.", "s": "stavanger-sailing-club"}, {"id": "stavanger-dock", "g": "stavanger", "t": "Sailing Club Boardwalk", "d": "The clubhouse boardwalk, looking out over the masts.", "s": "stavanger-sailing-club"}, {"id": "bsu-quad", "g": "bsu", "t": "Campus & Boyden Hall", "d": "The campus quad with Boyden Hall and its clock tower at the center.", "s": "bsu-campus"}, {"id": "bsu-green", "g": "bsu", "t": "Boyden Hall Quad", "d": "A ground-level view across the lawn toward Boyden Hall.", "s": "bsu-campus"}, {"id": "bsu-tinsley", "g": "bsu", "t": "Tinsley Center", "d": "The Tinsley Center athletic and recreation building.", "s": "bsu-tinsley-center"}, {"id": "bsu-iac", "g": "bsu", "t": "Indoor Athletic Complex", "d": "The Indoor Athletic Complex and its entry plaza.", "s": "bsu-sporting-center"}, {"id": "starship-tower", "g": "space", "t": "Orbital Catch Tower", "d": "A full-scale illustrative catch tower with its launch table and tanks.", "s": "starship-catch"}, {"id": "starship-aerial", "g": "space", "t": "Catch Tower from Above", "d": "The steel tower and the pad area, from the air.", "s": "starship-catch"}, {"id": "gemini-xii", "g": "space", "t": "Gemini XII & Space Collection", "d": "A museum room of space artifacts and information boards.", "s": "gemini-xii"}, {"id": "frontier-tech", "g": "space", "t": "Frontier Tech & Companies Watch", "d": "Display boards on frontier technology and the companies behind it.", "s": "frontier-tech"}, {"id": "musk-display", "g": "space", "t": "Tech & Companies Display Hall", "d": "A hall of boards on space, electric vehicles, energy and AI companies.", "s": "musk-display"}, {"id": "oldcolony-depot", "g": "rail", "t": "Old Colony Railroad Depot", "d": "The brick Old Colony Railroad depot and its station plaza.", "s": "oldcolony"}, {"id": "oldcolony-yard", "g": "rail", "t": "Old Colony Rail Yard", "d": "Trains and tracks beside the depot, seen from above.", "s": "oldcolony"}, {"id": "legion-aerial", "g": "legion", "t": "American Legion Post 405", "d": "Post 405 and its parking and grounds on the shore of the pond.", "s": "legion405"}, {"id": "legion-hall", "g": "legion", "t": "Post 405 Hall & Grounds", "d": "The Post 405 hall, lot and lakeside grounds.", "s": "legion405"}, {"id": "legion-pavilion", "g": "legion", "t": "Post 405 Pavilion", "d": "The pavilion building beside the trees and water.", "s": "legion405-pavilion"}, {"id": "pharos", "g": "landmarks", "t": "Pharos Lighthouse", "d": "The Pharos lighthouse above the open water of Raynham.", "s": "pharos"}, {"id": "palais", "g": "landmarks", "t": "Palais de l'Étang du Roi", "d": "The palace facade, domed center pavilion and forecourt gardens.", "s": "palais-forecourt"}, {"id": "raynham-center", "g": "raynham", "t": "Raynham Center", "d": "Shops, roads and the town center of Raynham, Massachusetts.", "s": "raynham-center"}, {"id": "greenhouse-in", "g": "raynham", "t": "The Greenhouse", "d": "Inside the glass greenhouse, with raised beds and a brick walk.", "s": "greenhouse"}, {"id": "greenhouse-beach", "g": "raynham", "t": "Greenhouse, Beach & Ring Road", "d": "The shoreline beach and ring road with the greenhouse and the museum beyond.", "s": "greenhouse"}, {"id": "houseboat", "g": "raynham", "t": "Houseboat on the Pond", "d": "A houseboat floating on the open water of the restored pond.", "s": "houseboat"}];
+var chips=document.getElementById('chips'),grid=document.getElementById('grid');
+var groups=[["pond", "Pond & Temple"], ["art", "Art Museum"], ["heritage", "Open Heritage"], ["stavanger", "Stavanger"], ["bsu", "Bridgewater State"], ["space", "Space & Tech"], ["rail", "Old Colony Rail"], ["legion", "Legion Post 405"], ["landmarks", "Landmarks"], ["raynham", "Raynham & Pond"]];
+var cur='all',list=P.slice(),idx=0;
+function mk(k,l){var b=document.createElement('button');b.type='button';b.textContent=l;b.setAttribute('aria-pressed',k===cur);b.onclick=function(){setF(k)};b.dataset.k=k;chips.appendChild(b)}
+mk('all','All');groups.forEach(function(g){mk(g[0],g[1])});
+function setF(k){cur=k;[].forEach.call(chips.children,function(b){b.setAttribute('aria-pressed',b.dataset.k===k)});
+ list=P.filter(function(p){return k==='all'||p.g===k});
+ [].forEach.call(grid.children,function(el){var on=k==='all'||el.dataset.g===k;el.style.display=on?'':'none'})}
+grid.addEventListener('click',function(e){var a=e.target.closest('a.ph');if(!a)return;e.preventDefault();var id=a.dataset.id;idx=list.findIndex(function(p){return p.id===id});if(idx<0){setF('all');idx=list.findIndex(function(p){return p.id===id})}open(true)});
+var lb=document.getElementById('lb'),im=document.getElementById('lbi'),isOpen=false;
+function show(){var p=list[idx];im.src='/raynham/guide/img/'+p.id+'.webp';im.alt=p.t;document.getElementById('lbt').textContent=p.t;document.getElementById('lbd').textContent=p.d;
+ document.getElementById('lbn').textContent=(idx+1)+' / '+list.length;document.getElementById('lb3').href='/raynham/?spot='+p.s;
+ [1,-1].forEach(function(d){var q=list[(idx+d+list.length)%list.length];if(q){var i=new Image();i.src='/raynham/guide/img/'+q.id+'.webp'}})}
+function open(push){lb.hidden=false;lb.classList.add('on');document.body.style.overflow='hidden';isOpen=true;show();if(push){try{history.pushState({lb:1},'')}catch(e){}}}
+function close(fromPop){if(!isOpen)return;lb.classList.remove('on');lb.hidden=true;document.body.style.overflow='';isOpen=false;im.removeAttribute('src');if(!fromPop&&history.state&&history.state.lb){try{history.back()}catch(e){}}}
+function step(d){idx=(idx+d+list.length)%list.length;show()}
+document.getElementById('lbx').onclick=function(){close()};document.getElementById('lbc').onclick=function(){close()};
+document.getElementById('lbp').onclick=function(){step(-1)};document.getElementById('lbq').onclick=function(){step(1)};
+window.addEventListener('popstate',function(){close(true)});
+document.addEventListener('keydown',function(e){if(!isOpen)return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')step(-1);else if(e.key==='ArrowRight')step(1)});
+var sx=null,sy=null;lb.addEventListener('touchstart',function(e){if(e.touches.length===1){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
+lb.addEventListener('touchend',function(e){if(sx===null)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)step(dx<0?1:-1)},{passive:true});
+lb.addEventListener('click',function(e){if(e.target.classList.contains('stage'))close()});
+if(/^\/raynham/photos/.test(location.pathname)&&!location.hash){document.getElementById('photos').scrollIntoView()}
+var h=location.hash.slice(1);if(h&&groups.some(function(g){return g[0]===h})){setF(h);document.getElementById('photos').scrollIntoView()}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{
+ "id": "ECLSS-301", "title": "Habitat Life Support: Fault Detection, Isolation & Recovery", "short": "Habitat Life Support FDIR", "station": "hab", "par": 165, "minutes": 12,
+ "sbir": ["habitat health monitoring", "decision support", "crew autonomy without Mission Control", "cascading faults", "fault detection, isolation & recovery", "objective performance scoring"],
+ "scenario": "Mars habitat, Sol 302. Earth is behind the Sun: no contact with Mission Control for 9 days. Run the morning habitat health check. Expect the unexpected.",
+ "juniorScenario": "You're in charge of the Mars base today! Let's check that the air and power are all working.",
+ "lesson": {"title": "How a Mars base keeps you breathing", "text": "Every breath you take out puts carbon dioxide into the air. In a sealed habitat, CO2 scrubbers pull it back out; without them CO2 builds up and makes people sleepy, then sick. Oxygen generators split water into oxygen and hydrogen, and backup tanks cover failures. All of it runs on electricity, so one power fault can shut down the air system too. That chain reaction is called a cascading fault, and spotting the first cause is the key skill."},
+ "controls": [
+  {"id": "hhd", "label": "Health display", "jr": "Base screen"},
+  {"id": "scrub-a", "label": "CO2 scrubber A", "jr": "Air cleaner A"},
+  {"id": "scrub-b", "label": "CO2 scrubber B", "jr": "Air cleaner B"},
+  {"id": "fan", "label": "Cabin fan", "jr": "Fan"},
+  {"id": "o2gen", "label": "O2 generator", "jr": "Air maker"},
+  {"id": "o2tank", "label": "O2 reserve valve", "jr": "Spare air tank"},
+  {"id": "iso", "label": "Module isolation", "jr": "Close a door"},
+  {"id": "bus-a", "label": "Power bus A", "jr": "Power A"},
+  {"id": "bus-b", "label": "Power bus B reset", "jr": "Power B"},
+  {"id": "shed", "label": "Load shed", "jr": "Turn off extras"},
+  {"id": "batt", "label": "Battery backup", "jr": "Backup battery"},
+  {"id": "log", "label": "Log & crew report", "jr": "Write it down"}
+ ],
+ "readouts": [
+  {"id": "co2", "label": "Cabin CO2", "unit": "mmHg", "nominal": 2.6, "hi": 4.0},
+  {"id": "o2", "label": "O2 partial pressure", "unit": "kPa", "nominal": 21.0, "lo": 19.5},
+  {"id": "busb", "label": "Power bus B", "unit": "V", "nominal": 120, "lo": 110},
+  {"id": "press", "label": "Habitat pressure", "unit": "kPa", "nominal": 101.3, "lo": 99}
+ ],
+ "steps": [
+  {"ctl": "hhd", "say": "Open the habitat health display and review all systems.", "junior": "Look at the base screen."},
+  {"ctl": "bus-a", "say": "Verify power bus A, 120 volts.", "junior": "Check power A is on."},
+  {"ctl": "scrub-a", "say": "Verify CO2 scrubber A is running.", "junior": "Check air cleaner A is working."},
+  {"ctl": "fan", "say": "Verify cabin fan flow.", "junior": "Check the fan is spinning.", "jr": false},
+  {"ctl": "o2gen", "say": "Verify the O2 generator output.", "junior": "Check the air maker is making air."},
+  {"ctl": "batt", "say": "Verify battery backup is charged.", "junior": "Check the backup battery.", "jr": false},
+  {"ctl": "log", "say": "Log the habitat health check and brief the crew.", "junior": "Write down that everything is OK."}
+ ],
+ "faults": [
+  {"id": "co2-scrubber", "title": "CO2 scrubber A bed saturated", "alarm": "HABITAT CAUTION: cabin CO2 5.8 millimeters and rising", "jrAlarm": "Oh no! There's too much breathed-out air. An air cleaner is full!",
+   "effect": {"co2": 5.8}, "cause": "CO2 is rising while the fan and oxygen are normal, which points to scrubber A. Stop scrubber A, start scrubber B, and confirm fan flow.",
+   "steps": [
+    {"ctl": "hhd", "say": "Open the habitat health display and find the source.", "junior": "Look at the base screen."},
+    {"ctl": "scrub-a", "say": "Isolate scrubber A: switch it off for regeneration.", "junior": "Turn off the full air cleaner A."},
+    {"ctl": "scrub-b", "say": "Bring scrubber B online.", "junior": "Turn on air cleaner B."},
+    {"ctl": "fan", "say": "Confirm cabin fan flow through scrubber B.", "junior": "Check the fan.", "jr": false}
+   ]},
+  {"id": "o2-drop", "title": "O2 pressure drop (module leak)", "alarm": "HABITAT WARNING: O2 partial pressure 19.1 kilopascals, habitat pressure falling", "jrAlarm": "The base is slowly losing air!",
+   "effect": {"o2": 19.1, "press": 97.8}, "cause": "O2 and total pressure are both falling, so this is a leak, not a generator failure. Isolate the leaking module, open the O2 reserve, then confirm the generator.",
+   "steps": [
+    {"ctl": "hhd", "say": "Open the habitat health display. Is it a leak or a generator fault?", "junior": "Look at the base screen."},
+    {"ctl": "iso", "say": "Close the module isolation hatch on the leaking module.", "junior": "Close the door to the leaky room."},
+    {"ctl": "o2tank", "say": "Open the O2 reserve valve to restore partial pressure.", "junior": "Open the spare air tank."},
+    {"ctl": "o2gen", "say": "Confirm the O2 generator is at full output.", "junior": "Check the air maker.", "jr": false}
+   ]},
+  {"id": "power-bus-b", "title": "Power bus B undervoltage", "alarm": "HABITAT CAUTION: power bus B 96 volts, undervoltage", "jrAlarm": "Some of the power just went out!",
+   "effect": {"busb": 96}, "cause": "Bus B dropped while bus A is fine. Shed non-essential loads first, reset bus B, then confirm the battery is carrying the load. Bus B also feeds scrubber A, so watch CO2.",
+   "steps": [
+    {"ctl": "hhd", "say": "Open the habitat health display and identify the bus.", "junior": "Look at the base screen."},
+    {"ctl": "shed", "say": "Shed non-essential loads.", "junior": "Turn off the extra things to save power."},
+    {"ctl": "bus-b", "say": "Reset power bus B.", "junior": "Restart power B."},
+    {"ctl": "batt", "say": "Confirm battery backup is carrying the load.", "junior": "Check the backup battery.", "jr": false}
+   ], "cascade": "co2-scrubber", "cascadeNote": "Cascade: the bus B dropout stopped scrubber A."}
+ ]
+}

@@ -12,7 +12,7 @@ import { buildKsiaz } from './ksiaz.js?v=ksiaz1';
 //   - Scandia (10 km Circular Norway–Sweden Peninsula Administrative Capital, Svinesund / Iddefjord, NO/SE)
 //   - Albion (12 km Federal Octagon, Venonis Core, UK)
 //   - Palaces & Conservatory (14 Walkable Classical Palaces)
-//   - Fowling Pond (~1600 Historic Landscape, Raynham, MA)
+//   - Raynham (~1600 Historic Landscape, Raynham, MA)
 //   - Washington, D.C. (Restored 10 x 10-mile Federal Diamond & White House)
 // ============================================================================
 
@@ -135,7 +135,7 @@ export const WORLD_BUILDS = [
     id: 'fowling',
     unitsPerKm: 1000,
     spot: 'fowling',
-    name: 'Fowling Pond',
+    name: 'Raynham',
     subtitle: 'Raynham, MA · ~1600',
     lat: 41.9330,
     lon: -71.0450,
@@ -977,7 +977,7 @@ export function buildWorldMap() {
     planBox3D(g, 2.4, 1.8, 0.6, 0.05, 0.3, 0xBFD8E0);
   }
 
-  // ---- Fowling Pond (~1600): pond, woods ----
+  // ---- Raynham (~1600): pond, woods ----
   {
     const g = planGroupFor(byId('fowling'));
     planPoly(g, planEllipse(0, 0, 2.9, 3.3), 0x2F5A2B, 0.85, 4.3);

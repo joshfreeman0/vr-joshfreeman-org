@@ -1,0 +1,370 @@
+{
+ "version": 1,
+ "updated": "2026-12-01",
+ "note": "Project plans from the Buildings and Design folders, built in Raynham. Family-friendly, low-poly, procedural.",
+ "plans": [
+  {
+   "slug": "drive-plans",
+   "title": "Drive Plans Concourse",
+   "folder": "(hub)",
+   "status": "built",
+   "dest": "FP_ROOMS room \"Drive Plans\" (own ground, sky and lights): concourse hub",
+   "facts": [
+    "Every project plan from the Buildings and Design folders, one pylon per plan.",
+    "Walk to a pylon and click Go, or use Go to > Earth places > Drive Project Plans."
+   ],
+   "url": "https://vr.joshfreeman.org/raynham/?spot=drive-plans"
+  },
+  {
+   "slug": "widett-stadium",
+   "title": "Widett Circle Stadium & Park",
+   "folder": "Buildings / Widett Circle Stadium",
+   "place": "Widett Circle, Boston, MA",
+   "status": "built",
+   "dest": "FP_ROOMS room \"Drive Plans\" (own ground, sky and lights): Widett scene",
+   "facts": [
+    "80,000 seats (expandable to about 88,000) with a fully retractable roof.",
+    "Signature arch about 450 ft (137 m) tall over the bowl.",
+    "About 40 acres of park deck built on structure over the rail yard.",
+    "Ring of apartment towers, an underground station and a riverside park.",
+    "Family edition: no adult venues; the private residence in the plan is not shown."
+   ],
+   "url": "https://vr.joshfreeman.org/raynham/?spot=widett-stadium"
+  },
+  {
+   "slug": "barn-of-animals",
+   "title": "The Barn of Animals (all-ages)",
+   "folder": "Buildings / The Barn of Animals - Boston Mega Club",
+   "place": "Widett Circle, Boston, MA",
+   "status": "built",
+   "dest": "FP_ROOMS room \"Drive Plans\" (own ground, sky and lights): Barn scene",
+   "facts": [
+    "A giant gambrel barn: 640 x 440 ft footprint (6.5 acres) on about 24 acres.",
+    "Main Barn 150,000 gsf under glulam gambrel trusses with 82 ft (25 m) clear.",
+    "Hay-loft DJ booth over a 100 x 60 ft pool, plus a 44,800 sq ft Rooftop Pasture.",
+    "Built here as an all-ages, alcohol-free family music barn: the 21+ section and the bars are left out."
+   ],
+   "url": "https://vr.joshfreeman.org/raynham/?spot=barn-of-animals"
+  },
+  {
+   "slug": "calf-pasture",
+   "title": "Calf Pasture Pumping Station",
+   "folder": "Buildings / Calf Pasture Pumping Station",
+   "place": "Columbia Point, Dorchester, Boston, MA",
+   "status": "built",
+   "dest": "FP_ROOMS room \"Drive Plans\" (own ground, sky and lights): Calf Pasture scene",
+   "facts": [
+    "Boston Main Drainage pumping station, 1883-84, on Columbia Point.",
+    "Engine House about 201 x 72 ft, three-storey centre with a gable-on-hip roof.",
+    "Gate House about 25 x 32 ft; the Coal House (129 x 59.5 ft) stood parallel.",
+    "Plan: restore it as a public venue, paid for partly by a ground lease of the adjacent 10 acres (Lots A 5.8 ac + B 4.2 ac)."
+   ],
+   "url": "https://vr.joshfreeman.org/raynham/?spot=calf-pasture"
+  },
+  {
+   "slug": "linden-court-tennis",
+   "title": "Linden Street Court Tennis (Harvard)",
+   "folder": "Buildings / Harvard Linden Street Court Tennis",
+   "place": "6-8 Linden St, Cambridge, MA",
+   "status": "built",
+   "dest": "FP_ROOMS room \"Drive Plans\" (own ground, sky and lights): Linden scene",
+   "facts": [
+    "A 1908 brick court-tennis building on Linden Street, Cambridge.",
+    "Its shell fits a modern court: about 110 x 39 ft with penthouses about 7 ft high on three sides.",
+    "Net 3 ft at the centre rising to 5 ft at the sides; dedans, tambour and grille.",
+    "About 45-48 courts are in play worldwide."
+   ],
+   "url": "https://vr.joshfreeman.org/raynham/?spot=linden-court-tennis"
+  },
+  {
+   "slug": "king-philip-tennis",
+   "title": "King Philip Tennis Courts (Borden Colony)",
+   "folder": "Buildings / King Philip Tennis Courts",
+   "place": "Borden Colony recreation land, Raynham, MA",
+   "status": "built",
+   "dest": "FP_ROOMS room \"Drive Plans\" (own ground, sky and lights): King Philip scene",
+   "facts": [
+    "Two restored tennis courts, each on a 60 x 120 ft pad with fencing and run-off.",
+    "A separate pickleball pad: two courts at 30 x 60 ft each.",
+    "On the town recreation parcel of about 98 acres, beside the Senior Center."
+   ],
+   "url": "https://vr.joshfreeman.org/raynham/?spot=king-philip-tennis"
+  },
+  {
+   "slug": "raynham-ms-tennis",
+   "title": "Tennis Courts (Raynham, MA)",
+   "folder": "Buildings / Tennis Courts",
+   "place": "Raynham, MA",
+   "status": "built",
+   "dest": "FP_ROOMS room \"Drive Plans\" (own ground, sky and lights): Raynham MS scene",
+   "facts": [
+    "Two hard courts rebuilt on standard 60 x 120 ft pads, with new fencing and nets.",
+    "On the 40.69-acre school parcel, for school teams and town residents."
+   ],
+   "url": "https://vr.joshfreeman.org/raynham/?spot=raynham-ms-tennis"
+  },
+  {
+   "slug": "bsu-tennis",
+   "title": "BSU Tennis Complex",
+   "folder": "Design / BSU Tennis Complex",
+   "place": "Bridgewater State University, Bridgewater, MA",
+   "status": "built",
+   "dest": "FP_ROOMS room \"Drive Plans\" (own ground, sky and lights): BSU scene",
+   "facts": [
+    "Indoor hall: 6 courts side by side in 60 x 130 ft bays (360 x 130 ft), about 40 ft clear.",
+    "Support wing 360 x 70 ft and a training gym 130 x 80 ft; about 103,000 gsf.",
+    "8 outdoor courts in two banks of 4 (each 240 x 120 ft) with a 30 ft spine.",
+    "A full dual match (6 singles, 3 doubles) can be played indoors at once."
+   ],
+   "url": "https://vr.joshfreeman.org/raynham/?spot=bsu-tennis"
+  },
+  {
+   "slug": "taunton-state-hospital",
+   "title": "Taunton State Hospital Regeneration",
+   "folder": "Buildings / Taunton State Hospital Regeneration",
+   "place": "Taunton State Hospital campus, Taunton, MA",
+   "status": "built",
+   "dest": "FP_ROOMS room \"Drive Plans\" (own ground, sky and lights): Taunton scene",
+   "facts": [
+    "About 125 acres on the west bank of the Mill River.",
+    "The domed Kirkbride main building is gone; surviving buildings are refurbished.",
+    "Plan: apartments in the old buildings, a few new family homes, community uses and open space.",
+    "The operating hospital and youth services stay secure, separate and undisturbed."
+   ],
+   "url": "https://vr.joshfreeman.org/raynham/?spot=taunton-state-hospital"
+  },
+  {
+   "slug": "ados-israel",
+   "title": "Ados Israel Synagogue",
+   "folder": "Buildings / Ados Israel Synagogue",
+   "place": "Pearl Street, Hartford, CT",
+   "status": "built",
+   "dest": "FP_ROOMS room \"Drive Plans\" (own ground, sky and lights): Ados Israel scene",
+   "facts": [
+    "Georgian Revival, 1924: a two-storey brick building, gable end to the street.",
+    "Rusticated limestone first storey; pediment on engaged columns over the entry.",
+    "The pediment still reads CONGREGATION ADOS ISRAEL in Hebrew and English.",
+    "Large round-arched window on the second floor. Plan: restore and reopen it."
+   ],
+   "url": "https://vr.joshfreeman.org/raynham/?spot=ados-israel"
+  },
+  {
+   "slug": "goodmayes",
+   "title": "Goodmayes Complex Upgrade",
+   "folder": "Buildings / Goodmayes Complex Upgrade",
+   "place": "Barley Lane, Goodmayes, London Borough of Redbridge",
+   "status": "built",
+   "dest": "FP_ROOMS room \"Drive Plans\" (own ground, sky and lights): Goodmayes scene (with the Redbridge Council board)",
+   "facts": [
+    "Redbridge Local Plan site: around 500 homes, a secondary school and a health hub.",
+    "Converts the 1897-1901 asylum ranges beside King George Hospital and Sunflowers Court.",
+    "Working hospitals stay in use; the Redbridge Council housing and health ideas are on a board here."
+   ],
+   "url": "https://vr.joshfreeman.org/raynham/?spot=goodmayes"
+  },
+  {
+   "slug": "nhs-model-ward",
+   "title": "NHS Mental Health Upgrade: model ward",
+   "folder": "Buildings / NHS Mental Health Upgrade",
+   "place": "England (programme)",
+   "status": "built",
+   "dest": "FP_ROOMS room \"Drive Plans\" (own ground, sky and lights): model ward scene",
+   "facts": [
+    "Finish removing dormitories: 387 beds to single rooms.",
+    "Add about 200 secure beds.",
+    "Replace about 3,200 pre-1948 ward beds with modern wards like this one.",
+    "Model: single en-suite rooms around a garden courtyard with daylight everywhere."
+   ],
+   "url": "https://vr.joshfreeman.org/raynham/?spot=nhs-model-ward"
+  },
+  {
+   "slug": "london-at-risk",
+   "title": "London: Vacant & At-Risk Buildings",
+   "folder": "Buildings / London - Vacant & At-Risk Buildings",
+   "place": "Greater London (19 buildings, 33-borough register)",
+   "status": "built",
+   "dest": "FP_ROOMS room \"Drive Plans\" (own ground, sky and lights): London at-risk plaza",
+   "facts": [
+    "19 buildings from the plan, each as a small model with its own plaque.",
+    "Also: the At-Risk Register across all 33 London boroughs.",
+    "Palace of Westminster can also be seen live at ?spot=ldn-parliament."
+   ],
+   "url": "https://vr.joshfreeman.org/raynham/?spot=london-at-risk"
+  },
+  {
+   "slug": "aquaponics-farm",
+   "title": "Aquaponics City Farm",
+   "folder": "Buildings / Aquaponics",
+   "place": "Urban plot (site to be chosen), London",
+   "status": "built",
+   "dest": "FP_ROOMS room \"Drive Plans\" (own ground, sky and lights): Aquaponics scene",
+   "facts": [
+    "512 m2 Venlo glasshouse (40 x 12.8 m) plus a 115 m2 headhouse with a farm cafe.",
+    "187 m2 of rafts plus 42 m2 of Dutch buckets; about 105 m3 of system water.",
+    "Fish (tilapia) feed the plants; the plants clean the water."
+   ],
+   "url": "https://vr.joshfreeman.org/raynham/?spot=aquaponics-farm"
+  },
+  {
+   "slug": "cohousing",
+   "title": "Cohousing: 12 homes and a common house",
+   "folder": "Buildings / Cohousing",
+   "place": "Reference infill plot (180 x 130 ft)",
+   "status": "built",
+   "dest": "FP_ROOMS room \"Drive Plans\" (own ground, sky and lights): Cohousing scene",
+   "facts": [
+    "12 homes on two floors above a shared ground-floor common house.",
+    "Common kitchen and dining for about 30, laundry, guest room, workshop.",
+    "36 ft building depth; street to the south, shared garden to the north."
+   ],
+   "url": "https://vr.joshfreeman.org/raynham/?spot=cohousing"
+  },
+  {
+   "slug": "thermae-vita",
+   "title": "Thermae Vita: Roman bathhouse & makers' workshop",
+   "folder": "Buildings / Spas",
+   "place": "Site to be chosen",
+   "status": "built",
+   "dest": "FP_ROOMS room \"Drive Plans\" (own ground, sky and lights): Thermae Vita scene",
+   "facts": [
+    "A Roman-style public bathhouse of about 14,000 sq ft plus a garden.",
+    "Tepidarium (warm), caldarium (hot) and frigidarium (cold) pools, steam and sauna.",
+    "A makers' workshop wing where people learn crafts, and quiet garden rooms."
+   ],
+   "url": "https://vr.joshfreeman.org/raynham/?spot=thermae-vita"
+  },
+  {
+   "slug": "barnyard-garden",
+   "title": "Barnyard Pets & Kitchen Garden",
+   "folder": "Buildings / Chicken Coop, Cat House, Dog House, Vegetable Garden",
+   "place": "Generic designs (no location shown)",
+   "status": "built",
+   "dest": "FP_ROOMS room \"Drive Plans\" (own ground, sky and lights): Barnyard scene",
+   "facts": [
+    "Little red gambrel-barn chicken coop for 4-6 hens with a run.",
+    "Insulated cat house (21 x 17 x 22 in outside) and a dog house for one medium dog.",
+    "Raised cedar vegetable beds for zone 6b.",
+    "Generic designs only: no home, yard or address is shown."
+   ],
+   "url": "https://vr.joshfreeman.org/raynham/?spot=barnyard-garden"
+  },
+  {
+   "slug": "walker",
+   "title": "Walker Memorial (MIT)",
+   "folder": "Buildings / Walker Memorial",
+   "status": "already-built",
+   "dest": "Home world (walker.js), already built",
+   "facts": [
+    "Already in Raynham."
+   ],
+   "url": "https://vr.joshfreeman.org/raynham/?spot=walker"
+  },
+  {
+   "slug": "bridgewater",
+   "title": "Bridgewater Correctional Complex: Raynham Corporate Base",
+   "folder": "Buildings / Bridgewater Correctional Complex",
+   "status": "already-built",
+   "dest": "Home world (prison.js), already built",
+   "facts": [
+    "Already in Raynham."
+   ],
+   "url": "https://vr.joshfreeman.org/raynham/?spot=bridgewater"
+  },
+  {
+   "slug": "lake-extent",
+   "title": "Raynham Restoration",
+   "folder": "Buildings / Raynham Restoration",
+   "status": "already-built",
+   "dest": "The pond world itself (lake extent view), already built",
+   "facts": [
+    "Already in Raynham. The private proposal document is not published."
+   ],
+   "url": "https://vr.joshfreeman.org/raynham/?spot=lake-extent"
+  },
+  {
+   "slug": "vault",
+   "title": "Raynham Bank Notes",
+   "folder": "Design / Raynham Bank Notes",
+   "status": "already-built",
+   "dest": "Bank compound (vault and /raynham/vr/bank/), already built",
+   "facts": [
+    "Already in Raynham."
+   ],
+   "url": "https://vr.joshfreeman.org/raynham/?spot=vault"
+  }
+ ],
+ "skipped": [
+  {
+   "folder": "Design / Backyard Property Reference",
+   "why": "private home"
+  },
+  {
+   "folder": "Design / Coop & Fence Site Notes",
+   "why": "private home"
+  },
+  {
+   "folder": "Design / Financial Plan",
+   "why": "private"
+  },
+  {
+   "folder": "Design / Front Yard",
+   "why": "private home"
+  },
+  {
+   "folder": "Design / Home & Property Plans",
+   "why": "private home and family"
+  },
+  {
+   "folder": "Design / House Expansion",
+   "why": "private home"
+  },
+  {
+   "folder": "Design / Jewelry Workshop Heritage",
+   "why": "marked private, family information"
+  },
+  {
+   "folder": "Design / Shed Organization",
+   "why": "paperwork tidy-up, not a building plan"
+  },
+  {
+   "folder": "Design / website work archive",
+   "why": "website archive, not a building plan"
+  },
+  {
+   "folder": "Design / Love Government",
+   "why": "website archive, not a building plan"
+  },
+  {
+   "folder": "Design / Money",
+   "why": "currency artwork, not a building plan"
+  },
+  {
+   "folder": "Design / Nov 18 online scrub",
+   "why": "website archive, not a building plan"
+  },
+  {
+   "folder": "Design / Settings Notebook Site",
+   "why": "website archive, not a building plan"
+  },
+  {
+   "folder": "Buildings / Fence",
+   "why": "site-specific to the private yard"
+  },
+  {
+   "folder": "Buildings / Exhibition",
+   "why": "marked private and confidential draft"
+  },
+  {
+   "folder": "Buildings / London House",
+   "why": "private residence"
+  },
+  {
+   "folder": "Buildings / Raynham Restoration (proposal document)",
+   "why": "marked private"
+  },
+  {
+   "folder": "Buildings / Barn of Animals and Widett: adults-only section, bars, private residence",
+   "why": "left out to keep Raynham family-friendly and private"
+  }
+ ]
+}

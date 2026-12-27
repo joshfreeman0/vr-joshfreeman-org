@@ -865,7 +865,7 @@ export async function buildMagdeburg(waterMat, renderer) {
   addPortal(makeVrPortal('nordia',   'Nordia',       'Øresund · 440 km N',                    forumX + 7,  fRimY, forumZ - 20, faceTo(forumX + 7,  forumZ - 20, forumX, forumZ)));
   addPortal(makeVrPortal('scandia',  'Scandia',      'Svinesund · 776 km N',                  forumX + 21, fRimY, forumZ - 20, faceTo(forumX + 21, forumZ - 20, forumX, forumZ)));
   addPortal(makeVrPortal('albion',   'Albion',       'UK Federal Capital · 886 km W',         hsrX + 34, hsrY + 0.5, hsrZ - 16, faceTo(hsrX + 34, hsrZ - 16, hsrX + 60, hsrZ)));
-  addPortal(makeVrPortal('fowling',  'Fowling Pond', 'Raynham 1600 VR',                       hsrX + 34, hsrY + 0.5, hsrZ,      faceTo(hsrX + 34, hsrZ,      hsrX + 60, hsrZ)));
+  addPortal(makeVrPortal('fowling',  'Raynham', 'Raynham 1600 VR',                       hsrX + 34, hsrY + 0.5, hsrZ,      faceTo(hsrX + 34, hsrZ,      hsrX + 60, hsrZ)));
   addPortal(makeVrPortal('world',    'World Map',    'All Builds · Unified World Map',        hsrX + 34, hsrY + 0.5, hsrZ + 16, faceTo(hsrX + 34, hsrZ + 16, hsrX + 60, hsrZ)));
 
   // ==========================================================================

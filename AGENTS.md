@@ -25,7 +25,8 @@ Josh Freeman created this tour in Raynham, Massachusetts, as art, 3D/VR, and des
 | `vr/world-map.js` | Unified satellite map of the public builds. |
 | `vr/palaces.js` and `vr/showcase/` | Palace showcase, interiors, and conservatory. |
 | `vr/*.js` | Individual worlds such as Danubia, Nordia, Albion, Rome, and the fortress cities. |
-| `vr/2026/` | Separate Fowling Pond 2026 scene. |
+| `vr/2026/` | Separate Raynham 2026 scene. |
+| `raynham/` | Moved Raynham restoration world. Public URL `/raynham/`. Its 3D files live under `raynham/vr/` so they do not collide with the capitals tour at `/vr/`. |
 | `vr/lib/` | Vendored Three.js, OrbitControls, VRButton, and GLTFLoader. |
 | `vr/models/` | Self-hosted GLB models and credits. |
 | `dc-vr/` | Washington, D.C. and White House 3D/VR page. |

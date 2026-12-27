@@ -2,23 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/load-meter.js?v=2" data-world="capitals"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fowling Pond VR (2026 world)</title>
-<meta name="description" content="Walk the lost Fowling Pond in Raynham, MA in 3D or VR: the pond rebuilt from real USGS elevation, King Philip's summer village, the King Philip St bridge, the railroad tunnel and the Pharøs lighthouse.">
+<title>Raynham VR (2026 world)</title>
+<meta name="description" content="Walk the lost Raynham in Raynham, MA in 3D or VR: the pond rebuilt from real USGS elevation, King Philip's summer village, the King Philip St bridge, the railroad tunnel and the Pharøs lighthouse.">
 <link rel="canonical" href="https://vr.joshfreeman.org/vr/2026/">
 <meta name="theme-color" content="#14263f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Josh Freeman">
-<meta property="og:title" content="Fowling Pond VR">
-<meta property="og:description" content="The lost Fowling Pond in Raynham, MA, rebuilt in 3D and VR from real elevation data, with King Philip's village and the Pharøs lighthouse.">
+<meta property="og:title" content="Raynham VR">
+<meta property="og:description" content="The lost Raynham in Raynham, MA, rebuilt in 3D and VR from real elevation data, with King Philip's village and the Pharøs lighthouse.">
 <meta property="og:url" content="https://vr.joshfreeman.org/vr/2026/">
 <meta property="og:image" content="https://vr.joshfreeman.org/vr/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="3D view of the reconstructed Fowling Pond with the Pharøs lighthouse">
+<meta property="og:image:alt" content="3D view of the reconstructed Raynham with the Pharøs lighthouse">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Fowling Pond VR">
-<meta name="twitter:description" content="The lost Fowling Pond in Raynham, MA, rebuilt in 3D and VR from real elevation data.">
+<meta name="twitter:title" content="Raynham VR">
+<meta name="twitter:description" content="The lost Raynham in Raynham, MA, rebuilt in 3D and VR from real elevation data.">
 <meta name="twitter:image" content="https://vr.joshfreeman.org/vr/og.jpg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -54,15 +55,15 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 </head>
 <body>
 <div id="info"><button id="info-toggle" aria-label="Show or hide info">ⓘ</button>
-<h1>Fowling Pond VR</h1>
-<p>Pine Swamp, Raynham / Taunton MA, with the old Fowling Pond filled back in at 17.0 m. Ground shape is real USGS 3DEP elevation (heights ×2 so the hills read).</p>
+<h1>Raynham VR</h1>
+<p>Pine Swamp, Raynham / Taunton MA, with the old Raynham filled back in at 17.0 m. Ground shape is real USGS 3DEP elevation (heights ×2 so the hills read).</p>
 <ul><li>Pharøs lighthouse at the southwest shore pin</li><li>King Philip's summer village (interpretation)</li><li>King Philip St on bridges over the water and marsh</li><li>Railroad in a tunnel under the pond, portals 1 mile out</li></ul>
 <p><b>Controls:</b> drag to look around, pinch or scroll to zoom, two fingers to pan, double tap to fly to a spot. In VR: point and pull the trigger to teleport, left stick to walk (hold grip for fast), right stick to turn, B/Y next place, A/X day or night.</p>
 <p><b>Flying:</b> tap <b>Fly</b> (or press F). Phone: drag to look, use the stick to move the way you look, ▲▼ to climb, Fast to speed up. Desktop: WASD to move, Space up, Shift down, hold B to boost, drag to look. In VR: click either thumbstick to fly or land. Left stick moves where you look, right stick up or down climbs, grip boosts. Landing settles you back on the ground.</p>
 <p style="color:#6a5a40">The shoreline is an estimate, not a survey. <a href="../">Back to the 1600 world</a></p></div>
 <div id="flyui"><div id="joy"><div id="joyk"></div></div><div id="flyr"><button id="fup" aria-label="Up">▲</button><button id="fdown" aria-label="Down">▼</button><button id="ffast">Fast</button></div></div>
 <div id="flyhint">Flying: drag to look, stick to move, ▲▼ to climb (desktop: WASD, Space up, Shift down, B boost, F to land)</div>
-<div id="status">Loading Fowling Pond…</div>
+<div id="status">Loading Raynham…</div>
 <div id="hud">
 <button data-view="overview">Overview</button><button data-view="lighthouse">Lighthouse</button><button data-view="village">Village</button><button data-view="bridge">Bridge</button><button data-view="north">North tunnel</button><button data-view="south">South tunnel</button><button id="night">Night</button><button id="flybtn">Fly</button>
 </div>

@@ -9,7 +9,7 @@ labels: enhancement
 Name the room, palace, city, or control. A sentence is enough.
 
 **Where would it live?**
-The main tour, a palace interior, Washington D.C., Fowling Pond 2026, the world map, or somewhere new.
+The main tour, a palace interior, Washington D.C., Raynham 2026, the world map, or somewhere new.
 
 **Why would this help the tour?**
 Say what feels missing today, or what you want to show.

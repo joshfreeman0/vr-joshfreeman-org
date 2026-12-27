@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solar System Transport Network - Raynham</title>
+<meta name="description" content="Raynham's Solar System Transport Network: Earth, the Moon Base, Mars, Jupiter and its moons, Saturn and its moons - every stop, route leg, delta-V, transit time and departure window, with one-click jumps into the 3D world.">
+<style>
+:root{--bg:#060d16;--card:#0d1a28;--line:#21384f;--ink:#e8f0f6;--mute:#8fa6ba;--gold:#ffe08a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 20px 8px;max-width:1200px;margin:0 auto}h1{margin:0;color:var(--gold);font-size:26px}header p{margin:6px 0 0;color:var(--mute)}
+main{max-width:1200px;margin:0 auto;padding:0 20px 40px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.jump a{background:#16324c;color:#d8ecff;text-decoration:none;padding:8px 12px;border-radius:8px;border:1px solid #2b5578;font-weight:600}.jump a:hover{background:#1f4466}
+.map{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;margin:10px 0 18px}svg{width:100%;height:auto;display:block}
+svg text{font:600 13px system-ui,sans-serif;fill:#fff}svg .sys{font-size:14px;opacity:.8}svg .leg{cursor:pointer}svg .node{cursor:pointer}
+#card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:18px;min-height:60px}#card h3{margin:0 0 4px;color:var(--gold)}#card .k{color:#8fd0ff;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:20px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#102236;color:#bcd6ea;font-size:13px}tr:hover td{background:#10253a}
+td .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}a{color:#9fd8ff}
+h2{color:#cfe3f2;font-size:19px;margin:22px 0 8px}.foot{color:var(--mute);font-size:13px}
+@media(max-width:720px){th:nth-child(5),td:nth-child(5){display:none}}
+</style></head><body>
+<header><h1>Solar System Transport Network</h1><p>Raynham's interplanetary routes: Earth, the Moon Base, Mars, Jupiter with its moons, and Saturn with its moons. Tap a stop or a route on the map for its card; every stop has a one-click jump into the 3D world.</p></header>
+<main>
+<div class="jump" id="jump"></div>
+<div class="map"><svg id="svg" viewBox="0 0 1000 580" role="img" aria-label="Network map"></svg></div>
+<div id="card"><span class="k">Map</span><div>Select a stop or route.</div></div>
+<h2>Route legs</h2><table id="legs"><thead><tr><th>Leg</th><th>Delta-V</th><th>Transit</th><th>Departure window</th><th>Notes</th></tr></thead><tbody></tbody></table>
+<h2>Stops</h2><table id="nodes"><thead><tr><th>Stop</th><th>Where</th><th>Distance</th><th>Radio delay</th><th>Go</th></tr></thead><tbody></tbody></table>
+<p class="foot" id="note"></p><p class="foot" id="src"></p>
+<p class="foot"><a href="/raynham/">Open Raynham</a> &middot; <a href="/raynham/">Front page</a></p>
+</main>
+<script>
+(async function(){
+ const D = await fetch('/raynham/vr/space/network/network.json?v=2').then(r=>r.json());
+ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const spotUrl = s => location.origin + '/raynham/?spot=' + encodeURIComponent(s);
+ const by = {}; D.nodes.forEach(n => by[n.id] = n);
+ const J = [['Moon Base','moon-base'],['Moon Base (aerial)','moon-base-air'],['Dispatch Terminal','moon-base-terminal'],['3D Network map','solar-network'],['Jupiter System','jupiter-hub'],['Saturn System','saturn-hub'],['Mars Colony','mars'],['Earth: Raynham pad','launchpad'],['Earth: Starbase','starbase'],['Whole Earth','whole-earth']];
+ document.getElementById('jump').innerHTML = J.map(([l,s]) => '<a href="' + spotUrl(s) + '">' + esc(l) + '</a>').join('');
+ const svg = document.getElementById('svg'), NS = 'http://www.w3.org/2000/svg', Y = y => y * 0.92 + 30;
+ const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; };
+ [['Earth',20,330,260,200,'#4fa3ff'],['Moon',300,300,140,240,'#d7d7d7'],['Mars',470,245,140,235,'#ff8a5c'],['Jupiter system',630,162,355,165,'#e0b080'],['Saturn system',520,0,470,150,'#e8d29a']].forEach(([n,x,y,w,h,c]) => {
+   el('rect', {x, y: Y(y), width: w, height: h * 0.92, rx: 10, fill: 'none', stroke: c, 'stroke-opacity': .4, 'stroke-width': 2}); const t = el('text', {x: x + 10, y: Y(y) + 20, class: 'sys', fill: c}); t.textContent = n; });
+ const legEls = {}, nodeEls = {};
+ D.legs.forEach(L => { const a = by[L.a], b = by[L.b]; const ln = el('line', {x1: a.xy[0], y1: Y(a.xy[1]), x2: b.xy[0], y2: Y(b.xy[1]), stroke: L.col, 'stroke-width': 4, 'stroke-opacity': .85, class: 'leg'});
+   const hit = el('line', {x1: a.xy[0], y1: Y(a.xy[1]), x2: b.xy[0], y2: Y(b.xy[1]), stroke: 'transparent', 'stroke-width': 16, class: 'leg'}); hit.addEventListener('click', () => sel({leg: L.id})); legEls[L.id] = ln; });
+ D.nodes.forEach(n => { const g = el('g', {class: 'node'}); el('circle', {cx: n.xy[0], cy: Y(n.xy[1]), r: 9, fill: n.col, stroke: '#061018', 'stroke-width': 3}, g); const t = el('text', {x: n.xy[0] + 13, y: Y(n.xy[1]) + 5}, g); t.textContent = n.short; g.addEventListener('click', () => sel({node: n.id})); nodeEls[n.id] = g; });
+ const card = document.getElementById('card');
+ function sel(s) { D.legs.forEach(L => { const on = s.leg === L.id || (s.node && (L.a === s.node || L.b === s.node)); legEls[L.id].setAttribute('stroke-opacity', on ? 1 : .2); legEls[L.id].setAttribute('stroke-width', on ? 7 : 4); });
+   if (s.leg) { const L = D.legs.find(l => l.id === s.leg), a = by[L.a], b = by[L.b];
+     card.innerHTML = '<span class="k">Route leg</span><h3>' + esc(L.name) + '</h3><div>' + esc(a.name) + ' &rarr; ' + esc(b.name) + '</div><div><b>Delta-V:</b> ' + esc(L.dv) + '</div><div><b>Transit:</b> ' + esc(L.time) + '</div><div><b>Window:</b> ' + esc(L.window) + '</div><div class="foot">' + esc(L.note) + '</div><div class="jump"><a href="' + spotUrl(a.spot) + '">Go to ' + esc(a.short) + '</a><a href="' + spotUrl(b.spot) + '">Go to ' + esc(b.short) + '</a></div>'; }
+   else { const n = by[s.node], legs = D.legs.filter(L => L.a === n.id || L.b === n.id);
+     card.innerHTML = '<span class="k">' + esc(n.kind) + ' &middot; ' + esc(n.sys) + '</span><h3>' + esc(n.name) + '</h3><div>' + esc(n.desc) + '</div><div><b>Where:</b> ' + esc(n.where) + '</div><div><b>Orbit / surface:</b> ' + esc(n.orbit) + '</div><div><b>Distance:</b> ' + esc(n.dist) + (n.light !== '-' ? ' &middot; <b>radio delay</b> ' + esc(n.light) : '') + '</div><div><b>Routes:</b> ' + legs.map(L => esc(L.name)).join('; ') + '</div><div class="jump"><a href="' + spotUrl(n.spot) + '">Go there in 3D</a></div>'; } }
+ document.querySelector('#legs tbody').innerHTML = D.legs.map(L => '<tr><td><span class="sw" style="background:' + L.col + '"></span><b>' + esc(L.name) + '</b></td><td>' + esc(L.dv) + '</td><td>' + esc(L.time) + '</td><td>' + esc(L.window) + '</td><td>' + esc(L.note) + '</td></tr>').join('');
+ document.querySelector('#nodes tbody').innerHTML = D.nodes.map(n => '<tr><td><span class="sw" style="background:' + n.col + '"></span><b>' + esc(n.name) + '</b><br><span class="foot">' + esc(n.kind) + '</span></td><td>' + esc(n.where) + '</td><td>' + esc(n.dist) + '</td><td>' + esc(n.light) + '</td><td><a href="' + spotUrl(n.spot) + '">?spot=' + esc(n.spot) + '</a></td></tr>').join('');
+ document.getElementById('note').textContent = D.note; document.getElementById('src').textContent = D.sources;
+})();
+</script>
+</body></html>

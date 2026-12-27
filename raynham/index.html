@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<base href="/raynham/vr/">
+<script src="/raynham/host-bridge.js?v=2"></script>
+<script src="/load-meter.js?v=3" data-world="raynham"></script>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script id="fp-nextgen-go">/* ?spot=nextgen-demo opens the Next-Gen Living Promenade demo: its own light page, loaded only on demand (nothing added to the world load) */(function(){var s=(new URLSearchParams(location.search).get("spot")||"").toLowerCase();if(/^(nextgen|nextgen-demo|next-gen|next-gen-demo|nextgen-promenade)$/.test(s))location.replace("/raynham/vr/nextgen/"+location.hash);})();</script>
+<script id="fp-mgate">/* phone quick-glance gate (mobile-guide): bare / on a smartphone shows a light card before any 3D loads; Quest/desktop untouched */
+(function(){var u=navigator.userAgent||'',q=location.search,w=Math.min(screen.width||9999,innerWidth||9999);
+var vr=/OculusBrowser|Quest|Pico|Wolvic|Mobile VR|\bVR\b|\bXR\b/.test(u);
+var phone=!vr&&(/iPhone|iPod|Android.+Mobile|Windows Phone|webOS|BlackBerry|Opera Mini|IEMobile/i.test(u)||(w<=768&&matchMedia('(pointer:coarse)').matches&&!/Macintosh|Windows NT|X11|CrOS/i.test(u)));
+window.FP_PHONE=phone;if(!phone)return;
+var go3d=/[?&](spot|vr|3d|full|room|go|nomp)=/i.test(q)||location.hash.length>1;try{if(sessionStorage.getItem('fp3d')==='1')go3d=true;}catch(e){}
+if(go3d){document.addEventListener('DOMContentLoaded',function(){var a=document.createElement('a');a.href='/raynham/guide/';a.id='fp-mguide';a.textContent='Photos & PDF';a.setAttribute('style','position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(150px + env(safe-area-inset-bottom));z-index:2147483000;font:600 12px/1 -apple-system,system-ui,sans-serif;color:#1b2430;background:rgba(255,211,77,.92);padding:8px 12px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)');document.body.appendChild(a);});return;}
+if(!/^\/raynham\/(vr\/?)?(index\.html)?$/.test(location.pathname))return;
+window.FP_MGATE=1;try{var pl=document.createElement('link');pl.rel='preload';pl.as='image';pl.href='/raynham/mobile/img/pond.webp';pl.setAttribute('fetchpriority','high');document.head.appendChild(pl);}catch(e){}
+document.write('<title>VR World · Josh Freeman</title><link rel="icon" href="/raynham/vr/img/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/raynham/vr/img/apple-touch-icon.png"><style>html,body{margin:0;background:#14324a;height:100%}#fpm{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;font:17px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;background:#2b5f8c url(/raynham/mobile/img/pond.webp) center/cover;padding:24px 20px calc(26px + env(safe-area-inset-bottom))}#fpm:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,28,44,.1),rgba(10,28,44,.45) 40%,rgba(10,28,44,.92))}#fpm>*{position:relative}#fpm b.k{font:700 13px Georgia,serif;letter-spacing:.28em;color:#ffd977}#fpm h1{font:700 32px/1.15 Georgia,serif;margin:8px 0 10px}#fpm p{margin:0 0 18px;color:#e6eef5}#fpm a{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:14px;font-weight:700;font-size:18px;text-decoration:none;margin-top:10px}#fpm .g{background:#ffd34d;color:#1b2430}#fpm .h{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.5)}#fpm small{display:block;margin-top:14px;color:#c9d7e3;font-size:14px;text-align:center}</style>'
++'<div id="fpm"><b class="k">RAYNHAM</b><h1>A historic pond, brought back to life in 3D</h1><p>A living virtual restoration of the pond in Raynham &amp; Taunton, MA, with an art museum, project plans, a school network and a Solar System spaceport.</p>'
++'<a class="g" href="/raynham/guide/#photos">Browse Photos</a><a class="h" href="/raynham/guide/raynham-guide.pdf" download>Download Guide (PDF)</a><a class="h" id="fpm3d" href="/raynham/?3d=1">Enter 3D World</a><a class="h" id="fpmsearch" href="/raynham/guide/#search">Search places</a><small>Photos and the PDF load instantly with no 3D. The 3D world is large and can be slow on some phones. <a href="/raynham/mobile/" style="display:inline;min-height:0;margin:0;font-size:inherit;color:#ffd977;text-decoration:underline">Quick tour</a></small></div>'
++'<script>document.getElementById("fpm3d").onclick=function(e){e.preventDefault();try{sessionStorage.setItem("fp3d","1")}catch(x){}location.replace("/raynham/?3d=1")};<\/script><plaintext style="display:none">');
+})();</script>
+<script id="fp-iceland">/* Iceland Refuge fast path: ?spot=iceland | iceland-inside | iceland-pad opens the refuge page (vr/iceland-shell.js) without building the whole world; ?world=1 opens it inside the world */
+(function(){var q=new URLSearchParams(location.search),s=(q.get('spot')||'').toLowerCase();if(!/^iceland(-[a-z]+)?$/.test(s)||s==='iceland-saucer-pad'||q.get('world')==='1'||window.FP_MGATE)return;window.FP_ICELAND_DIRECT=s;document.write('<script src="/raynham/vr/iceland-shell.js?v=2"><\/script><plaintext style="display:none">');})();</script>
+<title>VR World · Josh Freeman</title>
+<meta name="description" content="Josh Freeman's VR world: the Raynham pond restoration, Boston, MIT, other cities, and Mars. Works on Meta Quest, desktop and phone.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Josh Freeman">
+<meta property="og:title" content="VR World · Josh Freeman">
+<meta property="og:description" content="Josh Freeman's VR world: the Raynham pond restoration, Boston, MIT, other cities, and Mars. Works on Meta Quest, desktop and phone.">
+<meta property="og:url" content="https://vr.joshfreeman.org/raynham/">
+<meta property="og:image" content="https://vr.joshfreeman.org/raynham/vr/img/og-raynham-logo.jpg?v=2">
+<meta property="og:image:secure_url" content="https://vr.joshfreeman.org/raynham/vr/img/og-raynham-logo.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Raynham: the lighthouse at night with its light beams, the moon and a green aurora, framed in a gold border above gold RAYNHAM lettering">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VR World · Josh Freeman">
+<meta name="twitter:description" content="Raynham Restoration Plan v6 for Raynham &amp; Taunton, MA: explore the historic pond restored in 3D on real USGS terrain, with wetlands, a herring passage and King's Pond. Works on Meta Quest, desktop and phone.">
+<meta name="twitter:image" content="https://vr.joshfreeman.org/raynham/vr/img/og-raynham-logo.jpg?v=2">
+<meta name="twitter:image:alt" content="Raynham: the lighthouse at night with its light beams, the moon and a green aurora, framed in a gold border above gold RAYNHAM lettering">
+<link rel="manifest" href="/raynham/manifest.json">
+<link rel="manifest" href="/raynham/vr/manifest.webmanifest?v=2">
+<meta name="apple-mobile-web-app-title" content="VR World">
+<meta name="application-name" content="VR World">
+<link rel="icon" href="/raynham/vr/img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/raynham/vr/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/raynham/vr/img/favicon-16.png">
+<link rel="apple-touch-icon" href="/raynham/vr/img/apple-touch-icon.png">
+<link rel="icon" href="/raynham/icons/icon-192.png">
+<meta name="theme-color" content="#c9a24a">
+<!-- instant immersion (fx/instant.js): a sky backdrop + loading card painted at once, while the scripts below load -->
+<style>html,body{background:#9fc6e9 linear-gradient(180deg,#4f8fd6 0%,#8fbde8 38%,#d6e5ef 58%,#a9bfa0 60%,#6f8f72 78%,#4e6e5c 100%) fixed;min-height:100%;margin:0}#fpsplash{position:fixed;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:opacity .5s}#fpsplash.off{opacity:0}#fpsplash .c{width:min(86vw,460px);box-sizing:border-box;padding:16px 20px 14px;border-radius:16px;text-align:center;font-family:system-ui,sans-serif;background:rgba(18,32,52,.55);border:1px solid rgba(255,215,0,.55);color:#fff3c4;font-size:16px;box-shadow:0 8px 30px rgba(0,0,0,.25)}#fpsplash b{display:block;font:700 24px/1.2 Georgia,serif;letter-spacing:.14em;color:#ffd700;margin-bottom:8px}#fpsplash i{display:block;height:4px;margin:12px auto 0;width:60%;border-radius:2px;background:linear-gradient(90deg,transparent,#ffd700,transparent) no-repeat;background-size:50% 100%;animation:fpld 1.2s linear infinite}@keyframes fpld{from{background-position:-50% 0}to{background-position:150% 0}}#fpsplash~#load:not(.fail):not(.bg){display:none}</style>
+<link rel="preconnect" href="https://aframe.io" crossorigin><link rel="preconnect" href="https://cdn.aframe.io" crossorigin>
+<script id="fp-preload">/* first-visit speed (Dec 2026): start the terrain data and the small ground-photo previews downloading right away, in parallel with the scripts, instead of only after every script has run; the world still builds the same way */
+(function(){try{if(window.FP_MGATE||window.FP_ICELAND_DIRECT)return;var q=location.search,ua=navigator.userAgent||'',quest=/OculusBrowser|Quest/i.test(ua)||/[?&]quest=1/.test(q),vr=/OculusBrowser|Quest|Pico/i.test(ua),lite;
+if(/[?&]lite=1/.test(q))lite=true;else if(/[?&]full=1/.test(q))lite=false;else if(vr||/[?&]quest=1/.test(q)){lite=false;try{if(localStorage.getItem('fp.quality')==='lite')lite=true;}catch(e){}}else if(/iPhone|iPad|iPod|Android/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))lite=true;else lite=!!(navigator.deviceMemory&&navigator.deviceMemory<=4);
+if(/[?&]classic=1/.test(q)||/[?&]nopreload=1/.test(q))return;
+var h=document.head||document.documentElement,B='/raynham/vr/w3d/',add=function(u,as,cors){var l=document.createElement('link');l.rel='preload';l.as=as;l.href=B+u;if(cors)l.crossOrigin='anonymous';h.appendChild(l);};
+['terrain_t174.u16?v=2','fpwater_t174.bin?v=2','trees_t5.f32?v=4','water_t.json?v=10','ring_mid_t174.i16?v=2','ring_far.i16?v=1'].forEach(function(u){add(u,'fetch',1);});
+var pv=lite?['ortho_t_lite_p.webp?v=1','ring_mid_lite_p.webp?v=1','ring_far_lite_p.webp?v=1']:['ortho_t_p.webp?v=1','ortho_hi_t_p.webp?v=1',quest?'ring_mid_q_p.webp?v=1':'ring_mid_p.webp?v=1','ring_far_p.webp?v=1'];
+pv.forEach(function(u){add(u,'image',1);});}catch(e){}})();</script>
+<script src="/raynham/vr/fx/instant.js?v=4"></script>
+<div id="fpsplash"><div class="c"><b>VR WORLD</b><span id="fpsplash-s">Building the 3D world...</span><i></i></div></div>
+<script src="/raynham/vr/fx/fpux.js?v=2"></script>
+<script src="/raynham/vr/fx/fpsearch.js?v=7" defer></script>
+<script src="/raynham/vr/xrhold.js?v=2" data-features='{"requiredFeatures":["local-floor"],"optionalFeatures":["bounded-floor"]}'></script>
+<script src="/raynham/vr/lib/aframe-1.5.0.min.js?v=1"></script>
+<script src="/raynham/vr/fx/perf.js?v=6"></script>
+<script src="/raynham/vr/fx/questperf.js?v=1"></script>
+<script src="/raynham/vr/fx/farcull.js?v=2"></script>
+<script src="/raynham/vr/fx/fpreal.js?v=5"></script>
+<script src="/raynham/vr/fx/fptrees.js?v=6"></script>
+<script src="/raynham/vr/fx/palais-road.js?v=1"></script>
+<script>
+/* Quest cross-site hand-off (Mars Colony <-> Raynham): a page reached by navigating from inside an immersive session gets
+   navigator.xr 'sessiongranted' and may start its own immersive session without a click. Listen as early as possible (before the
+   scene exists), then enter as soon as the scene's renderer is up - never waiting for the world's assets. A-Frame's own listener is
+   registered later (when <a-scene> attaches) and can call enterVR() before the headset check has resolved, which would drop into
+   fake "fullscreen VR"; enterVR() is patched to wait for that check and to merge overlapping calls into one request. */
+(function () {
+  const P = customElements.get('a-scene') && customElements.get('a-scene').prototype;
+  if (P && !P._jfEnterPatched) { const orig = P.enterVR; P._jfEnterPatched = true;
+    P.enterVR = function (ar) { const sc = this; if (sc.is('vr-mode')) return Promise.resolve('Already in VR.'); if (sc._jfEntering) return sc._jfEntering;
+      const go = () => orig.call(sc, ar);
+      const pr = (navigator.xr && !ar && !sc.checkHeadsetConnected() ? navigator.xr.isSessionSupported('immersive-vr').catch(() => false).then(go) : go());
+      sc._jfEntering = Promise.resolve(pr).finally(() => { sc._jfEntering = null; }); return sc._jfEntering; }; }
+  window.JFVR_GRANTED = !!(window.JFXR && window.JFXR.granted);   /* xrhold.js (first script) may already hold the granted session */
+  if (!navigator.xr || !navigator.xr.addEventListener) return;
+  if (window.JFVR_GRANTED) enter(0);
+  if (window.getDigitalGoodsService !== undefined) enter(0);
+  navigator.xr.addEventListener('sessiongranted', () => { window.JFVR_GRANTED = true; console.log('xr: sessiongranted'); enter(0); });
+  function enter(n) { const sc = document.querySelector('a-scene');
+    if (!sc || !sc.renderer || !sc.systems || !sc.systems.webxr) { if (n < 600) setTimeout(() => enter(n + 1), 50); return; }
+    if (sc.is('vr-mode')) return; sc.enterVR().catch(e => console.warn('xr: granted enterVR failed', e)); }
+})();
+</script>
+<script>
+/* Quest (Oculus Browser / installed Raynham app): no logarithmic depth buffer. Log depth writes gl_FragDepth in every shader,
+   which switches off the Adreno GPU's early/low-res depth test (big fill-rate cost -> dropped frames -> the headset's warping
+   "image glitching") and makes polygonOffset do nothing, so wall boards and labels fought with their walls. In VR the near plane
+   is 0.15 m (exhibition halls raise it to 0.25 m) so the 24-bit depth buffer stays precise. ?logdepth=1 brings log depth back. */
+window.JFVR_NOLOGDEPTH = /OculusBrowser|Quest/i.test(navigator.userAgent) && !/[?&]logdepth=1/.test(location.search);
+document.addEventListener('DOMContentLoaded', function () {
+  const sc = document.querySelector('a-scene'); if (!sc || !window.JFVR_NOLOGDEPTH) return;
+  const r = sc.getAttribute('renderer'); if (typeof r === 'string') sc.setAttribute('renderer', r.replace(/logarithmicDepthBuffer:\s*true/, 'logarithmicDepthBuffer: false'));
+  sc.addEventListener('enter-vr', function () { const c = sc.camera; if (c && c.near < 0.15) { window._fpXrNear = c.near; c.near = 0.15; c.updateProjectionMatrix(); } });
+  sc.addEventListener('exit-vr', function () { const c = sc.camera; if (c && window._fpXrNear && c.near === 0.15) { c.near = window._fpXrNear; window._fpXrNear = 0; c.updateProjectionMatrix(); } });
+});
+</script>
+<script>
+/* A-Frame's text shader (msdf, a raw shader) has no logarithmic-depth code, so with logarithmicDepthBuffer on every a-text
+   lands at the wrong depth and hides behind its own button plane (the "all yellow" menu). Give it the same log depth as three. */
+(function () { if (window.JFVR_NOLOGDEPTH) return;   // no log depth on Quest: the stock text shader is already right
+  const S = AFRAME.shaders.msdf && AFRAME.shaders.msdf.Shader.prototype; if (!S || S.vertexShader.indexOf('vFragDepth') >= 0) return;
+  S.vertexShader = S.vertexShader.replace('out vec2 vUV;', 'out vec2 vUV;\nout float vFragDepth;').replace('vUV = uv;', 'vUV = uv;\n  vFragDepth = 1.0 + gl_Position.w;');
+  S.fragmentShader = S.fragmentShader.replace('in vec2 vUV;', 'in vec2 vUV;\nin float vFragDepth;\nuniform float logDepthBufFC;').replace('void main() {', 'void main() {\n  gl_FragDepth = log2(vFragDepth) * logDepthBufFC * 0.5 - 0.0002;');
+})();
+</script>
+<script>
+/* Lite tier for phones/tablets (iOS Safari has a tight WebGL memory limit): iOS/Android, iPadOS, or navigator.deviceMemory <= 4.
+   The Quest browser is full quality by default (crisp: antialiasing on, full framebuffer). ?lite=1 forces lite on, ?full=1 forces it off. */
+window.JFVR_LITE = (function () {
+  const q = location.search, ua = navigator.userAgent || '';
+  if (/[?&]lite=1/.test(q)) return true; if (/[?&]full=1/.test(q)) return false;
+  /* Quest: full quality by default. The lighter version is opt-in only: ?lite=1, or Settings > More > "Quality" (saved as fp.quality = lite). */
+  if (/OculusBrowser|Quest|Pico/i.test(ua) || /[?&]quest=1/.test(q)) { try { if (localStorage.getItem('fp.quality') === 'lite') return true; } catch (e) {} return false; }
+  if (/iPhone|iPad|iPod|Android/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return true;
+  return !!(navigator.deviceMemory && navigator.deviceMemory <= 4);
+})();
+</script>
+<script src="locomotion.js?v=20"></script>
+<script src="hd.js?v=7"></script>
+<script src="w3d/seasons.js?v=2"></script>
+<script src="w3d/sphinx.js?v=2"></script>
+<script src="w3d/world.js?v=30"></script>
+<script src="/raynham/vr/fx/roomloader.js?v=9"></script>
+<script src="w3d/rooms.js?v=6"></script>
+<script src="w3d/unlab.js?v=1"></script>
+<script src="w3d/opencambridge.js?v=1"></script>
+<script src="w3d/mit-corridor.js?v=2"></script>
+<script src="w3d/cities.js?v=14"></script>
+<script src="w3d/saucer.js?v=10"></script>
+<script src="w3d/bank-saucer.js?v=1"></script>
+<script src="w3d/office.js?v=1"></script>
+<script src="w3d/roam.js?v=4"></script>
+<script src="w3d/shore.js?v=3"></script>
+<script src="w3d/doors.js?v=1"></script>
+<script src="w3d/bank.js?v=12"></script>
+<script src="w3d/showcase.js?v=3"></script>
+<script src="w3d/wildlife.js?v=4"></script>
+<script src="w3d/watersound.js?v=1"></script>
+<script src="w3d/streets.js?v=12"></script>
+<script src="w3d/zoo.js?v=5"></script>
+<script src="w3d/transit.js?v=2"></script>
+<script src="w3d/fprooms.js?v=8"></script>
+<script src="w3d/launch.js?v=11"></script>
+<script src="w3d/starfleet.js?v=3"></script>
+<script src="w3d/exhibits/kit.js?v=2"></script>
+<script src="w3d/exhibits/hangar.js?v=1"></script>
+<script src="w3d/exhibits/spacecampus.js?v=2"></script>
+<script src="w3d/t30site.js?v=1"></script>
+<script src="w3d/versailles.js?v=2"></script>
+<script src="w3d/raynham.js?v=4"></script>
+<script src="w3d/verspark.js?v=2"></script>
+<script src="w3d/prison.js?v=1"></script>
+<!-- w3d/invite.js removed Dec 6 2026 with multiplayer (backup: /workspace/fp-fast-load/removed-mp/) -->
+<script src="w3d/clickfix.js?v=1"></script>
+<script src="w3d/softgpu.js?v=1"></script>
+<!-- w3d/friends.js removed Dec 6 2026 with multiplayer -->
+<script src="fpacct.js?v=2"></script>
+<script src="fpacct-ui.js?v=1"></script>
+<script src="w3d/founders.js?v=2"></script>
+<script src="w3d/vrpointer.js?v=6"></script>
+<script src="w3d/easymove.js?v=9"></script>
+<script src="w3d/wristmenu.js?v=28"></script>
+<script type="fp/defer" data-room="tiles3d" src="w3d/tiles3d.min.js?v=1"></script>
+<script type="fp/defer" data-room="firstlight" src="/raynham/vr/w3d/first-light-welcome-center.js?v=1"></script>
+<script src="w3d/gk.js?v=1"></script>
+<script src="w3d/realearth.js?v=19"></script>
+<script src="w3d/bostonarea.js?v=2"></script>
+<script src="w3d/bosnight.js?v=4"></script>
+<script src="w3d/londonarea.js?v=1"></script>
+<script src="w3d/davol.js?v=2"></script>
+<script src="w3d/fpplan.js?v=3"></script>
+<script src="w3d/lhlot.js?v=1"></script>
+<script src="w3d/walker.js?v=1"></script>
+<script src="/raynham/vr/w3d/walker-proposal.js?v=1"></script>
+<script src="w3d/bu-campus.js?v=3"></script>
+<script src="w3d/tauntonlib.js?v=2"></script>
+<script src="/raynham/vr/fx/stained-glass.js?v=1"></script>
+<script src="w3d/catholic.js?v=1"></script>
+<script src="w3d/raynhamcenter.js?v=2"></script>
+<script src="w3d/muskworks.js?v=1"></script>
+<script src="w3d/solarnetwork.js?v=2"></script>
+<script src="w3d/driveplans.js?v=1"></script>
+<script src="w3d/widett-rail.js?v=1"></script>
+<script src="w3d/stavanger.js?v=1"></script>
+<script src="w3d/demographic.js?v=4"></script>
+<script src="w3d/schoolnet.js?v=2"></script>
+<script src="w3d/greatlakes.js?v=1"></script>
+<script src="w3d/boats.js?v=3"></script>
+<script type="fp/defer" data-room="houseboat" src="w3d/houseboat.js?v=2"></script>
+<script src="w3d/daynight.js?v=4"></script>
+<script src="/raynham/vr/fx/roomnight.js?v=2"></script>
+<script src="w3d/banktower.js?v=2"></script>
+<script src="w3d/realism.js?v=1"></script>
+<script type="fp/defer" data-room="pharos" src="w3d/pharos.js?v=2"></script>
+<script src="w3d/grass.js?v=3"></script>
+<script src="w3d/home3d.js?v=6"></script>
+<script src="w3d/realtex.js?v=1"></script>
+<script src="w3d/coverup.js?v=6"></script>
+<script src="w3d/build.js?v=2"></script>
+<script src="w3d/oldcolonyworld.js?v=5"></script>
+<script src="w3d/raynhamchurch.js?v=1"></script>
+<script src="w3d/bsu-campus.js?v=3"></script>
+<script>
+/* Drag-to-look up/down on touch-style pointers (Quest browser 2D view): A-Frame look-controls only turns left/right for touch. */
+AFRAME.registerComponent('touch-pitch', {
+  init: function () {
+    let lastY = null; const c = this.el.sceneEl;
+    const lc = () => this.el.components['look-controls'];
+    const setup = () => {
+      const cv = c.canvas;
+      cv.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') lastY = e.clientY; });
+      cv.addEventListener('pointermove', e => {
+        if (lastY === null || c.is('vr-mode')) return;
+        const l = lc(); if (!l || !l.pitchObject) return;
+        const dy = e.clientY - lastY; lastY = e.clientY;
+        const r = l.pitchObject.rotation; r.x = Math.max(-Math.PI/2, Math.min(Math.PI/2, r.x + dy * 0.004));
+      });
+      ['pointerup','pointercancel','pointerleave'].forEach(ev => cv.addEventListener(ev, () => lastY = null));
+    };
+    if (c.hasLoaded) setup(); else c.addEventListener('loaded', setup);
+  }
+});
+</script>
+<style>
+body{margin:0;font-family:system-ui,sans-serif}
+#ui{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:6px 6px calc(14px + env(safe-area-inset-bottom));background:rgba(0,0,0,.65);color:#fff;text-align:center;max-height:45vh;overflow-y:auto;box-sizing:border-box}
+#ui button{font-size:15px;margin:3px;padding:8px 12px;border-radius:8px;border:0;background:#FFD700;color:#111;cursor:pointer}
+#uitog{font-size:15px;padding:8px 12px;border-radius:8px;border:0;background:#FFD700;color:#111;position:fixed;right:calc(112px + env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));z-index:11;display:none}
+#note{display:none}#ui.help #note{display:block}
+#ui button.on{background:#fff}
+#load{position:fixed;top:40%;left:0;right:0;text-align:center;color:#ffe9a8;font-size:20px;z-index:5;text-shadow:0 0 6px #000;padding:0 16px}
+#load.bg{top:8px;font-size:14px;pointer-events:none}
+#load.fail{top:30%;background:rgba(0,0,0,.8);padding:18px;z-index:30;pointer-events:auto}
+#load.fail button{font-size:17px;margin:10px 6px 0;padding:10px 16px;border-radius:10px;border:0;background:#FFD700;color:#111}
+#note{font-size:12px;opacity:.85;margin-top:4px}
+#tabbar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px}
+#ui #tabbar a#jf-home-menu,#ui #tabbar a#jf-capitals-menu{display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;padding:8px 12px;border-radius:8px;text-decoration:none;margin:2px;min-height:40px;box-sizing:border-box}
+#ui #tabbar a#jf-home-menu{background:#C59B27;color:#13294B}
+#ui #tabbar a#jf-capitals-menu{background:#13294B;color:#fff;border:1px solid #C59B27}
+#ui #tabbar button.tab{font-size:17px;font-weight:700;padding:10px 16px;background:#3a3320;color:#ffe9a8;border:2px solid #c9a24a;margin:2px}
+#ui #tabbar button.tab.cur{background:#FFD700;color:#111;border-color:#fff}
+#ui #tabbar button.mini{font-size:14px;padding:8px 10px;background:#333;color:#ffe9a8}
+#ui .pane{display:none;margin-top:6px;border-top:1px solid rgba(255,215,0,.35);padding-top:4px}
+#ui .pane.cur{display:block}
+#ui .grp{margin:2px 0 6px}
+#ui .sec{display:block;font-size:13px;opacity:.85;margin:4px 6px 2px;color:#ffe9a8;text-transform:uppercase;letter-spacing:.04em}
+#ui .vsub a{color:#ffd700;text-decoration:none}
+#ui a.lnk{display:inline-block;font-size:15px;margin:3px;padding:8px 12px;border-radius:8px;color:#111;text-decoration:none}
+@media (max-width:600px){#ui #tabbar button.tab{font-size:15px;padding:9px 10px}#ui button{font-size:14px;padding:8px 10px}#ui #tabbar a#jf-home-menu,#ui #tabbar a#jf-capitals-menu{font-size:14px;padding:8px 10px}}
+</style></head><body>
+<a-scene device-orientation-permission-ui="enabled: false" vr-mode-ui="enabled: true" light="defaultLightsEnabled: false" renderer="antialias: true; colorManagement: true; toneMapping: ACESFilmic; exposure: 1.0; highRefreshRate: false; foveationLevel: 1; logarithmicDepthBuffer: true; anisotropy: 16; maxCanvasWidth: 3840; maxCanvasHeight: 2160; precision: high" hd-renderer="scale: 1.0" w3d-anim>
+  <a-entity id="sky" visible="false"></a-entity>
+  <a-entity id="rig" wasd-controls="acceleration: 25" w3d-physics w3d-keys>
+    <!-- the winged-sun fly disk that hovered overhead is gone; Fly is a button on the menu (A/X still toggles it) -->
+    <a-entity camera="near: 0.1; far: 30000" look-controls="magicWindowTrackingEnabled: false" touch-pitch wasd-controls="enabled:false" position="0 1.6 0">
+    <a-entity cursor="fuse:false; rayOrigin:mouse" raycaster="objects:.btn; far: 60"></a-entity>
+  </a-entity>
+  <a-entity laser-controls="hand:right" snap-turn w3d-teleport jf-pointer raycaster="objects:.btn; far: 60"></a-entity>
+  <a-entity laser-controls="hand:left" thumbstick-move menu-toggle raycaster="objects:.btn; far: 60"></a-entity>
+  </a-entity>
+  <!-- lifts: banking hall (east end) <-> the owner's top-floor office -->
+  <a-entity position="962 34.36 -380"><a-circle class="btn" w3d-lift="to: office" radius="1.1" rotation="-90 0 0" material="shader:flat;color:#FFD700;opacity:0.85;transparent:true"></a-circle><a-text value="LIFT - Executive office (click)" align="center" position="0 1.9 0" rotation="0 -90 0" width="5" color="#FFD700"></a-text></a-entity>
+  <a-entity position="968 64.06 -376"><a-circle class="btn" w3d-lift="to: hall" radius="0.9" rotation="-90 0 0" material="shader:flat;color:#FFD700;opacity:0.85;transparent:true"></a-circle><a-text value="LIFT - banking hall (click)" align="center" position="0 1.6 0" rotation="0 90 0" width="4" color="#FFD700"></a-text></a-entity>
+  <!-- lifts: banking hall (centre aisle) <-> bank vault below (see w3d/bank.js) -->
+  <a-entity position="945 34.33 -380"><a-circle class="btn" bank-lift="to: vault" radius="1.1" rotation="-90 0 0" material="shader:flat;color:#FFD700;opacity:0.85;transparent:true"></a-circle><a-text value="LIFT - bank vault (click)" align="center" position="0 1.9 0" rotation="0 -90 0" width="5" color="#FFD700"></a-text></a-entity>
+  <a-entity position="929 24.03 -380"><a-circle class="btn" bank-lift="to: hall" radius="0.9" rotation="-90 0 0" material="shader:flat;color:#FFD700;opacity:0.85;transparent:true"></a-circle><a-text value="LIFT - banking hall (click)" align="center" position="0 1.7 0" rotation="0 90 0" width="4" color="#FFD700"></a-text></a-entity>
+  <a-entity id="vrbar" class="vr-menu" position="0 0.6 -2.2" rotation="-20 0 0" visible="false">
+    <a-text value="3D WORLD" align="center" color="#FFD700" position="0 0.3 0" width="2.2"></a-text>
+    <a-plane class="btn" data-w="terrace" position="-2.52 0 0" width="0.8" height="0.26" material="shader:flat;color:#FFD700"><a-text value="Bank terrace" align="center" color="#111" width="1.9"></a-text></a-plane>
+    <a-plane class="btn" data-w="hall" position="-1.68 0 0" width="0.8" height="0.26" material="shader:flat;color:#FFD700"><a-text value="Banking hall" align="center" color="#111" width="1.9"></a-text></a-plane>
+    <a-plane class="btn" data-w="office" position="-0.84 0 0" width="0.8" height="0.26" material="shader:flat;color:#FFD700"><a-text value="Executive office" align="center" color="#111" width="1.9"></a-text></a-plane>
+    <a-plane class="btn" data-w="conservatory" position="0.00 0 0" width="0.8" height="0.26" material="shader:flat;color:#FFD700"><a-text value="Conservatory" align="center" color="#111" width="1.9"></a-text></a-plane>
+    <a-plane class="btn" data-w="propulsion" position="0.84 0 0" width="0.8" height="0.26" material="shader:flat;color:#FFD700"><a-text value="Propulsion hall" align="center" color="#111" width="1.9"></a-text></a-plane>
+    <a-plane class="btn" data-w="ufo" position="1.68 0 0" width="0.8" height="0.26" material="shader:flat;color:#FFD700"><a-text value="UFO room" align="center" color="#111" width="1.9"></a-text></a-plane>
+    <a-plane class="btn" data-w="pond" position="2.52 0 0" width="0.8" height="0.26" material="shader:flat;color:#FFD700"><a-text value="Fly over pond" align="center" color="#111" width="1.9"></a-text></a-plane>
+    <a-plane class="btn" data-w="vault" position="-2.55 -0.4 0" width="0.8" height="0.26" material="shader:flat;color:#FFD700"><a-text value="Bank vault" align="center" color="#111" width="1.9"></a-text></a-plane>
+    <a-plane class="btn" data-w="showcase" position="-1.7 -0.4 0" width="0.8" height="0.26" material="shader:flat;color:#FFD700"><a-text value="Wampum showcase" align="center" color="#111" width="1.9"></a-text></a-plane>
+    <a-plane class="btn" data-speed="1" position="-0.75 -0.4 0" width="0.8" height="0.26" material="shader:flat;color:#FFD700"><a-text class="speed-label" value="Speed: Slow" align="center" color="#111" width="1.9"></a-text></a-plane>
+    <a-plane class="btn" data-reload="1" position="0.75 -0.4 0" width="1.4" height="0.26" material="shader:flat;color:#FFD700"><a-text value="Reload world" align="center" color="#111" width="2.4"></a-text></a-plane>
+    <a-plane class="btn" data-w="launchpad" position="-1.7 -0.8 0" width="0.8" height="0.26" material="shader:flat;color:#FFD700"><a-text value="Launch pad" align="center" color="#111" width="1.9"></a-text></a-plane>
+    <a-plane class="btn" data-w="pyramid" position="0 -0.8 0" width="1.6" height="0.26" material="shader:flat;color:#FFD700"><a-text value="Pyramid park (24/495)" align="center" color="#111" width="2.4"></a-text></a-plane>
+    <a-plane class="btn" data-w="saucer" position="1.7 -0.8 0" width="0.8" height="0.26" material="shader:flat;color:#FFD700"><a-text value="Flying saucer" align="center" color="#111" width="1.9"></a-text></a-plane>
+    <a-plane class="btn" data-w="walker" position="1.9 -1.2 0" width="1.6" height="0.26" material="shader:flat;color:#FFD700"><a-text value="Walker Memorial (Boston)" align="center" color="#111" width="2.4"></a-text></a-plane>
+    <a-plane class="btn" data-w="houseboat" position="0 -1.6 0" width="1.6" height="0.26" material="shader:flat;color:#FFD700"><a-text value="Houseboat (sleep aboard)" align="center" color="#111" width="2.4"></a-text></a-plane>
+    <a-plane class="btn" data-w="greenhouse" position="0 -1.6 0" width="1.6" height="0.26" material="shader:flat;color:#FFD700"><a-text value="Greenhouse" align="center" color="#111" width="2.4"></a-text></a-plane>
+    <a-plane class="btn" data-w="pond-dock" position="0 -1.6 0" width="1.6" height="0.26" material="shader:flat;color:#FFD700"><a-text value="Pond Dock" align="center" color="#111" width="2.4"></a-text></a-plane>
+    <a-plane class="btn" data-w="bridgewater" position="-1.9 -2.0 0" width="1.6" height="0.26" material="shader:flat;color:#FFD700"><a-text value="Corporate Base (Bridgewater)" align="center" color="#111" width="2.4"></a-text></a-plane>
+    <a-plane class="btn" data-w="aldensquare" position="0 -2.0 0" width="1.6" height="0.26" material="shader:flat;color:#FFD700"><a-text value="Alden Square viewpoint" align="center" color="#111" width="2.4"></a-text></a-plane>
+    <a-plane class="btn" data-w="rockets" position="1.9 -2.0 0" width="1.6" height="0.26" material="shader:flat;color:#FFD700"><a-text value="Rocket yard (18)" align="center" color="#111" width="2.4"></a-text></a-plane>
+    <a-plane class="btn" data-w="starfleet" position="0 -2.0 0" width="1.6" height="0.26" material="shader:flat;color:#FFD700"><a-text value="Star Fleet base" align="center" color="#111" width="2.4"></a-text></a-plane>
+    <a-plane class="btn" data-w="founders" position="-1.9 -2.4 0" width="1.6" height="0.26" material="shader:flat;color:#FFD700"><a-text value="Founders Hall" align="center" color="#111" width="2.4"></a-text></a-plane>
+    <a-plane class="btn" data-w="hangar" position="0 -2.8 0" width="1.6" height="0.26" material="shader:flat;color:#FFD700"><a-text value="Drone Hangar + labs" align="center" color="#111" width="2.4"></a-text></a-plane>
+    <a-plane class="btn" data-w="versailles" position="1.9 -2.4 0" width="1.6" height="0.26" material="shader:flat;color:#FFD700"><a-text value="Versailles" align="center" color="#111" width="2.4"></a-text></a-plane>
+    <a-plane class="btn" data-w="versailles-mirrors" position="1.9 -3.2 0" width="1.6" height="0.26" material="shader:flat;color:#FFD700"><a-text value="Hall of Mirrors" align="center" color="#111" width="2.4"></a-text></a-plane>
+    <a-plane class="btn" data-w="home" position="0 -1.2 0" width="1.6" height="0.26" material="shader:flat;color:#9ffcff"><a-text value="Home: Raynham" align="center" color="#111" width="2.4"></a-text></a-plane>
+    <a-plane class="btn" fly-toggle position="2.1 -0.4 0" width="0.8" height="0.26" material="shader:flat;color:#FFD700"><a-text id="flylabel" value="Fly: OFF" align="center" color="#111" width="1.9"></a-text></a-plane>
+  </a-entity>
+</a-scene>
+<button id="uitog">Show menu</button>
+<div id="load">Building the 3D world...</div>
+<div id="ui">
+  <div id="tabbar"><a id="jf-home-menu" href="https://joshfreeman.org/">Home</a><a id="jf-capitals-menu" href="/">Capitals tour</a><button class="tab" data-tab="go">Go to</button><button class="tab" data-tab="worlds">Other worlds</button><button class="tab" data-tab="bank">Bank</button><button class="tab" data-tab="set">Settings</button><button id="hidebtn" class="mini" title="Hide the menu">Hide</button><button id="helpbtn" class="mini" title="Help and credits">Help</button></div>
+  <div class="pane" id="pane-go">
+  <div class="grp" id="go-centre"><span class="sec">Centre of Raynham</span></div>
+  <div class="grp" id="go-bank"><span class="sec">Bank compound</span>
+  <button data-w="terrace" class="on">Bank terrace</button>
+  <button data-w="hall">Banking hall</button>
+  <button data-w="vault">Bank vault</button>
+  <button data-w="showcase">Wampum World showcase</button>
+  <button data-w="office">Executive office</button>
+  <button data-w="residence">Upper suite (bank tower L6)</button>
+  <button data-w="guest">Guest apartment (bank tower L5)</button>
+  <button data-w="conservatory">Conservatory</button>
+  <button data-w="propulsion">Propulsion hall</button>
+  <button data-w="ufo">UFO room</button><button data-w="unlab" data-kw="UnLAB Unlab UnLAB Inc UnLAB LLC Charles Chase Fluctuation Flow Propulsion Resonant Tunneling Diode RTD MIT IAP SBIR Sandia UCLA">UnLAB exhibit</button><button data-w="cambridge" data-kw="Open Cambridge OpenCambridge Cambridge MIT Burhan Azeem Cambridge MA city data buildings streets trees utilities 1916 Berkshire Street">Open Cambridge: Cambridge &amp; MIT</button></div>
+  <div class="grp" id="go-pond"><span class="sec">Pond and park</span>
+  <button data-w="pond">Fly over the pond</button>
+  <button data-w="pyramid">Pyramid park (24/495)</button>
+  <button data-w="houseboat">Houseboat (sleep aboard)</button>
+  <button data-w="greenhouse">Greenhouse</button>
+  <button data-w="pond-dock">Pond Dock</button>
+  <button data-w="home" style="background:#9ffcff">Home: Raynham (H)</button></div>
+  <div class="grp" id="go-far"><span class="sec">Bridgewater and beyond</span>
+  <button data-w="launchpad">Launch pad (Bridgewater)</button>
+  <button data-w="starfleet">Department of the Star Fleet (base)</button>
+  <button data-w="founders">Founders Hall (projects &amp; people)</button>
+  <button data-w="hangar">Drone Hangar + labs (H18, Tesla, SpaceX)</button>
+  <button data-w="saucer">Flying saucer</button>
+  <button data-w="bridgewater">Corporate Base (Bridgewater)</button>
+  <button data-w="aldensquare">Alden Square viewpoint</button>
+  <button data-w="versailles">Ch&acirc;teau de Versailles</button>
+  <span class="vsub" style="display:block;margin:2px 0 6px 10px;font-size:12px">Versailles: <a href="#" data-w="versailles-gardens">Gardens</a> &middot; <a href="#" data-w="versailles-canal">Grand Canal</a> &middot; <a href="#" data-w="versailles-trianon">Trianon</a> &middot; <a href="#" data-w="versailles-town">Town</a><br>Inside: <a href="#" data-w="versailles-mirrors">Hall of Mirrors</a> &middot; <a href="#" data-w="versailles-bedroom">King's bedroom</a> &middot; <a href="#" data-w="versailles-apartments">State Apartments</a> &middot; <a href="#" data-w="versailles-chapel">Chapel</a> &middot; <a href="#" data-w="versailles-opera">Opera</a> &middot; <a href="#" data-w="versailles-jeudepaume">Jeu de Paume</a></span>
+  <button data-w="rockets">Rocket yard (18)</button>
+  <button data-w="walker">Walker Memorial (Boston)</button><button data-w="widett-stadium" data-kw="Widett Circle Stadium football stadium Boston high-speed rail">Widett Circle Stadium (Boston)</button><button data-w="ama-rail" data-kw="Ama rail western capital high-speed electric spine Walker">Ama rail hub → Widett → Walker</button><button data-w="walker-cambridge" data-kw="Walker Cambridge Open Cambridge then and now 1916 2026 MIT Building 50">Walker Memorial: Open Cambridge then &amp; now</button></div>
+  </div>
+  <div class="pane" id="pane-worlds">
+  <div class="grp" id="worlds-mars"><span class="sec">Mars Colony</span>
+  <button data-w="launchpad">Board the rocket at the launch pad</button>
+  <button id="marsgo" type="button" style="background:#7fe0e8">Visit Mars Colony</button></div>
+  <div class="grp" id="worlds-links"><span class="sec">Websites</span></div>
+  </div>
+  <div class="pane" id="pane-bank">
+  <div class="grp" id="bank-links"><span class="sec">Bank of the United States (play money)</span></div>
+  <div class="grp" id="bank-go"><span class="sec">Visit the bank</span>
+  <button data-w="hall">Banking hall</button>
+  <button data-w="vault">Bank vault</button>
+  <button data-w="terrace">Bank terrace</button></div>
+  </div>
+  <div class="pane" id="pane-set">
+  <div class="grp" id="set-move"><span class="sec">Moving</span><button id="speedbtn" data-speed="1" class="speed-label">Speed: Slow</button><button data-reload="1" type="button">Reload world</button></div>
+  <div class="grp" id="set-look"><span class="sec">Sky, sound and view</span></div>
+  <div class="grp" id="set-more"><span class="sec">More</span><span class="tools"></span></div>
+  </div>
+  <div id="note">Concept rendering only, not a real institution or engineering design. The Bank of the United States is a play-money exhibit. Terrain: USGS 3DEP elevation; ground imagery: USGS National Map orthoimagery, edited to show Raynham Restoration Plan v6 approximately. <a href="/raynham/about/" style="color:#ffd977">About &amp; Restoration Plan</a> &middot; <a href="/raynham/credits/" style="color:#ffd977">Credits &amp; licenses</a> &middot; <a href="mailto:raynham@gmail.com" style="color:#ffd977">raynham@gmail.com</a>
+  Desktop: click anything to go there; WASD + mouse (drag to look; hold W to speed up), Q / E = turn left / right, H = pond view, F = Friends, Space/Shift = up/down. Quest: left stick move, right stick turn, point the right controller and pull the trigger to go there, A/X or the Fly button on the menu = fly, press left stick or Y = menu. Boston tonight layer (Fenway, Lansdowne St, downtown): positions from &copy; OpenStreetMap contributors (ODbL); simple geometry, no team logos.</div>
+</div>
+<script>
+const scn = document.querySelector('a-scene'), rig = document.querySelector('#rig'), bar = document.querySelector('#vrbar');
+let mode = 'world';
+function mark(sel, key){ document.querySelectorAll('#ui button').forEach(b => b.classList.toggle('on', b.matches(sel) && (b.dataset.w===key || b.dataset.t===key))); }
+function worldLimits(on){
+  if (on) { JFVR.flyRadius = 1e7; JFVR.flyMaxY = 1e5;   /* free roaming: no wall, up to 100 km high; past the 16 km terrain roam.js draws a simple global ground. Home: Raynham brings you back */ JFVR.groundAt = W3D.groundAt; }
+  else { JFVR.flyRadius = 400; JFVR.flyMaxY = 400; JFVR.groundAt = null; }
+}
+function bringMenu(){ if (bar.object3D.visible && JFVR.placeInFront) setTimeout(() => JFVR.placeInFront(bar, 2.4, 0.4), 50); }
+function goWorld(spot, stay){
+  if (!W3D.root) return;
+  if (W3D.saucer && W3D.saucer.seat() >= 0) { if (W3D.saucer.S.mode === 'fly') { if (JFVR.hud) JFVR.hud('The saucer is flying - wait for the landing'); return; } W3D.saucer.leave(true); }
+  if (W3D.cities) W3D.cities.leave();
+  mode = 'world'; W3D.active = true; W3D.root.visible = true; worldLimits(true);
+  const s3 = scn.object3D; s3.fog = W3D.fog; s3.environment = W3D.env || null; s3.background = W3D.bg || null;
+  document.querySelector('#sky').setAttribute('visible', false);
+  if (spot !== 'pond' && spot !== 'home' && JFVR.fly) { JFVR.fly = false; const l = document.querySelector('#flylabel'); if (l) l.setAttribute('value', 'Fly: OFF'); }
+  { const lc = document.querySelector('[camera]') && document.querySelector('[camera]').components['look-controls']; if (lc && !scn.is('vr-mode')) lc.pitchObject.rotation.x = 0; }   // level the view (a Real Earth spot leaves it tilted down); spots that aim set their own
+  if (!stay) (W3D.spots[spot] || W3D.spots.terrace)(); mark('[data-w]', spot); bringMenu();
+}
+function show(t){ // 360 concept panorama, in this same page
+  mode = 'pano'; W3D.active = false; if (W3D.root) W3D.root.visible = false; worldLimits(false);
+  const s3 = scn.object3D; s3.fog = null; s3.environment = null; s3.background = null;
+  JFVR.fly = false; const l = document.querySelector('#flylabel'); if (l) l.setAttribute('value', 'Fly: OFF');
+  rig.object3D.position.set(0, 0, 0); rig.object3D.rotation.set(0, 0, 0);
+  const sky = document.querySelector('#sky'); sky.setAttribute('hd-sky', 'src', 'pano/pano_' + t + '.jpg?v=4'); sky.setAttribute('visible', true);
+  mark('[data-t]', t); bringMenu();
+}
+function wire(el){
+  el.addEventListener('click', ev => { if (el.tagName === 'A') ev.preventDefault();
+    if (el.dataset.w) goWorld(el.dataset.w);
+    else if (el.dataset.t) show(el.dataset.t);
+    else if (el.dataset.back) goWorld('terrace');
+    else if (el.dataset.speed) JFVR.cycleSpeed();
+    else if (el.dataset.reload) { const u = new URL(location.href); u.searchParams.set('r', Date.now()); location.replace(u.toString()); }
+  });
+}
+document.querySelectorAll('#ui button, #ui .vsub a, #vrbar .btn').forEach(wire);
+document.querySelectorAll('.speed-label').forEach(e => e.tagName === 'A-TEXT' ? e.setAttribute('value', JFVR.speedLabel()) : (e.textContent = JFVR.speedLabel()));
+scn.addEventListener('enter-vr', () => { setTimeout(() => JFVR.hud && JFVR.hud('Turn your left wrist toward you for the rooms menu (Y: full menu)'), 1500); }); // menu stays hidden until asked for
+scn.addEventListener('exit-vr', () => bar.setAttribute('visible', false));
+/* Clear failure message with Try again (and, on the full tier, a lighter version) instead of hanging on the loading text. */
+window.JFVR_fail = function (why) {
+  if (window.JFVR_failed) return; window.JFVR_failed = true;
+  let d = document.querySelector('#load'); if (!d) { d = document.createElement('div'); d.id = 'load'; document.body.appendChild(d); }
+  d.dataset.failed = 1; d.className = 'fail';
+  const u = new URL(location.href); u.searchParams.set('r', Date.now()); const again = u.toString(); u.searchParams.set('lite', '1'); u.searchParams.delete('full');
+  d.innerHTML = '';
+  const p = document.createElement('div'); p.textContent = why; d.appendChild(p);
+  const b = document.createElement('button'); b.textContent = 'Try again'; b.onclick = () => location.replace(again); d.appendChild(b);
+  if (!window.JFVR_LITE) { const l = document.createElement('button'); l.textContent = 'Try the lighter version'; l.onclick = () => location.replace(u.toString()); d.appendChild(l); }
+};
+/* Quest quality toggle: Full is the headset default; this switches to Lighter (or back) and reloads. 2D menu only. */
+if (/OculusBrowser|Quest/i.test(navigator.userAgent) || /[?&]quest=1/.test(location.search)) { const qb = document.createElement('button'); qb.id = 'jf-quality'; qb.type = 'button';
+  qb.textContent = window.JFVR_LITE ? 'Quality: Lighter (switch to Full)' : 'Quality: Full (switch to Lighter)';
+  qb.addEventListener('click', ev => { ev.stopPropagation(); if (scn.is('vr-mode')) return; try { localStorage.setItem('fp.quality', window.JFVR_LITE ? 'full' : 'lite'); } catch (x) {}
+    const u = new URL(location.href); u.searchParams.delete('lite'); u.searchParams.delete('full'); u.searchParams.set(window.JFVR_LITE ? 'full' : 'lite', '1'); u.searchParams.set('r', Date.now()); location.replace(u.toString()); });
+  const t = document.querySelector('#set-more .tools') || document.querySelector('#ui'); if (t) t.appendChild(qb); }
+function watchGL(){
+  const cv = scn.canvas; if (!cv) return;
+  cv.addEventListener('webglcontextlost', e => { e.preventDefault();
+    /* Dec 12 2026: out of graphics memory -> reload once in the Lighter version automatically instead of a dead end */
+    let tried = false; try { tried = sessionStorage.getItem('fpLiteRetry') === '1'; } catch (x) {}
+    if (!window.JFVR_LITE && !tried) { try { sessionStorage.setItem('fpLiteRetry', '1'); } catch (x) {}
+      const u = new URL(location.href); u.searchParams.set('lite', '1'); u.searchParams.delete('full'); u.searchParams.set('r', Date.now());
+      let d = document.querySelector('#load'); if (d) { d.textContent = 'Out of graphics memory - reopening in the Lighter version...'; d.style.display = ''; }
+      setTimeout(() => location.replace(u.toString()), 600); return; }
+    window.JFVR_fail('The 3D view stopped because this device ran out of graphics memory (WebGL context lost).'); });
+}
+if (scn.canvas) watchGL(); else scn.addEventListener('render-target-loaded', watchGL);
+setTimeout(() => { if (!window.W3D_READY) window.JFVR_fail('The 3D world is taking too long to load (over 3 minutes). Check the connection and try again.'); }, 180000);
+/* ?spot=<id> lands you at a named spot (invite links, Mars Colony return shuttle); ?from=marscolony says welcome back
+   and, with no spot, lands at the Bridgewater launch pad beside the rocket */
+const QS = new URLSearchParams(location.search), FROM_MARS = /^marscolony/i.test(QS.get('from') || '');
+const SPOT_ALIAS = {'bank-saucer': 'bank-saucer', 'saucer-behind-bank': 'bank-saucer', 'flying-saucer-behind-bank': 'bank-saucer', 'london-obelisk': 'london-obelisk', 'paris-obelisk': 'paris-obelisk', 'newyork-obelisk': 'newyork-obelisk', 'thebes-obelisk': 'thebes-obelisk', 'rome-obelisk': 'rome-obelisk', 'heliopolis-obelisk': 'heliopolis-obelisk', 'egypt-new-capital': 'egypt-new-capital', 'new-administrative-capital': 'egypt-new-capital', 'egypt-new-administrative-capital': 'egypt-new-capital', 'tesseract-si': 'tesseract-si', 'tsi': 'tesseract-si', 'tesseract-si-cabin': 'tesseract-si-cabin', 'tesseract-si-airlock': 'tesseract-si-airlock', 'tesseract-si-hab': 'tesseract-si-hab', 'bu-campus': 'bu-campus', 'bu-campus-overview': 'bu-campus-overview', 'bu-gsu': 'bu-gsu', 'bu-student-center': 'bu-student-center', 'bu-marsh-chapel': 'bu-marsh-chapel', 'marsh-plaza': 'marsh-plaza', 'bu-marsh-plaza': 'bu-marsh-plaza', 'bu-agganis': 'bu-agganis', 'bu-fitrec': 'bu-fitrec', 'bu-nickerson': 'bu-nickerson', 'bu-case-gym': 'bu-case-gym', 'bu-cas': 'bu-cas', 'bu-mugar': 'bu-mugar', 'bu-cds': 'bu-cds', 'bu-tennis': 'bu-tennis', 'bu-tennis-outdoor': 'bu-tennis-outdoor', 'bu-tennis-indoor': 'bu-tennis-indoor', 'bu-tennis-center': 'bu-tennis-center', 'bu-tennis-view': 'bu-tennis-view', 'walker-bu-tennis': 'walker-bu-tennis', 'bu-tennis-complex': 'bu-tennis-complex', 'boston-university-tennis': 'boston-university-tennis', 'saucers': 'saucers', 'real-saucers': 'saucers', 'saucer-builds': 'saucers', 'saucer-display': 'saucers', 'xw-johnson': 'xw-johnson', 'johnsons-pond': 'johnsons-pond', 'xw-forge': 'xw-forge', 'xw-white-st': 'xw-white-st', 'xw-marsh': 'xw-marsh', 'xw-hewitt': 'xw-hewitt', 'xw-corridor': 'xw-corridor', 'xw-gushee': 'xw-gushee', 'xw-nippenicket': 'xw-nippenicket', 'xw-bunk': 'xw-bunk', 'harvard': 'harvard', 'harvard-ballroom': 'harvard-ballroom', 'mit': 'mit', 'mit-ballroom': 'mit-ballroom', 'northeastern': 'northeastern', 'northeastern-ballroom': 'northeastern-ballroom', 'bu': 'bu', 'bu-ballroom': 'bu-ballroom', 'tufts': 'tufts', 'tufts-ballroom': 'tufts-ballroom', 'umass-boston': 'umass-boston', 'umass-boston-ballroom': 'umass-boston-ballroom', 'brown': 'brown', 'brown-ballroom': 'brown-ballroom', 'yale': 'yale', 'yale-ballroom': 'yale-ballroom', 'columbia': 'columbia', 'columbia-ballroom': 'columbia-ballroom', 'bu-tennis': 'bu-tennis', 'bu-tennis-complex': 'bu-tennis', 'university-circuit': 'harvard', 'ballroom-circuit': 'harvard-ballroom', 'atrium-temple': 'atrium-temple', 'vestals-view': 'atrium-temple', 'house-and-temple': 'atrium-temple', 'dinosaur-walk': 'dinosaur-walk', 'dino-park': 'dino-park', 'dinopark': 'dino-park', 'dinosaur-park': 'dino-park', 'dino-park-trex': 'dino-park-trex', 'dino-park-brachiosaurus': 'dino-park-brachiosaurus', 'dino-park-pad': 'dino-park-pad', 'dino-park-pond': 'dino-park-pond', 'dino-park-herd': 'dino-park-herd', 'dino-walk': 'dinosaur-walk', 'dinosaurs': 'dinosaurs', 'dinos': 'dinosaurs', 'trex': 'trex', 't-rex': 'trex', 'triceratops': 'triceratops', 'stegosaurus': 'stegosaurus', 'ankylosaurus': 'ankylosaurus', 'pteranodon': 'pteranodon', 'podokesaurus': 'podokesaurus', 'dinosaur': 'dinosaur', 'dinosaur-wide': 'dinosaur-wide', 'hockomock-dinosaur': 'hockomock-dinosaur', 'argentinosaurus': 'argentinosaurus', 'swamp-dinosaur': 'swamp-dinosaur', 'starship-catch': 'starship-catch', 'iceland': 'iceland', 'iceland-refuge': 'iceland-refuge', 'iceland-inside': 'iceland-inside', 'iceland-pad': 'iceland-pad', 'iceland-saucer-pad': 'iceland-saucer-pad', 'gemini-xii': 'gemini-xii', 'frontier-tech': 'frontier-tech', 'musk-display': 'musk-display', 'elon-musk': 'musk-display', 'open-heritage': 'open-heritage', 'keys-to-the-past': 'keys-to-the-past', 'keys-to-the-present': 'keys-to-the-present', 'keys-to-the-future': 'keys-to-the-future', 'open-heritage-entrance': 'open-heritage-entrance', 'sealed-earth': 'open-heritage', 'fowling-pond-revival': 'open-heritage', 'bsu-campus': 'bsu-campus', 'bsu-boyden': 'bsu-boyden', 'bsu-station': 'bsu-station', 'bsu-tinsley-center': 'bsu-tinsley-center', 'bsu-tinsley-court': 'bsu-tinsley-court', 'bsu-tinsley-track': 'bsu-tinsley-track', 'bsu-tinsley-pool': 'bsu-tinsley-pool', 'bsu-sporting-center': 'bsu-sporting-center', 'bsu-fieldhouse': 'bsu-fieldhouse', 'bsu-iac-courts': 'bsu-iac-courts', 'bsu-iac-mezzanine': 'bsu-iac-mezzanine', 'bsu-spa': 'bsu-spa', 'bsu-spa-pool': 'bsu-spa-pool', 'bsu-tennis-center': 'bsu-tennis-center', 'bsu-tennis-courts': 'bsu-tennis-courts', 'bsu-tennis-court': 'bsu-tennis-courts', 'bsu-outdoor-courts': 'bsu-tennis-courts', 'bsu-garage': 'bsu-garage', 'bsu-parking-garage': 'bsu-garage', 'bsu-commuter-garage': 'bsu-garage', 'bsu-tennis-indoor': 'bsu-tennis-indoor', 'bsu-tennis-mezzanine': 'bsu-tennis-mezzanine', 'bsu-dance': 'bsu-dance', 'bsu-dance-ballroom': 'bsu-dance-ballroom', 'bsu-dance-studios': 'bsu-dance-studios', 'bsu-swenson': 'bsu-swenson', 'bsu': 'bsu-campus', 'bridgewater-state': 'bsu-campus', 'bsu-indoor-athletic': 'bsu-sporting-center', 'bsu-iac': 'bsu-sporting-center', 'bsu-tinsley': 'bsu-tinsley-center', 'bsu-atc': 'bsu-tinsley-center', 'bsu-train': 'bsu-station', 'bsu-wellness': 'bsu-spa', 'demographic-futures': 'demographic-futures', 'family-program': 'family-program', 'demographics': 'demographics', 'birth-rate': 'birth-rate', 'schools-dinosaurs': 'schools-dinosaurs', 'school-field-trips': 'school-field-trips', 'field-trips': 'field-trips', 'stem-field-trips': 'stem-field-trips', 'learning-rotunda': 'learning-rotunda', 'prehistoric-scale': 'prehistoric-scale', 'dinosaur-scale': 'dinosaur-scale', 'hockomock-learning': 'hockomock-learning', 'hockomock-swamp-learning': 'hockomock-swamp-learning', 'family-courts': 'family-courts', 'family-network': 'family-network', 'family-agencies': 'family-agencies', 'relationship-insurance': 'relationship-insurance', 'family-economics': 'family-economics', 'family-media': 'family-media', 'family-studio': 'family-studio', 'family-biotech': 'family-biotech', 'neonatal-research': 'neonatal-research', 'multi-artist-gallery': 'multi-artist-gallery', 'multi-artist': 'multi-artist-gallery', 'visiting-artists': 'visiting-artists', 'pondside-museum': 'pondside-museum', 'fowling-pond-museum': 'pondside-museum', 'starbase': 'starbase', 'starbase-pad': 'starbase-pad', 'starbase-build': 'starbase-build', 'starbase-air': 'starbase-air', 'starbase-launch': 'starbase-launch', 'starbase-starfactory': 'starbase-starfactory', 'boca-chica': 'boca-chica', 'terafab-texas': 'terafab-texas', 'terafab-air': 'terafab-air', 'terafab-site': 'terafab-site', 'terafab-grimes': 'terafab-grimes', 'starmind-gigasat': 'starmind-gigasat', 'starmind-air': 'starmind-air', 'starmind-facility': 'starmind-facility', 'gigasat': 'gigasat', 'gigasat-factory': 'gigasat-factory', 'starmind-bastrop': 'starmind-bastrop', 'spacex-bastrop': 'spacex-bastrop', 'giga-texas': 'giga-texas', 'giga-texas-air': 'giga-texas-air', 'gigafactory-texas': 'gigafactory-texas', 'giga-nevada': 'giga-nevada', 'giga-nevada-air': 'giga-nevada-air', 'gigafactory-nevada': 'gigafactory-nevada', 'giga-berlin': 'giga-berlin', 'giga-berlin-air': 'giga-berlin-air', 'gigafactory-berlin': 'gigafactory-berlin', 'giga-shanghai': 'giga-shanghai', 'giga-shanghai-air': 'giga-shanghai-air', 'gigafactory-shanghai': 'gigafactory-shanghai', 'tesla-fremont': 'tesla-fremont', 'tesla-fremont-air': 'tesla-fremont-air', 'fremont-factory': 'fremont-factory', 'spacex-hawthorne': 'spacex-hawthorne', 'spacex-hawthorne-air': 'spacex-hawthorne-air', 'spacex-hq': 'spacex-hq', 'ksc-39a': 'ksc-39a', 'ksc-39a-air': 'ksc-39a-air', 'lc-39a': 'lc-39a', 'lc39a': 'lc39a', 'spacex-roberts-road': 'spacex-roberts-road', 'spacex-roberts-road-air': 'spacex-roberts-road-air', 'hangarx': 'hangarx', 'roberts-road': 'roberts-road', 'spacex-mcgregor': 'spacex-mcgregor', 'spacex-mcgregor-air': 'spacex-mcgregor-air', 'mcgregor': 'mcgregor', 'xai-colossus': 'xai-colossus', 'xai-colossus-air': 'xai-colossus-air', 'colossus': 'colossus', 'holy-cross': 'holy-cross', 'holy-cross-nave': 'holy-cross-nave', 'holy-cross-sanctuary': 'holy-cross-sanctuary', 'st-marys-taunton': 'st-marys-taunton', 'st-marys-taunton-nave': 'st-marys-taunton-nave', 'st-jude-taunton': 'st-jude-taunton', 'st-jude-taunton-nave': 'st-jude-taunton-nave', 'cathedral-of-the-holy-cross': 'holy-cross', 'holycross': 'holy-cross', 'holy-cross-cathedral': 'holy-cross', 'st-marys': 'st-marys-taunton', 'st-marys-church': 'st-marys-taunton', 'st-jude': 'st-jude-taunton', 'st-jude-the-apostle': 'st-jude-taunton', 'raynham-church': 'raynham-church', 'first-congregational-raynham': 'raynham-church', 'stone-church': 'raynham-church', 'raynham-stone-church': 'raynham-church', 'raynham-church-sanctuary': 'raynham-church-sanctuary', 'raynham-town-hall': 'raynham-town-hall', 'raynham-townhall': 'raynham-town-hall', 'raynham-town-hall-meeting': 'raynham-town-hall-meeting', 'raynham-police': 'raynham-police', 'raynham-police-station': 'raynham-police', 'raynham-police-lobby': 'raynham-police-lobby', 'raynham-fire': 'raynham-fire', 'raynham-fire-station': 'raynham-fire', 'raynham-fire-bay': 'raynham-fire-bay', 'raynham-public-safety': 'raynham-fire', 'taunton-library': 'taunton-library', 'taunton-library-reading': 'taunton-library-reading', 'taunton-library-gallery': 'taunton-library-gallery', 'taunton-library-basement': 'taunton-library-basement', 'taunton-library-wing': 'taunton-library-wing', 'taunton-library-roof': 'taunton-library-roof', 'taunton-library-archives': 'taunton-library-archives', 'taunton-public-library': 'taunton-library', tauntonlibrary: 'taunton-library', 'market-basket': 'market-basket', marketbasket: 'market-basket', 'market-basket-in': 'market-basket-in', 'market-basket-guide': 'market-basket-guide', aldi: 'aldi', 'aldi-guide': 'aldi-guide', 'aldi-raynham': 'aldi', 'aldi-in': 'aldi-in', 'lake-extent': 'lake-extent', 'historic-lake': 'lake-extent', 'restored-lake': 'lake-extent', lakeextent: 'lake-extent', 'post-405': 'post-405', post405: 'post-405', legion: 'post-405', 'american-legion': 'post-405', legion405: 'legion405', 'legion-405': 'legion405', 'legion405-pavilion': 'legion405-pavilion', 'legion405-firepit': 'legion405-firepit', 'legion405-gazebo': 'legion405-gazebo', 'legion405-porch': 'legion405-porch', 'legion405-field': 'legion405-field', debutante: 'debutante-hotel', 'debutante-hotel': 'debutante-hotel', debhotel: 'debutante-hotel', pond: 'marker', temple: 'temple', bank: 'hall', vesta: 'vesta', centre: 'vesta', center: 'vesta', 'temple-of-vesta': 'vesta', 'vestal-temple-centre': 'vesta', atrium: 'atrium', 'atrium-vestae': 'atrium', 'house-of-the-vestals': 'atrium', saucer: 'saucer', launchpad: 'launchpad', starfleet: 'starfleet', 'star-fleet': 'starfleet', founders: 'founders', 'founders-hall': 'founders', hangar: 'hangar', drone: 'hangar', 'drone-hangar': 'hangar', h18: 'hangar', planet: 'planet', starmind: 'starmind', terafab: 'terafab', tesla: 'tesla', boring: 'boring', loop: 'boring', solarcity: 'solarcity', 'solar-city': 'solarcity', campus: 'campus', 'launch-pad': 'launchpad', pad: 'launchpad', mars: 'launchpad', 'red-planet': 'launchpad',
+  terrace: 'terrace', hall: 'hall', vault: 'vault', office: 'office', conservatory: 'conservatory', propulsion: 'propulsion', ufo: 'ufo', unlab: 'unlab', 'unlab-wing': 'unlab', 'un-lab': 'unlab', 'fluctuation-flow': 'unlab', 'charles-chase': 'unlab', cambridge: 'cambridge', opencambridge: 'cambridge', 'open-cambridge': 'cambridge', 'cambridge-bay': 'cambridge', 'cambridge-mit': 'cambridge', 'walker-cambridge': 'walker-cambridge', 'mit-corridor': 'mit-corridor', 'memorial-drive': 'mit-corridor', 'mit-memorial-drive': 'mit-corridor', 'open-cambridge-corridor': 'mit-corridor', 'cambridge-corridor': 'mit-corridor', 'mit-cambridge-corridor': 'mit-corridor', 'opencambridge-corridor': 'mit-corridor', showcase: 'showcase', pyramid: 'pyramid', marker: 'marker', home: 'familyhome', 'family-home': 'familyhome', familyhome: 'familyhome', house: 'familyhome', walker: 'walker', 'walker-memorial': 'walker', pharos: 'pharos', lighthouse: 'pharos', houseboat: 'houseboat', greenhouse: 'greenhouse', 'planetary-intelligence': 'planetary-intelligence', 'planet-ai': 'planet-ai', planetai: 'planet-ai', 'planetary-intel': 'planetary-intelligence', 'green-house': 'greenhouse', 'pond-dock': 'pond-dock', dock: 'pond-dock', pier: 'pond-dock', 'dock-end': 'dock-end', 'house-boat': 'houseboat', residence: 'residence', guest: 'guest', tower: 'tower', bridgewater: 'bridgewater', base: 'bridgewater', aldensquare: 'aldensquare', alden: 'aldensquare', 'alden-square': 'aldensquare', rockets: 'rockets', versailles: 'versailles', chateau: 'versailles', 'versailles-court': 'versailles-court', 'versailles-canal': 'versailles-canal', 'versailles-gardens': 'versailles-gardens', 'versailles-trianon': 'versailles-trianon', 'versailles-town': 'versailles-town', 'versailles-mirrors': 'versailles-mirrors', 'hall-of-mirrors': 'versailles-mirrors', 'versailles-bedroom': 'versailles-bedroom', 'versailles-apartments': 'versailles-apartments', 'versailles-queen': 'versailles-queen', 'versailles-chapel': 'versailles-chapel', 'versailles-opera': 'versailles-opera', 'versailles-jeudepaume': 'versailles-jeudepaume', 'jeu-de-paume': 'versailles-jeudepaume'};
+function arrivalSpot(){ const sp = (QS.get('spot') || '').toLowerCase(); let k = SPOT_ALIAS[sp] || (/^(davol|davol-park|davol-pickleball|raynham-lighthouse|lighthouse|structure|fp-structure|plan|master-plan|timeline)$/.test(sp) ? sp : '') || (/^(bos|ldn)-[a-z]+$/.test(sp) ? sp : sp === 'boston' ? 'bos-common' : sp === 'london' ? 'ldn-stpauls' : '');
+  if (!W3D.spots.temple) W3D.spots.temple = () => W3D.teleportTo(866, undefined, -380, -90);   // between the sphinxes, facing the gate
+  if (FROM_MARS && (!k || k === 'launchpad') && window.FP_PALAIS && FP_PALAIS.spotDefs && FP_PALAIS.spotDefs['palais-lancement-pad']) return 'palais-lancement-pad';   // back from Mars: on the palace launch deck
+  if (FROM_MARS && (!k || k === 'launchpad') && W3D.spots.padland) return 'padland';   // back from Mars: on the pad deck beside the rocket
+  if (!k && window.FP_PALAIS && FP_PALAIS.spotDefs) { for (const d of Object.values(FP_PALAIS.spotDefs)) if (d.key === sp || (d.aliases || []).indexOf(sp) >= 0) { k = d.key; break; } }
+  if (k && W3D.spots[k]) return k; return FROM_MARS ? 'launchpad' : 'terrace'; }
+function arrivalToast(){ if (FROM_MARS && !(W3D.arrival && W3D.arrival.active)) setTimeout(() => { if (W3D.toast) W3D.toast('Welcome back from Mars', 4000); else if (JFVR.hud) JFVR.hud('Welcome back from Mars'); }, 600); }
+/* XR before the world is ready (sessiongranted auto-enter starts the session while assets still load): a black cover around the head
+   with a small 'Loading' line, removed as soon as the world is built. W3D.arrivalCover lets the Mars-arrival flight take over. */
+function xrCover(){ /* fast-load (Dec 6 2026): in-headset loading view from the first XR frame. Before the ground exists: sky-blue sphere + panel;
+   once the ground/pond show (FP_CORE) the sphere goes and a small panel with a moving bar stays low in view until the whole world is ready. */
+  if (window.W3D_READY || window.JFVR_COVER || (window.W3D && W3D.arrivalCover)) return; const camE = document.querySelector('[camera]'); if (!camE) return;
+  const g = new THREE.Group(); let m = null; if (!window.FP_CORE) { m = new THREE.Mesh(new THREE.SphereGeometry(3, 16, 8), new THREE.MeshBasicMaterial({color: 0x9fc6e9, side: THREE.BackSide, depthTest: false, depthWrite: false, fog: false})); m.renderOrder = 1e6; g.add(m); }
+  const c = document.createElement('canvas'); c.width = 512; c.height = 96; const x = c.getContext('2d'); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
+  const t0 = performance.now(); const draw = () => { const k = ((performance.now() - t0) / 1400) % 1; x.clearRect(0, 0, 512, 96); x.fillStyle = 'rgba(18,32,52,0.78)'; x.fillRect(0, 0, 512, 96);
+    x.strokeStyle = 'rgba(255,215,0,0.7)'; x.lineWidth = 3; x.strokeRect(1.5, 1.5, 509, 93); x.fillStyle = '#fff3c4'; x.font = '28px sans-serif'; x.textAlign = 'center';
+    x.fillText("Building the 3D world...", 256, 44); x.fillStyle = 'rgba(255,255,255,0.18)'; x.fillRect(56, 64, 400, 8); x.fillStyle = '#ffd700'; x.fillRect(56 + Math.max(0, k * 400 - 100), 64, Math.min(100, k * 400, 400 - Math.max(0, k * 400 - 100)), 8); tx.needsUpdate = true; };
+  draw(); const t = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.225), new THREE.MeshBasicMaterial({map: tx, transparent: true, depthTest: false, depthWrite: false, fog: false}));
+  const place = () => { if (m) t.position.set(0, 0, -2); else t.position.set(0, -0.45, -2); }; place(); t.renderOrder = 1e6 + 1; g.add(t); camE.object3D.add(g); window.JFVR_COVER = g;
+  const end = () => { clearInterval(iv); camE.object3D.remove(g); if (m) { m.geometry.dispose(); m.material.dispose(); } t.geometry.dispose(); t.material.dispose(); tx.dispose(); window.JFVR_COVER = null; };
+  const iv = setInterval(() => { if (window.W3D_READY || window.FP_SPAWN_SHOWN || !scn.is('vr-mode') || performance.now() - t0 > 120000) return end();   /* instant start: the panel goes as soon as the spawn area is on show */
+    if (m && window.FP_CORE) { g.remove(m); m.geometry.dispose(); m.material.dispose(); m = null; place(); } draw(); }, 250); }
+scn.addEventListener('enter-vr', xrCover); if (scn.is && scn.is('vr-mode')) xrCover();
+function start(){
+  W3D.onImagery = (done, total) => { const d = document.querySelector('#load'); if (!d || d.dataset.failed) return; if (done >= total) d.remove(); else d.textContent = 'Loading imagery ' + done + '/' + total + '...'; };
+  W3D.build(scn.object3D, scn).then(() => {
+      if (window.JFVR_failed) return;
+      const d = document.querySelector('#load'); if (d) { if (window.W3D_LOADING) { d.className = 'bg'; d.textContent = 'Loading imagery...'; } else d.remove(); }
+      { const k = arrivalSpot(), I = window.FP_INSTANT, rg = document.querySelector('#rig'); let moved = false;   /* instant start: you may already be walking around; do not pull you back to the spot */
+        try { if (I && I.earlySpot === k && I.earlyPos && rg) { const p = rg.object3D.position; moved = Math.hypot(p.x - I.earlyPos[0], p.z - I.earlyPos[2]) > 2; } } catch (e) {}
+        goWorld(k, moved); }
+      window.W3D_READY = true; arrivalToast(); })
+    .catch(e => { console.error(e); window.JFVR_fail('The 3D world did not load (' + (e && e.message || e) + ').'); });
+}
+if (scn.hasLoaded) start(); else scn.addEventListener('loaded', start);
+</script>
+<div id="installbox" style="position:fixed;top:10px;right:10px;z-index:20;font-family:system-ui,sans-serif">
+<button id="installbtn" style="display:none;padding:10px 14px;border-radius:10px;border:0;background:#c9a24a;color:#111;font-weight:600">Add to Quest home</button>
+</div>
+<script>
+/* perf v3: the world is now opened at vr.joshfreeman.org/raynham/ too, which is outside the /raynham/vr/ worker's scope, so every visit there re-checked ~180 files (and a reload re-fetched them all). Root pages use the same cache-first worker at /raynham/sw.js (scope /). */
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/raynham/sw.js',{scope:'/raynham/'}).catch(()=>{});}
+let dp=null;const ib=document.getElementById('installbtn');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;ib.style.display='inline-block';});
+ib.addEventListener('click',async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;ib.style.display='none';});
+</script>
+<script>
+(function(){const ui=document.getElementById('ui'),t=document.getElementById('uitog');
+document.getElementById('hidebtn').onclick=()=>{ui.style.display='none';t.style.display='block';};
+t.onclick=()=>{ui.style.display='';t.style.display='none';};
+document.getElementById('helpbtn').onclick=()=>ui.classList.toggle('help');})();
+</script>
+<script src="w3d/tesseractreader.js?v=2"></script>
+<script src="w3d/diareader.js?v=1"></script>
+<script src="w3d/topomaps.js?v=1"></script>
+<script src="w3d/tesseractlink.js?v=5"></script>
+<script src="w3d/tesseractgate.js?v=1"></script>
+<script src="w3d/ballroomgate.js?v=1"></script>
+<script src="w3d/courttennisgate.js?v=2"></script>
+<script src="w3d/universities.js?v=4"></script>
+<script src="/raynham/vr/fx/gallerywings.js?v=8"></script>
+<script src="/raynham/vr/w3d/open-heritage.js?v=5"></script>
+<script src="/raynham/vr/w3d/wolf-statues.js?v=1"></script>
+<script src="/raynham/vr/w3d/fp-animals.js?v=1"></script>
+<script src="/raynham/vr/w3d/wildlife-pets.js?v=4"></script>
+<script src="/raynham/vr/w3d/farm.js?v=4"></script>
+<script src="/raynham/vr/w3d/starship.js?v=4"></script>
+<script src="/raynham/vr/fx/tsi-engine.js?v=1"></script>
+<script src="/raynham/vr/fx/tsi-center.js?v=2"></script>
+<script src="/raynham/vr/w3d/frontier-space.js?v=6"></script>
+<script src="/raynham/vr/fx/real-saucers.js?v=2"></script>
+<script src="/raynham/vr/w3d/elon-tech-dec2026.js?v=4"></script>
+<script src="/raynham/vr/fx/icelandlink.js?v=1"></script>
+<script src="/raynham/vr/w3d/saucerfleet.js?v=6"></script>
+<script src="/raynham/vr/w3d/metalgate.js?v=2"></script>
+<script src="/raynham/vr/w3d/fp-ironworks.js?v=1"></script>
+<script src="/raynham/vr/w3d/fp-justice.js?v=1"></script>
+<script src="/raynham/vr/w3d/pondwalkgate.js?v=3"></script>
+<script src="w3d/fowlinggreen.js?v=8"></script>
+<script src="w3d/menutabs.js?v=65"></script>
+<script src="w3d/worldrooms.js?v=2"></script>
+<script src="w3d/globe.js?v=5"></script>
+<script type="fp/defer" data-room="debhotel" src="/raynham/vr/fx/debhotel.js?v=2"></script>
+<script src="/raynham/vr/fx/gallery.js?v=8"></script>
+<script src="/raynham/vr/fx/classical-stone.js?v=1"></script>
+<script src="/raynham/vr/fx/lakeextent.js?v=14"></script>
+<script src="/raynham/vr/fx/xwater.js?v=1"></script>
+<script src="/raynham/vr/fx/gardiner-bridges.js?v=1"></script>
+<script src="/raynham/vr/fx/kplink.js?v=3"></script>
+<script src="/raynham/vr/fx/shoregrass.js?v=2"></script>
+<script src="/raynham/vr/fx/legion-island.js?v=3"></script>
+<script src="/raynham/vr/fx/legion-street.js?v=1"></script>
+<script type="fp/defer" data-room="legion405" src="/raynham/vr/fx/legion405.js?v=5"></script>
+<script src="/raynham/vr/fx/fpguard.js?v=4"></script>
+<script src="/raynham/vr/fx/fpgrocery.js?v=4"></script>
+<script src="/raynham/vr/fx/palais.js?v=12"></script>
+<script src="/raynham/vr/fx/palais-site.js?v=14"></script>
+<script src="/raynham/vr/fx/palais-gardens.js?v=10"></script>
+<script src="/raynham/vr/fx/palais-int.js?v=10"></script>
+<script src="/raynham/vr/fx/palais-estate.js?v=11"></script>
+<script src="/raynham/vr/fx/palais-cafe.js?v=2"></script>
+<script src="/raynham/vr/fx/palais-zoo.js?v=1706"></script>
+<script src="/raynham/vr/fx/palais-yard.js?v=9"></script>
+<script src="/raynham/vr/fx/palais-front.js?v=1"></script>
+<script src="/raynham/vr/fx/palais-boot.js?v=11"></script>
+<script src="/raynham/vr/fx/rocketpad-bank.js?v=1"></script>
+<script src="/raynham/vr/w3d/aquariums.js?v=3"></script>
+<script type="fp/defer" data-room="greenhouse" src="/raynham/vr/fx/greenhousedock.js?v=3"></script>
+<script type="fp/defer" data-room="field" src="/raynham/vr/fx/grokideas.js?v=2"></script>
+<script src="/raynham/vr/fx/fphelp.js?v=9"></script>
+<script type="fp/defer" data-room="dc" src="/raynham/vr/w3d/dc-room.js?v=1"></script>
+<script src="/raynham/vr/w3d/fpunder.js?v=4"></script>
+<script src="/raynham/vr/w3d/desktop-controls.js?v=1"></script>
+<script type="module" src="/raynham/vr/fx/fphost.js?v=28"></script>
+<!-- multiplayer (mp.js + mp-p2p.js) removed Dec 6 2026 (the owner: "cut multiplayer"); files kept on the server, backup in /workspace/fp-fast-load/removed-mp/ -->
+<script src="/raynham/vr/nextgen/hook.js?v=1"></script>
+<script type="fp/defer" data-room="dino" src="/raynham/vr/w3d/dinosaur.js?v=3"></script>
+<script src="/raynham/vr/dinosaur/hook.js?v=3"></script>
+<script src="/raynham/vr/w3d/dinos-goto.js?v=3"></script>
+<script type="fp/defer" data-room="dino" src="/raynham/vr/w3d/dino-life.js?v=2"></script>
+<script type="fp/defer" data-room="dino" src="/raynham/vr/w3d/dino-real.js?v=2"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"ad718bfdcbd7439ea234ff403953ccdf","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"ad718bfdcbd7439ea234ff403953ccdf","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"ad718bfdcbd7439ea234ff403953ccdf","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"ad718bfdcbd7439ea234ff403953ccdf","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body></html>

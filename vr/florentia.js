@@ -333,7 +333,7 @@ export async function buildFlorentia() {
   // ---- 9. IN-VR PORTALS ----
   const pRoma = makeVrPortal('roma', 'Rome', 'Via Cassia · High-Speed Rail South', TERM_X + 52, 2.0, TERM_Z + 18, faceTo(TERM_X + 52, TERM_Z + 18, DUOMO_X, DUOMO_Z));
   const pDan  = makeVrPortal('danubia', 'Danubia', 'Alpine–Amber HSR North to Danubia', TERM_X + 52, 2.0, TERM_Z - 14, faceTo(TERM_X + 52, TERM_Z - 14, DUOMO_X, DUOMO_Z));
-  const pFow  = makeVrPortal('fowling', 'Fowling Pond', 'Return to Raynham 1600', SIGN_X - 44, 1.1, SIGN_Z + 12, faceTo(SIGN_X - 44, SIGN_Z + 12, SIGN_X, SIGN_Z));
+  const pFow  = makeVrPortal('fowling', 'Raynham', 'Return to Raynham 1600', SIGN_X - 44, 1.1, SIGN_Z + 12, faceTo(SIGN_X - 44, SIGN_Z + 12, SIGN_X, SIGN_Z));
   group.add(pRoma.group, pDan.group, pFow.group);
   portals.push(pRoma.hitMesh, pDan.hitMesh, pFow.hitMesh);
 

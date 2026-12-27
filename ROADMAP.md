@@ -20,7 +20,7 @@ The tour is already public at [vr.joshfreeman.org](https://vr.joshfreeman.org). 
 
 **D.C. as a first-class stop.** Washington, D.C. is a separate page at [`/dc-vr/`](https://vr.joshfreeman.org/dc-vr/). Keep the jump from the world map, add a matching info panel on the main tour, and make the return path obvious.
 
-**Fowling Pond 2026.** The [2026 world](https://vr.joshfreeman.org/vr/2026/) is a complete second scene. Link it from the homepage chrome as clearly as the 1600 landscape, and keep its canonical URL on this subdomain.
+**Raynham 2026.** The [2026 world](https://vr.joshfreeman.org/vr/2026/) is a complete second scene. Link it from the homepage chrome as clearly as the 1600 landscape, and keep its canonical URL on this subdomain.
 
 **Palace interiors.** Each showcase palace already has an exterior and one interior camera. Add a second room, a clearer doorway, or a short caption where a visitor can get lost.
 
@@ -32,11 +32,11 @@ The tour is already public at [vr.joshfreeman.org](https://vr.joshfreeman.org). 
 
 **2D map.** [`/map/`](https://vr.joshfreeman.org/map/) still uses the parent-site canonical URL and footer links. Update those to this tour, and keep the KML / GeoJSON downloads working.
 
-**Load weight.** The main tour pulls a large set of worlds, terrain images, and `world.json`. Lazy-load distant cities, keep the first view of Fowling Pond quick, and avoid shipping unused copies of the same texture.
+**Load weight.** The main tour pulls a large set of worlds, terrain images, and `world.json`. Lazy-load distant cities, keep the first view of Raynham quick, and avoid shipping unused copies of the same texture.
 
 ## Later · New rooms
 
-Add a room only when it can be walked, named, and linked. Good candidates are a fuller Franconia visit, a walkable Książ Castle, more palace rooms, and any new civic interior Josh wants to show beside the current capitals. Keep reconstructions labeled as estimates where the source is interpretive, especially at Fowling Pond.
+Add a room only when it can be walked, named, and linked. Good candidates are a fuller Franconia visit, a walkable Książ Castle, more palace rooms, and any new civic interior Josh wants to show beside the current capitals. Keep reconstructions labeled as estimates where the source is interpretive, especially at Raynham.
 
 ## How to use this list
 

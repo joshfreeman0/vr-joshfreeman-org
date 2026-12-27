@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raynham Technology: Grok Bot Ideas & Roadmap</title>
+<meta name="description" content="Every public @elonmusk post, quote, reply and retweet about Grok Bot, dated and linked, and what Raynham has built from them.">
+<meta property="og:title" content="Raynham Technology: Grok Bot Ideas & Roadmap">
+<meta property="og:description" content="Elon Musk's Grok Bot posts and retweets, from the first beta to today, and what Raynham built from them.">
+<meta property="og:image" content="https://vr.joshfreeman.org/raynham/vr/img/og-raynham-logo.jpg?v=2">
+<link rel="icon" href="/raynham/vr/icon-192.png">
+<style>
+body{margin:0;font-family:Georgia,serif;background:#0d1a14;color:#f3ecd9;line-height:1.45}
+a{color:#e8c56b}header{padding:2.2rem 1.2rem 1.6rem;text-align:center;background:linear-gradient(#0d1a14cc,#0d1a14),url(/share.jpg) center/cover}
+h1{font-size:2.1rem;margin:.2rem 0}header p{max-width:760px;margin:.5rem auto}
+.btn{display:inline-block;margin:.3rem;padding:.6rem 1.2rem;background:#e8c56b;color:#0d1a14;border-radius:6px;text-decoration:none;font-weight:bold;border:0;cursor:pointer;font-family:inherit;font-size:1rem}
+.btn.ghost{background:transparent;color:#e8c56b;border:1px solid #e8c56b}
+main{max-width:1000px;margin:auto;padding:1rem 1.2rem 3rem}h2{border-bottom:1px solid #e8c56b55;padding-bottom:.3rem;margin-top:2rem}
+.road{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:.8rem}
+.card{background:#16281f;padding:.9rem 1rem;border-radius:8px;border:1px solid #ffffff10}
+.card q{display:block;font-style:italic;margin:.3rem 0 .5rem;white-space:pre-line}.card q:before,.card q:after{content:''}
+.st{display:inline-block;font:bold 12px system-ui,sans-serif;padding:2px 8px;border-radius:10px;margin-right:6px}
+.st.done{background:#3fb37f;color:#04130b}.st.next{background:#5a6b8a;color:#fff}
+.meta{font:13px system-ui,sans-serif;color:#cbbf9f}.fp{border-top:1px dashed #e8c56b44;padding-top:.45rem;margin-top:.4rem}
+.bar{position:sticky;top:0;z-index:2;background:#0d1a14f2;padding:.7rem 0;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;border-bottom:1px solid #e8c56b33}
+.bar input,.bar select{padding:.5rem .6rem;border-radius:6px;border:1px solid #e8c56b66;background:#16281f;color:#f3ecd9;font:15px system-ui,sans-serif}
+.bar input{flex:1 1 220px}.chips button{font:13px system-ui,sans-serif;background:#16281f;color:#f3ecd9;border:1px solid #e8c56b55;border-radius:14px;padding:.3rem .7rem;cursor:pointer}
+.chips button.on{background:#e8c56b;color:#0d1a14}
+.post{margin:.7rem 0}.post .e{white-space:pre-line;font-size:1.05rem}.post .t{white-space:pre-line;margin-top:.4rem;padding:.5rem .7rem;border-left:3px solid #e8c56b66;background:#0f2019;font-size:.95rem;color:#e6dcc2}
+.k{font:bold 11px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;padding:2px 7px;border-radius:4px;background:#2b4a3a;margin-right:6px}
+.k.retweet{background:#3a3f6b}.k.quote{background:#5b4a22}.k.reply{background:#3d2b4a}.k.original{background:#6b2b2b}
+.tag{font:12px system-ui,sans-serif;color:#a9c7b4;margin-right:8px}.copy{font:12px system-ui,sans-serif;background:none;border:0;color:#e8c56b;cursor:pointer;text-decoration:underline;padding:0}
+.post:target{outline:2px solid #e8c56b;border-radius:8px}#count{font:14px system-ui,sans-serif;color:#cbbf9f}
+.stats{display:flex;flex-wrap:wrap;gap:.6rem}.stats div{background:#16281f;border-radius:8px;padding:.5rem .8rem;font:14px system-ui,sans-serif}.stats b{font-size:1.3rem;display:block;font-family:Georgia,serif;color:#e8c56b}
+footer{max-width:1000px;margin:auto;padding:1rem 1.2rem 2rem;font:13px system-ui,sans-serif;color:#a99f86}
+</style></head><body>
+<header><div class="meta"><a href="/raynham/">Raynham</a> &middot; Technology</div>
+<h1>Grok Bot Ideas &amp; Roadmap</h1>
+<p>Elon Musk's public posts, quotes, replies and retweets about Grok Bot, from the Grok &times; Cursor build-up and the first beta in August 2026 to today. Each one has its date and a link to the post on X. Further down: the ideas Raynham has already built in, and what's next.</p>
+<a class="btn" href="/raynham/vr/?spot=grokbot-ideas">See the Ideas Wall in VR</a><a class="btn ghost" href="#timeline">Browse the timeline</a></header>
+<main>
+<div class="stats" id="stats"></div>
+<h2 id="roadmap">From his posts to Raynham</h2>
+<p class="meta">Each card quotes one of his own posts word for word, then shows what Raynham did with it. <span class="st done">Live</span> is built and running. <span class="st next">Next up</span> is an idea that isn't built yet.</p>
+<div class="road" id="road">Loading…</div>
+<h2 id="timeline">Timeline</h2>
+<div class="bar"><input id="q" type="search" placeholder="Search posts (e.g. calls, Black Friday, accounting, Shopify)" aria-label="Search">
+<select id="cat" aria-label="Topic"><option value="">All topics</option></select>
+<select id="era" aria-label="Period"><option value="">All periods</option><option value="pre-launch">Before launch (Grok &times; Cursor)</option><option value="beta">Beta (Aug 11 to Nov 10)</option><option value="v1">Grok Bot 1.0 and later (Nov 11 on)</option></select>
+<span class="chips" id="kinds"></span><span id="count"></span></div>
+<div id="list"></div>
+<p style="text-align:center"><button class="btn ghost" id="more" hidden>Show more</button></p>
+</main>
+<footer id="foot"></footer>
+<script>
+(function(){
+const $=s=>document.querySelector(s), esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KL={'':'All',original:'His posts',quote:'Quotes',reply:'Replies',retweet:'Retweets'};
+let F=null, kind='', shown=0, rows=[]; const PAGE=60;
+const link=id=>location.origin+location.pathname+'#p-'+id;
+function card(i){ const who=i.a?'@'+esc(i.a):'a post';
+  const head=`<span class="k ${i.k}">${esc(i.k==='original'?'post':i.k)}</span><a href="https://x.com/elonmusk/status/${esc(i.id)}" target="_blank" rel="noopener">${esc(i.d)}</a>`;
+  let b='';
+  if(i.k==='retweet') b=`<div class="meta">Retweeted <a href="${esc(i.r)}" target="_blank" rel="noopener">${who}</a></div><div class="t">${esc(i.t||'')}</div>`;
+  else { b=`<div class="e">${esc(i.e||'')}</div>`; if(i.t) b+=`<div class="t"><span class="meta">${i.k==='reply'?'Replying to':'Quoting'} <a href="${esc(i.r)}" target="_blank" rel="noopener">${who}</a>:</span>\n${esc(i.t)}</div>`; }
+  return `<div class="card post" id="p-${esc(i.id)}"><div class="meta">${head}</div>${b}<div class="meta" style="margin-top:.4rem">${i.c.map(c=>`<span class="tag">#${esc(F.cats[c]||c)}</span>`).join('')}<button class="copy" data-id="${esc(i.id)}">Copy link</button></div></div>`; }
+function filt(){ const q=$('#q').value.trim().toLowerCase(), c=$('#cat').value, e=$('#era').value, words=q.split(/\s+/).filter(Boolean);
+  rows=F.items.filter(i=>(!kind||i.k===kind)&&(!c||i.c.includes(c))&&(!e||i.era===e)&&(!words.length||words.every(w=>((i.e||'')+' '+(i.t||'')+' '+(i.a||'')+' '+i.d).toLowerCase().includes(w))));
+  shown=0; $('#list').innerHTML=''; more(); $('#count').textContent=rows.length+' of '+F.items.length; }
+function more(){ const n=rows.slice(shown,shown+PAGE); $('#list').insertAdjacentHTML('beforeend',n.map(card).join('')||'<p>No posts match.</p>'); shown+=n.length; $('#more').hidden=shown>=rows.length; }
+$('#more').onclick=more;
+document.addEventListener('click',ev=>{ const b=ev.target.closest('.copy'); if(!b) return; const u=link(b.dataset.id);
+  (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{b.textContent='Link copied';setTimeout(()=>b.textContent='Copy link',1500);},()=>prompt('Copy this link',u)); });
+let tq; $('#q').addEventListener('input',()=>{clearTimeout(tq);tq=setTimeout(filt,150);}); $('#cat').onchange=filt; $('#era').onchange=filt;
+fetch('/raynham/vr/tech/grokbot-ideas.json?v='+Date.now().toString(36).slice(0,-3)).then(r=>r.json()).then(f=>{ F=f;
+  const cnt=k=>f.items.filter(i=>i.k===k).length;
+  $('#stats').innerHTML=[[f.items.length,'posts'],[cnt('original')+cnt('quote')+cnt('reply'),'in his own words'],[cnt('retweet'),'retweets'],[f.roadmap.filter(r=>r.status==='done').length,'ideas live in Raynham'],[f.range[0]+' to '+f.range[1],'range']].map(([a,b])=>`<div><b>${esc(a)}</b>${esc(b)}</div>`).join('');
+  $('#road').innerHTML=f.roadmap.map(r=>`<div class="card"><span class="st ${r.status}">${r.status==='done'?'Live':'Next up'}</span><span class="meta"><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.date)}</a></span><q>${esc(r.quote)}</q><div class="fp">${esc(r.fp)}</div></div>`).join('');
+  Object.entries(f.cats).forEach(([k,l])=>{ const o=document.createElement('option'); o.value=k; o.textContent=l+' ('+f.items.filter(i=>i.c.includes(k)).length+')'; $('#cat').appendChild(o); });
+  $('#kinds').innerHTML=Object.entries(KL).map(([k,l])=>`<button data-k="${k}" class="${k===''?'on':''}">${l}</button>`).join('');
+  $('#kinds').onclick=ev=>{ const b=ev.target.closest('button'); if(!b) return; kind=b.dataset.k; [...$('#kinds').children].forEach(x=>x.classList.toggle('on',x===b)); filt(); };
+  $('#foot').innerHTML=esc(f.source)+' Updated '+esc(f.updated)+'. Nothing on this page is made up: every card links to the real post. Times are US Eastern (ET).';
+  filt();
+  const h=location.hash.match(/^#p-(\d+)$/); if(h){ const idx=rows.findIndex(i=>i.id===h[1]); if(idx>=0){ while(shown<=idx) more(); const el=document.getElementById('p-'+h[1]); el&&el.scrollIntoView(); } }
+}).catch(()=>{$('#road').textContent='Could not load the ideas feed. Try reloading.';});
+})();
+</script></body></html>

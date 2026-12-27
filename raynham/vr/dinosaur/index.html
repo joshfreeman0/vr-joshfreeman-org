@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Hockomock Swamp Dinosaur · Life-size Argentinosaurus · Raynham</title>
+<meta name="description" content="Stand beside a life-size, animated Argentinosaurus huinculensis, the largest known land dinosaur (115 ft long, 24 ft at the shoulder), in the middle of Hockomock Swamp. 1:1 true scale on desktop, phones and Meta Quest.">
+<meta property="og:title" content="Hockomock Swamp Dinosaur · Raynham">
+<meta property="og:description" content="A 115-foot Argentinosaurus at true 1:1 scale in Hockomock Swamp. Stand on the boardwalk beside its front leg.">
+<meta property="og:image" content="https://vr.joshfreeman.org/raynham/vr/img/og-raynham-logo.jpg?v=2">
+<link rel="icon" href="/raynham/vr/img/favicon.ico" sizes="any">
+<script type="importmap">{"imports":{"three":"/raynham/vr/nextgen/lib/three.module.min.js?v=170","three/addons/":"/raynham/vr/nextgen/lib/addons/"}}</script>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#9fb0a6 linear-gradient(180deg,#8fb3d9 0%,#cfd8cf 55%,#4c5a3c 56%,#2b3324 100%);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:#fff;-webkit-user-select:none;user-select:none;touch-action:none}
+canvas{display:block;outline:none}
+#load{position:fixed;left:50%;top:38%;transform:translateX(-50%);width:min(86vw,440px);box-sizing:border-box;padding:18px 20px;border-radius:16px;background:rgba(18,30,26,.66);border:1px solid rgba(255,215,112,.5);text-align:center;z-index:30;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .6s}
+#load.off{opacity:0}
+#load b{display:block;font:700 22px/1.2 Georgia,serif;letter-spacing:.12em;color:#ffd770}
+#load small{display:block;opacity:.8;margin-top:6px}
+#bar{height:4px;margin:12px auto 0;width:70%;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden}#bar i{display:block;height:100%;width:3%;background:#ffd770;transition:width .3s}
+.hud{position:fixed;z-index:20}
+#top{left:calc(10px + env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top));display:flex;gap:8px;flex-wrap:wrap;align-items:center;max-width:calc(100vw - 20px)}
+#title{font:700 14px/1.2 Georgia,serif;letter-spacing:.05em;color:#ffe4a3;text-shadow:0 1px 3px rgba(0,0,0,.7);padding:6px 4px}
+.btn{font:600 13px/1 -apple-system,system-ui,sans-serif;color:#1b2430;background:rgba(255,215,112,.94);border:0;border-radius:999px;padding:9px 13px;cursor:pointer;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25);display:inline-block}
+.btn.ghost{background:rgba(20,30,28,.62);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.btn.on{background:#ffd770;color:#1b2430;border-color:#ffd770}
+#right{right:calc(10px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#views{left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:8px}
+#help{left:calc(10px + env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));font-size:12px;opacity:.85;text-shadow:0 1px 3px rgba(0,0,0,.8);max-width:34vw}
+#joy{display:none;left:calc(18px + env(safe-area-inset-left));bottom:calc(70px + env(safe-area-inset-bottom));width:110px;height:110px;border-radius:50%;background:rgba(20,30,28,.35);border:1px solid rgba(255,255,255,.3);touch-action:none}
+#joy i{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:rgba(255,215,112,.85)}
+body.touch #joy{display:block}body.touch #help{display:none}
+body.touch #views{bottom:calc(14px + env(safe-area-inset-bottom))}
+body.touch #right{bottom:calc(64px + env(safe-area-inset-bottom))}
+#err{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:40;background:rgba(10,16,14,.85);text-align:center;padding:20px}
+@media (max-width:600px){#title{font-size:12px}#help{display:none}}
+</style></head>
+<body>
+<div id="load"><b>RAYNHAM</b>Building Raynham's 3D graphics…<div id="bar"><i></i></div><small id="lmsg">Wading into Hockomock Swamp</small></div>
+<div class="hud" id="top"><a class="btn ghost" id="back" href="/raynham/?spot=pond-dock">&larr; Raynham</a><span id="title">Hockomock Swamp Dinosaur · <i>Argentinosaurus</i> at 1:1 scale</span></div>
+<div class="hud" id="views"><button class="btn ghost" type="button" data-view="eye">Eye level</button><button class="btn ghost" type="button" data-view="wide">Full length</button></div>
+<div class="hud" id="right"><button class="btn ghost" id="qbtn" type="button">Quality</button></div>
+<div class="hud" id="help">Drag to look · WASD / arrows to walk the boardwalk · 1 / 2 switch views</div>
+<div class="hud" id="joy"><i></i></div>
+<div id="err"><div><b style="font:700 20px Georgia,serif;color:#ffd770">This device can't show the 3D dinosaur</b><p id="errmsg">WebGL is not available.</p><a class="btn" href="/raynham/guide/">Browse photos instead</a></div></div>
+<script>if(matchMedia('(pointer:coarse)').matches||'ontouchstart' in window)document.body.classList.add('touch');</script>
+<script type="module" src="/raynham/vr/hockomock-dinosaur.js?v=2"></script>
+</body></html>

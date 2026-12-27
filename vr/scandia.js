@@ -720,10 +720,10 @@ export async function buildScandia(waterMat, renderer) {
 
   // 11. IN-VR WORLD PORTALS (All clicks keep Josh inside VR)
   const addPortal = (p) => { group.add(p.group); portals.push(p.hitMesh); };
-  // Parliament plaza court (Norway bank): Danubia, Palaces, Fowling Pond
+  // Parliament plaza court (Norway bank): Danubia, Palaces, Raynham
   addPortal(makeVrPortal('danubia', 'Danubia', 'European Federal Capital', -34, pY, -66, faceTo(-34, -66, 0, -66)));
   addPortal(makeVrPortal('palaces', 'Palaces', '17 Palaces & Conservatory', 34, pY, -66, faceTo(34, -66, 0, -66)));
-  addPortal(makeVrPortal('fowling', 'Fowling Pond', 'Raynham 1600 VR', 0, 1.5, -21, faceTo(0, -21, 0, -35)));
+  addPortal(makeVrPortal('fowling', 'Raynham', 'Raynham 1600 VR', 0, 1.5, -21, faceTo(0, -21, 0, -35)));
   // Sweden bank court by the High Court: Nordia (Øresund), Albion, Rhenania, Unified World Map
   addPortal(makeVrPortal('nordia', 'Nordia', 'Øresund · Nordic Federal Capital', -27, cY, 44, faceTo(-27, 44, 0, 44)));
   addPortal(makeVrPortal('albion', 'Albion', 'UK Federal Capital · via Stavanger', -9, cY, 44, faceTo(-9, 44, 0, 44)));

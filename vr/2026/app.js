@@ -223,7 +223,7 @@ let beamGroup, lampLight;
   lampLight = new THREE.PointLight(0xffe7a0, 0, 400, 1.2); lampLight.position.y = 34.6; g.add(lampLight);
   scene.add(g);
   label('Pharøs Lighthouse', LH.x, LH.y + 50, LH.z, 1.1, { bg: 'rgba(150,30,30,0.8)' });
-  signBoard(['Planned site of Pharøs lighthouse, on the southwest shore of the reconstructed Fowling Pond.', 'The pond outline is an estimate: USGS 3DEP elevation at 17.0 m inside the old muck-soil basin. Not a survey.'], LH.x + 10, LH.z + 14, faceTo(LH.x + 10, LH.z + 14, LH.x + 10, LH.z + 40), 3.4, 1.9, 'Pharøs Lighthouse');
+  signBoard(['Planned site of Pharøs lighthouse, on the southwest shore of the reconstructed Raynham.', 'The pond outline is an estimate: USGS 3DEP elevation at 17.0 m inside the old muck-soil basin. Not a survey.'], LH.x + 10, LH.z + 14, faceTo(LH.x + 10, LH.z + 14, LH.x + 10, LH.z + 40), 3.4, 1.9, 'Pharøs Lighthouse');
 }
 
 // ---------- King Philip's summer village (historical interpretation) ----------
@@ -290,19 +290,19 @@ const fires = []; let fireLight;
     const cm = new THREE.MeshLambertMaterial({ color: 0x4a3322, side: THREE.DoubleSide });
     const dir = Math.atan2(shore.x - V.x, shore.z - V.z);
     for (let i = 0; i < 4; i++) { const off = (i - 1.5) * 2.4; const x = shore.x - Math.sin(dir) * 3 + Math.cos(dir) * off, z = shore.z - Math.cos(dir) * 3 - Math.sin(dir) * off; const c = new THREE.Mesh(cg, cm); c.position.set(x, groundAt(x, z) + 0.45, z); c.rotation.y = dir + Math.PI / 2; scene.add(c); }
-    signBoard(['Dugout canoes were made by burning and scraping out a single log. Barber (1839) recorded an old man\'s memory of paddling a canoe and fishing on Fowling Pond.'], shore.x - Math.sin(dir) * 12 + Math.cos(dir) * 8, shore.z - Math.cos(dir) * 12 - Math.sin(dir) * 8, dir + Math.PI, 2.6, 1.3, 'Canoe landing');
+    signBoard(['Dugout canoes were made by burning and scraping out a single log. Barber (1839) recorded an old man\'s memory of paddling a canoe and fishing on Raynham.'], shore.x - Math.sin(dir) * 12 + Math.cos(dir) * 8, shore.z - Math.cos(dir) * 12 - Math.sin(dir) * 8, dir + Math.PI, 2.6, 1.3, 'Canoe landing');
   }
   label("King Philip's summer village (interpretation)", V.x, V.y + 22, V.z, 1.0, { bg: 'rgba(110,60,25,0.82)' });
   const sx = V.x + Math.sin(toShore) * 40, sz = V.z + Math.cos(toShore) * 40;
   signBoard([
     'Historic accounts say that in the 1600s Pine Swamp was a large pond and that Metacom, known to the English as King Philip, sachem of the Pokanoket Wampanoag, had a summer camp here (Massachusetts Heritage Landscape Inventory, Raynham Reconnaissance Report).',
-    'J. W. Barber (Historical Collections of Massachusetts, 1839) wrote that "the Fowling Pond, still so called, has become a thick swamp," and that Indian weapons were found on its borders.',
+    'J. W. Barber (Historical Collections of Massachusetts, 1839) wrote that "the Raynham, still so called, has become a thick swamp," and that Indian weapons were found on its borders.',
     'This village is a respectful historical interpretation: wetus covered in woven mats and bark, cooking fires, fish-drying racks and Three Sisters fields. Its exact location and layout are approximate, not from an excavation or survey.'
   ], sx, sz, toShore, 4.2, 3.2, "King Philip's Summer Camp");
 }
 
 // ---------- pond sign / labels ----------
-label('Fowling Pond (estimated reconstruction)', 0, 40, 0, 1.4, { bg: 'rgba(20,60,110,0.78)' });
+label('Raynham (estimated reconstruction)', 0, 40, 0, 1.4, { bg: 'rgba(20,60,110,0.78)' });
 
 // ---------- day / night ----------
 let night = false;

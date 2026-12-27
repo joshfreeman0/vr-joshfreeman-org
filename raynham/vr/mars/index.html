@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Mars Colony — Raynham</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Mars Colony is a bright, all-ages Mars base inside the Raynham 3D world: a geodesic Bio-Dome garden, the Rainbow Dance Pavilion, Mission Control Observatory, rovers and the Earth Return Rocket Pad.">
+<link rel="icon" href="data:,">
+<script>/* Mars Colony opens inside the Raynham page (same WebXR session): send direct links there, keeping the spot */
+(function () { var q = new URLSearchParams(location.search), s = (q.get('spot') || '').toLowerCase().replace(/[^a-z]/g, ''); location.replace('/raynham/?spot=mars' + (s && s !== 'pad' ? '-' + s : '')); })();</script>
+</head><body style="margin:0;background:#f6dcc0;color:#0d3440;font:16px system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center">
+<p style="background:#fff;padding:18px 24px;border-radius:14px;border-top:6px solid #18a7b5"><a href="/raynham/?spot=mars" style="color:#0d6f7a;font-weight:700">Go to Mars Colony (Raynham)</a></p></body></html>

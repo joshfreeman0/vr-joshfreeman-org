@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Topographic Maps · Raynham</title>
+<meta name="description" content="Printable topographic markup maps of the Raynham world: the lake and ring road, the east shore and palace detail, and the wider Raynham area.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Raynham Topographic Maps">
+<meta property="og:description" content="Three printable topographic sheets of the Raynham world, with contours, a lettered grid and world coordinates.">
+<meta property="og:image" content="https://vr.joshfreeman.org/raynham/maps/sheet-3-wider-raynham-view.jpg">
+<meta property="og:url" content="https://vr.joshfreeman.org/raynham/maps/">
+<link rel="icon" href="/raynham/vr/icon-192.png">
+<style>
+:root{--bg:#0d1a14;--card:#16281f;--gold:#e8c56b;--ink:#f3ecd9;--muted:#c9bf9f}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,serif;background:var(--bg);color:var(--ink)}
+a{color:var(--gold)}
+nav{display:flex;gap:1.2rem;flex-wrap:wrap;align-items:center;padding:.8rem 1.5rem;border-bottom:1px solid #e8c56b33;font-size:.95rem}
+nav b{color:var(--gold);letter-spacing:.08em;margin-right:auto}
+nav a{text-decoration:none}
+header{padding:2.4rem 1.5rem 1.6rem;text-align:center}
+h1{font-size:2.4rem;margin:0 0 .4rem;color:var(--gold);letter-spacing:.02em}
+header p{margin:.2rem auto;max-width:640px;color:var(--muted);line-height:1.5}
+.btn{display:inline-block;margin:.35rem .25rem;padding:.75rem 1.4rem;background:var(--gold);color:var(--bg);border-radius:6px;text-decoration:none;font-weight:bold;border:0;font:inherit;font-weight:bold;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.btn.sm{padding:.5rem .9rem;font-size:.9rem}
+main{max-width:1180px;margin:auto;padding:0 1.5rem 3rem}
+.sheet{background:var(--card);border:1px solid #e8c56b44;border-radius:10px;margin:1.6rem 0;overflow:hidden}
+.sheet h2{margin:0;padding:1rem 1.2rem .3rem;color:var(--gold);font-size:1.35rem}
+.sheet .sub{padding:0 1.2rem .8rem;color:var(--muted);font-size:.95rem;line-height:1.45}
+.sheet a.img{display:block;background:#f7f2e6;line-height:0}
+.sheet img{width:100%;height:auto;display:block}
+.sheet .acts{padding:.6rem 1rem 1rem}
+.note{color:var(--muted);font-size:.9rem;line-height:1.5;border-top:1px solid #e8c56b33;padding-top:1rem;margin-top:2rem}
+@media print{nav,header .acts,.sheet .acts,.note{display:none}body{background:#fff;color:#000}.sheet{border:0;page-break-after:always;margin:0}.sheet h2,.sheet .sub{color:#000}}
+</style></head><body>
+<nav><b>RAYNHAM</b><a href="/raynham/">Home</a><a href="/raynham/vr/">Enter the world</a><a href="/raynham/maps/">Topographic Maps</a></nav>
+<header>
+<h1>Topographic Markup Maps</h1>
+<p>Three printable sheets of the Raynham world: contours from the live VR terrain, the lake, the ring road and the landmarks you can visit. Print one, circle a spot, write the grid cell, and send it back.</p>
+<div class="acts">
+<a class="btn" href="/raynham/maps/Raynham_Topographic_Markup_Map.pdf" target="_blank" rel="noopener" id="printpdf">Print Map (3-page PDF)</a>
+<a class="btn ghost" href="/raynham/maps/Raynham_Topographic_Markup_Map.pdf" download>Download PDF</a>
+<a class="btn ghost" href="/raynham/vr/">Open in VR</a>
+</div>
+<p style="font-size:.85rem">US Letter landscape, 300 dpi. Also prints cleanly at 11×17.</p>
+</header>
+<main>
+<section class="sheet" id="sheet-1">
+<h2>Sheet 1 · Lake &amp; Ring Road</h2>
+<div class="sub">2 m contours, 250 m lettered grid (A–P × 1–10) with world x, z ticks. Scale 1:16,700 on Letter.</div>
+<a class="img" href="/raynham/maps/sheet-1-lake-ring-road.png" target="_blank" rel="noopener" title="Open full size"><img src="/raynham/maps/sheet-1-lake-ring-road-view.jpg" width="2048" height="1583" alt="Sheet 1: topographic map of Raynham lake and the ring road with a lettered grid and landmark pins"></a>
+<div class="acts"><a class="btn sm" href="/raynham/maps/sheet-1-lake-ring-road.png" target="_blank" rel="noopener">Full size</a><button class="btn sm ghost" data-print="/raynham/maps/sheet-1-lake-ring-road.png">Print this sheet</button><a class="btn sm ghost" href="/raynham/maps/sheet-1-lake-ring-road.png" download>Download PNG</a></div>
+</section>
+<section class="sheet" id="sheet-2">
+<h2>Sheet 2 · East Shore &amp; Palace Detail</h2>
+<div class="sub">1 m contours, 100 m grid (A–K × 1–11). The  is marked in red at E8 (832, −71). Scale 1:6,200 on Letter.</div>
+<a class="img" href="/raynham/maps/sheet-2-east-shore-detail.png" target="_blank" rel="noopener" title="Open full size"><img src="/raynham/maps/sheet-2-east-shore-detail-view.jpg" width="2048" height="1583" loading="lazy" alt="Sheet 2: detailed topographic map of the east shore, palace and  area"></a>
+<div class="acts"><a class="btn sm" href="/raynham/maps/sheet-2-east-shore-detail.png" target="_blank" rel="noopener">Full size</a><button class="btn sm ghost" data-print="/raynham/maps/sheet-2-east-shore-detail.png">Print this sheet</button><a class="btn sm ghost" href="/raynham/maps/sheet-2-east-shore-detail.png" download>Download PNG</a></div>
+</section>
+<section class="sheet" id="sheet-3">
+<h2>Sheet 3 · Wider Raynham Area</h2>
+<div class="sub">5 m contours, 1 km grid (A–I × 1–7): the basin, the palace, the pyramid park and the nearby towns. Scale 1:37,600 on Letter.</div>
+<a class="img" href="/raynham/maps/sheet-3-wider-raynham.png" target="_blank" rel="noopener" title="Open full size"><img src="/raynham/maps/sheet-3-wider-raynham-view.jpg" width="2048" height="1583" loading="lazy" alt="Sheet 3: topographic overview of the wider Raynham area around Raynham"></a>
+<div class="acts"><a class="btn sm" href="/raynham/maps/sheet-3-wider-raynham.png" target="_blank" rel="noopener">Full size</a><button class="btn sm ghost" data-print="/raynham/maps/sheet-3-wider-raynham.png">Print this sheet</button><a class="btn sm ghost" href="/raynham/maps/sheet-3-wider-raynham.png" download>Download PNG</a></div>
+</section>
+<p class="note">Coordinates are Raynham VR world metres (+x east, +z south). Contours come from the VR terrain (USGS 3DEP). Private homes and street names are intentionally not shown. <a href="/raynham/">Back to Raynham</a> · <a href="/raynham/vr/">Enter the world</a></p>
+</main>
+<script>
+// Print one sheet: open it alone, landscape, fitted to the page, then print.
+document.querySelectorAll('[data-print]').forEach(b => b.addEventListener('click', () => {
+  const src = b.dataset.print, w = window.open('', '_blank'); if (!w) { location.href = src; return; }
+  w.document.write('<!doctype html><title>Print sheet</title><style>@page{size:letter landscape;margin:0}html,body{margin:0;height:100%}img{width:100%;height:100%;object-fit:contain;display:block}</style><img src="' + src + '" onload="setTimeout(()=>print(),200)">');
+  w.document.close();
+}));
+</script>
+</body></html>

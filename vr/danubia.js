@@ -1498,11 +1498,11 @@ export async function buildDanubia(waterMat, renderer) {
     makeLabel(group, 'West Corner Stone W (Km 48 · Austria)', toX(-R), 38, toZ(0), 0.78);
   }
 
-  // 10. VR Return Portals back to Fowling Pond (inside same WebXR session)
-  const portalMall = makeVrPortal('fowling', 'Fowling Pond', '1600 VR World', -32, 6.0, 26, Math.PI * 0.22);
+  // 10. VR Return Portals back to Raynham (inside same WebXR session)
+  const portalMall = makeVrPortal('fowling', 'Raynham', '1600 VR World', -32, 6.0, 26, Math.PI * 0.22);
   group.add(portalMall.group);
 
-  const portalBastion = makeVrPortal('fowling', 'Fowling Pond', '1600 VR World', toX(4.32), 6.0, toZ(1.36), Math.PI * 0.5);
+  const portalBastion = makeVrPortal('fowling', 'Raynham', '1600 VR World', toX(4.32), 6.0, toZ(1.36), Math.PI * 0.5);
   group.add(portalBastion.group);
 
 

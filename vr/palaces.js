@@ -246,7 +246,7 @@ export async function buildPalacesShowcase() {
   const blenheim = allSites.blenheim;
   const blenheimBy = (allBuilt.blenheim && allBuilt.blenheim.baseY) || (GROUND_Y + 0.55);
   const pToFp = makeVrPortal(
-    'fowling', 'Fowling Pond', 'Raynham c. 1600',
+    'fowling', 'Raynham', 'Raynham c. 1600',
     blenheim.x + 26, blenheimBy + 0.15, blenheim.z + 44,
     yawTo(blenheim.x + 26, blenheim.z + 44, blenheim.x + 14, blenheim.z + 48)
   );
