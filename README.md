@@ -9,7 +9,7 @@ Interactive 3D and WebXR tour of reconstructed landscapes, classical palaces, ca
 
 Open the tour in a desktop or phone browser, or enter the same worlds with a WebXR headset. The homepage loads Raynham as it may have looked about 1600. Use **All Cities & Palaces** to jump to another room, or open a direct `?spot=` link.
 
-[Enter the tour](https://vr.joshfreeman.org) · [Danubia](https://vr.joshfreeman.org/?spot=danubia) · [Palaces](https://vr.joshfreeman.org/?spot=palaces) · [World map](https://vr.joshfreeman.org/?spot=world) · [Washington, D.C.](https://vr.joshfreeman.org/dc-vr/) · [Raynham restoration](https://vr.joshfreeman.org/raynham/) · [Raynham 2026](https://vr.joshfreeman.org/vr/2026/) · [2D map](https://vr.joshfreeman.org/map/)
+[Enter the tour](https://vr.joshfreeman.org) · [Danubia](https://vr.joshfreeman.org/?spot=danubia) · [Palaces](https://vr.joshfreeman.org/?spot=palaces) · [World map](https://vr.joshfreeman.org/?spot=world) · [Raynham restoration](https://vr.joshfreeman.org/raynham/) · [Raynham 2026](https://vr.joshfreeman.org/vr/2026/) · [2D map](https://vr.joshfreeman.org/map/)
 
 ## What you can explore
 
@@ -21,8 +21,6 @@ Open the tour in a desktop or phone browser, or enter the same worlds with a Web
 
 **Rome and regional hubs.** Visit [Rome](https://vr.joshfreeman.org/?spot=roma), including the Temple of Vesta, then Carthage, Lugdunum, Mogontiacum, Florence, Constantinople, Prague, Warsaw, Olomouc, Wrocław, and Regensburg.
 
-**Washington, D.C.** The separate [D.C. model](https://vr.joshfreeman.org/dc-vr/) includes the White House, State Ballroom, Oval Office, National Mall, Lincoln Memorial, U.S. Capitol, Jones Point, and the Boundary Marker Museum.
-
 **Maps.** The in-tour [world map](https://vr.joshfreeman.org/?spot=world) places the public builds on one zoomable satellite view, with roads, high-speed rail, legions, and provinces. The [2D unified map](https://vr.joshfreeman.org/map/) is a lighter companion for the capital network, with KML and GeoJSON downloads.
 
 ## Controls
@@ -33,7 +31,7 @@ On the main tour, left-drag pans across the ground. Right-drag, or Shift / Ctrl 
 
 Press **Fly** or **F** to leave orbit mode. Drag to look, WASD to move, Space or E to climb, Shift or Q to descend, and hold B to boost. Press **F** again to land.
 
-On PBR capitals, **Daylight** cycles Daylight, Golden Hour, and Dusk. Other rooms use **Night** / **Day**. The [2026 Raynham world](https://vr.joshfreeman.org/vr/2026/) and the [D.C. model](https://vr.joshfreeman.org/dc-vr/) use drag-to-orbit. In D.C., WASD walks and Shift speeds up.
+On PBR capitals, **Daylight** cycles Daylight, Golden Hour, and Dusk. Other rooms use **Night** / **Day**. The [2026 Raynham world](https://vr.joshfreeman.org/vr/2026/) uses drag-to-orbit.
 
 ### Mobile
 
@@ -71,7 +69,6 @@ This is a static site. There is no package install and no compile step.
 | `index.html` | Public homepage for the main tour |
 | `vr/` | Worlds, palaces, terrain, models, and Three.js |
 | `vr/2026/` | Separate Raynham 2026 scene |
-| `dc-vr/` | Washington, D.C. and White House model |
 | `map/` | 2D unified map, KML, and GeoJSON |
 | `docs/preview.png` | README preview captured from the Danubia view |
 | `search.js`, `search-index.json` | Site search carried over with the tour |

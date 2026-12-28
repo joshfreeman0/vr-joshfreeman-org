@@ -10,15 +10,13 @@ The tour is already public at [vr.joshfreeman.org](https://vr.joshfreeman.org). 
 
 **Share images and icons.** The homepage metadata points at `https://vr.joshfreeman.org/og-vr-v2.jpg`, while the file currently lives at `/vr/og-vr-v2.jpg`. Put the share image and favicon on the URLs the pages already advertise, without renaming the working `/vr/` copies until those links are updated together.
 
-**Deep links.** Every public room should open from a stable address: `/?spot=danubia`, `/?spot=blenheim-palace`, `/dc-vr/?spot=oval`, `/vr/2026/`, `/map/`. Check phone, desktop, and headset entry for the worlds in the **All Cities & Palaces** menu.
+**Deep links.** Every public room should open from a stable address: `/?spot=danubia`, `/?spot=blenheim-palace`, `/vr/2026/`, `/map/`. Check phone, desktop, and headset entry for the worlds in the **All Cities & Palaces** menu.
 
 **Copy that matches the rooms.** The info panel still describes 14 palaces in some places, while the menu and palace list include 17 palaces plus the conservatory. Align titles, counts, and portal names with what a visitor can actually enter.
 
 ## Next · Finish the thinner rooms
 
 **Map-only builds.** [Franconia](https://vr.joshfreeman.org/?spot=franconia) and [Książ Castle](https://vr.joshfreeman.org/?spot=ksiaz) appear on the world map and do not yet have a full walkable world. Give each one a ground-level visit, or label it clearly as a map study until that visit exists.
-
-**D.C. as a first-class stop.** Washington, D.C. is a separate page at [`/dc-vr/`](https://vr.joshfreeman.org/dc-vr/). Keep the jump from the world map, add a matching info panel on the main tour, and make the return path obvious.
 
 **Raynham 2026.** The [2026 world](https://vr.joshfreeman.org/vr/2026/) is a complete second scene. Link it from the homepage chrome as clearly as the 1600 landscape, and keep its canonical URL on this subdomain.
 

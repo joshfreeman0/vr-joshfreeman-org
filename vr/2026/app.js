@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from './lib/OrbitControls.js';
 import { VRButton } from './lib/VRButton.js';
-import { installAlwaysVrButton } from '../vr-button.js?v=vrbtn2';
+import { installAlwaysVrButton } from '../vr-button.js?v=vrbtn3';
 
 const $ = (id) => document.getElementById(id);
 const status = (t) => { const s = $('status'); if (s) s.textContent = t; };
