@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from './lib/OrbitControls.js';
 import { VRButton } from './lib/VRButton.js';
-import { installAlwaysVrButton } from './vr-button.js?v=vrbtn2';
+import { installAlwaysVrButton } from './vr-button.js?v=vrbtn3';
 import { buildDanubia, makeVrPortal } from './danubia.js?v=real1';
 import { buildNordia } from './nordia.js?v=real1';
 import { buildScandia } from './scandia.js?v=real1';
@@ -9,7 +9,7 @@ import { buildMagdeburg } from './magdeburg.js?v=real1';
 import { createRealismEnvironment, createRealisticWaterMaterial, createOrganicConiferGeometry, createOrganicBroadleafGeometry, createTreeMaterials, enablePbrShadows } from './pbr-realism.js?v=real1';
 import { buildAlbion } from './albion.js?v=real1';
 import { buildNL3 } from './nl3.js?v=real1';
-import { buildWorldMap } from './world-map.js?v=ksiaz1';
+import { buildWorldMap } from './world-map.js?v=nodc1';
 import { updateFloatingLabels } from './realism-round2.js?v=realpub2';
 import { buildRoma } from './roma.js?v=vesta1';
 import { buildCarthage } from './carthage.js?v=world3';
@@ -96,7 +96,8 @@ const realismEnv = createRealismEnvironment(scene, renderer, { sky, sun, hemi, s
 
 const fpGroup = new THREE.Group(); scene.add(fpGroup);
 const _urlSpot = (new URLSearchParams(location.search).get('spot') || new URLSearchParams(location.search).get('world') || '').toLowerCase();
-if (_urlSpot && _urlSpot !== 'fowling') { fpGroup.visible = false; status('Loading ' + _urlSpot.charAt(0).toUpperCase() + _urlSpot.slice(1) + '…'); }
+const REMOVED_DC_SPOTS = new Set(['dc', 'washington', 'washington-dc', 'whitehouse', 'white-house']);
+if (_urlSpot && _urlSpot !== 'fowling' && !REMOVED_DC_SPOTS.has(_urlSpot)) { fpGroup.visible = false; status('Loading ' + _urlSpot.charAt(0).toUpperCase() + _urlSpot.slice(1) + '…'); }
 
 // ---------- terrain ----------
 const tex = new THREE.TextureLoader().load('terrain.jpg?v=1600-2', () => status(''));
@@ -610,8 +611,6 @@ function focusWorldRegion(region, opts = {}) {
     switchWorld('world', { instant: opts.instant, region });
     return;
   }
-  const dcBtn = $('dc-jump-btn');
-  if (dcBtn) dcBtn.style.display = 'none';
   const aspScale = camera.aspect < 1 ? Math.min(2.35, 1.15 / Math.max(0.42, camera.aspect)) : 1.0;
   let tPos, cPos;
   if (region === 'europe') {
@@ -623,7 +622,7 @@ function focusWorldRegion(region, opts = {}) {
     tPos = new THREE.Vector3(cx, 0, cz);
     cPos = new THREE.Vector3(cx, 1250 * aspScale, cz + 720 * aspScale);
   } else {
-    // Full unified view showing Americas (Raynham & D.C.) + all 4 European Capitals + Palaces
+    // Full unified view showing Americas (Raynham) + all 4 European Capitals + Palaces
     const [cx, cz] = worldMap.latLonToXZ(48.5, -28.0);
     tPos = new THREE.Vector3(cx, 0, cz);
     cPos = new THREE.Vector3(cx, 9200 * aspScale, cz + 3200 * aspScale);
@@ -642,8 +641,6 @@ function enterWorldMap(opts = {}) {
   const fromBuild = worldMap.getBuild(opts.focusBuild || activeWorld);
   handoffCooldownUntil = performance.now() + 650;
   switchWorld('world', { instant: true, keepUrl: opts.keepUrl, skipDefaultCamera: true });
-  const dcBtn = $('dc-jump-btn');
-  if (dcBtn) dcBtn.style.display = 'none';
   if (fromBuild && opts.distKm) {
     const tPos = new THREE.Vector3(fromBuild.x, 0, fromBuild.z);
     const dir = opts.dir ? opts.dir.clone().normalize() : new THREE.Vector3(0, 0.78, 0.62).normalize();
@@ -882,13 +879,6 @@ if ($('zoom-out')) $('zoom-out').addEventListener('click', () => zoomBy(1.85));
     if (!hitBuild) return;
     if (hitBuild.mapOnly) {
       focusMapOnlyBuild(hitBuild);
-    } else if (hitBuild.externalUrl) {
-      const tPos = new THREE.Vector3(hitBuild.x, 0, hitBuild.z);
-      const cPos = new THREE.Vector3(hitBuild.x, 26, hitBuild.z + 18);
-      fly = { t0: performance.now(), p0: camera.position.clone(), q0: controls.target.clone(), p1: cPos, q1: tPos };
-      const dcBtn = $('dc-jump-btn');
-      if (dcBtn) dcBtn.style.display = 'inline-flex';
-      status('Washington, D.C. · Tap "Open Washington, D.C. 3D/VR" to enter full White House & Federal Diamond');
     } else {
       handoffCooldownUntil = performance.now() + 800;
       switchWorld(hitBuild.id);
@@ -1166,11 +1156,7 @@ renderer.setAnimationLoop(() => {
         enterWorldMap({ focusBuild: activeWorld, distKm: 33.5, dir, instant: true });
       } else if (activeWorld === 'world') {
         const nearInfo = worldMap.nearestBuild(controls.target.x, controls.target.z);
-        const dcBtn = $('dc-jump-btn');
-        if (dcBtn) {
-          dcBtn.style.display = (nearInfo.build && nearInfo.build.id === 'dc' && nearInfo.distKm < 90 && camDist < 120) ? 'inline-flex' : 'none';
-        }
-        if (camDist < 25 && nearInfo.build && nearInfo.distKm < Math.max(6, camDist * 0.45) && !nearInfo.build.externalUrl && !nearInfo.build.mapOnly) {
+        if (camDist < 25 && nearInfo.build && nearInfo.distKm < Math.max(6, camDist * 0.45) && !nearInfo.build.mapOnly) {
           handoffCooldownUntil = nowMs + 700;
           enterBuildFromMap(nearInfo.build, camDist);
         }
@@ -1243,6 +1229,7 @@ const initSpot = _urlSpot || null;
 syncViewSelect('fowling');
 const initPalace = resolvePalaceSpot(initSpot);
 if (initSpot === 'ksiaz') { focusMapOnlyBuild(worldMap.getBuild('ksiaz'), { instant: true }); status(''); }
+else if (REMOVED_DC_SPOTS.has(initSpot)) { document.body.classList.add('pbr-capital'); realismEnv.activate('noon', PBR_CAPITAL_OPTS.fowling); setMagdeburgLight('noon'); status(''); }
 else if (initSpot === 'franconia' || initSpot === 'franken') { focusMapOnlyBuild(worldMap.getBuild('franconia'), { instant: true }); status(''); }
 else if (initSpot === 'world' || initSpot === 'map') { switchWorld('world', { instant: true, keepUrl: initSpot === 'world' }); status(''); }
 else if (initSpot === 'danubia') { switchWorld('danubia', { instant: true, keepUrl: true }); status(''); }

@@ -6,7 +6,7 @@ labels: bug
 ---
 
 **Where were you?**
-Paste the link if you have it, or name the room: Raynham, Danubia, a palace, Washington D.C., the world map, or another place.
+Paste the link if you have it, or name the room: Raynham, Danubia, a palace, the world map, or another place.
 
 **What happened?**
 Describe what you saw. A screenshot helps. Remove personal details from photos.

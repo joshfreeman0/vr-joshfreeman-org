@@ -51,7 +51,6 @@ body.world-palaces #hud .palaces-only{display:inline-flex!important}
 body.world-palaces #hud #view-select{display:none!important}
 body.pbr-capital #hud .pbr-only{display:inline-flex!important}
 body.pbr-capital #hud #night{display:none!important}
-body:not(.world-world) #hud #dc-jump-btn{display:none!important}
 #hud #provinces-toggle.on,#hud #roads-toggle.on,#hud #hsr-toggle.on,#hud #legions-toggle.on{background:#C59B27;color:#13294B}
 #hud{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;max-width:100vw;box-sizing:border-box}
 #hud::-webkit-scrollbar{display:none}
@@ -61,7 +60,6 @@ body:not(.world-world) #hud #dc-jump-btn{display:none!important}
 #zoom-ctrl button{width:40px;height:40px;border:1.5px solid rgba(197,155,39,.75);border-radius:12px;background:rgba(19,41,75,.88);color:#fff;font-size:20px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;line-height:1}
 #zoom-ctrl button:active{background:#C59B27;color:#13294B}
 #alt-badge{background:rgba(19,41,75,.86);border:1px solid rgba(197,155,39,.55);color:#f4e3a8;font-size:11px;font-weight:600;padding:4px 8px;border-radius:10px;white-space:nowrap;pointer-events:none}
-#dc-jump-btn{display:none;background:#9E1B32!important;border:1.5px solid #C59B27!important;color:#fff!important}
 #info{position:fixed;top:10px;left:10px;max-width:355px;box-sizing:border-box;max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;background:rgba(255,255,255,.92);border-radius:12px;padding:12px 14px 14px;font-size:13px;line-height:1.42;color:#1d2a38;box-shadow:0 2px 12px rgba(0,0,0,.22);z-index:4}
 #info-head{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding-right:24px}#info-logo{width:42px;height:42px;border-radius:10px;object-fit:cover;flex:0 0 42px;border:1.5px solid #C59B27;box-shadow:0 1px 6px rgba(19,41,75,.28)}#info h1{font-size:18px;margin:0;color:#13294B;line-height:1.15}
 #info.hide #info-fp,#info.hide #info-danubia,#info.hide #info-nordia,#info.hide #info-scandia,#info.hide #info-albion,#info.hide #info-tristate,#info.hide #info-palaces,#info.hide #info-more{display:none}
@@ -107,7 +105,7 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 <p><b>In VR:</b> Point at the glowing <b>Raynham</b> or <b>Palaces</b> VR Portals on the Grand Mall and pull trigger to switch worlds inside the same WebXR session. B/Y cycles Danubia landmarks.</p>
 <p><b>Classical Baroque Code:</b> Rome → Vaux-le-Vicomte → Versailles → Washington, D.C. → Danubia — classical limestone palaces, slate mansard roofs, copper domes, and ceremonial state ballrooms; no modern steel-and-glass towers.</p>
 <p style="font-size:11px;opacity:.75">Ground: <a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2020), CC BY 4.0 · Elevation: Terrain Tiles on AWS (Mapzen / NASA SRTM and others).</p>
-<p><a href="https://joshfreeman.org/danubia/">Open Full Interactive Danubia Presentation ↗</a> · <a href="https://joshfreeman.org/danubia/Danubia-Master-Plan.pdf" target="_blank" rel="noopener">Master Plan PDF ↗</a> · <a href="https://joshfreeman.org/danubia/Danubia-One-Page-Summary.pdf" target="_blank" rel="noopener">One-Page Summary PDF ↗</a> · <a href="/dc-vr/">Washington, D.C. VR ↗</a></p>
+<p><a href="https://joshfreeman.org/danubia/">Open Full Interactive Danubia Presentation ↗</a> · <a href="https://joshfreeman.org/danubia/Danubia-Master-Plan.pdf" target="_blank" rel="noopener">Master Plan PDF ↗</a> · <a href="https://joshfreeman.org/danubia/Danubia-One-Page-Summary.pdf" target="_blank" rel="noopener">One-Page Summary PDF ↗</a></p>
 </div>
 <div id="info-nordia" style="display:none">
 <p><b>Nordia — Northern Capital for Danubia</b> (<code>56.040° N, 12.660° E</code>) — the Nordic seat of the European union centered on <a href="https://joshfreeman.org/danubia/">Danubia</a>: a compact <b>10 km circular strait district (5 km radius, 78.54 km²)</b> in Classical Baroque style at the <b>Øresund chokepoint</b>, the 4 km strait between Helsingør (Denmark) and Helsingborg (Sweden), with <b>Ven Island</b> (55.908° N, 12.697° E) to the south.</p>
@@ -131,7 +129,7 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 <p><strong>Albion</strong> — pure white Portland-stone &amp; marble Beaux-Arts UK Federal Capital, with the <strong>Venonis Citadel</strong> (historic Roman crossroads) at its heart at High Cross / Roman Venonis (<code>52.4956° N, 1.3206° W</code>) on real Midlands satellite imagery &amp; elevation. Beaux-Arts &amp; Classical Baroque octagonal citadel with walkable Capitol interiors (Grand Rotunda, Parliament Hemicycle, Imperial Marble Staircase), 16 domed ring palaces (walkable Hall of Mirrors, Supreme Court, Grand Treasury), eight wide tree-lined Park Boulevards with green medians running from the Venonis Citadel out to all 32 boundary stones, sweeping curved parkways, a Grand Reflecting Canal, a meandering river and ponds, white-stone villas and crescents, the Albion Central Rail Terminus with four high-speed lines, and the outer Orbital Motorway Ring, all 32 Albion boundary stones (<code>A-01</code>–<code>A-32</code>), and all 4 Roman Venonis ruins (<code>V-01</code>–<code>V-04</code>).</p>
 <p><b>Fly Seamless:</b> Click <b>✈ Fly to Raynham</b> (or enter the glowing VR Portal on Capitol Plaza) to fly directly between Albion and Raynham inside the same VR world.</p>
 </div>
-<div id="info-world" style="display:none"><p><b>Unified World Map</b> — All public 3D &amp; VR builds on one continuously zoomable satellite map: <b>Rhenania</b> (8×5 km oval, Netherlands), <b>Albion</b> (12 km Venonis Core, UK), <b>Nordia</b> (10 km circle, Øresund · Denmark–Sweden), <b>Danubia</b> (16×16 km diamond, Danube), <b>17 Palaces &amp; Conservatory</b>, <b>Raynham</b> (Raynham, MA ~1600), <b>Washington, D.C.</b> (10×10-mi Federal Diamond), and the New Roman Empire cities <b>Rome</b>, <b>Carthage</b>, <b>Lugdunum</b> (Roman Lyon) and <b>Mogontiacum</b> (Roman Mainz), linked by High-Speed Rail corridors, with the New Roman Empire provinces and the historic Roman Limes (toggle <b>Provinces</b>). Pinch or scroll anywhere to zoom smoothly into any build, or tap a gold marker.</p></div>
+<div id="info-world" style="display:none"><p><b>Unified World Map</b> — All public 3D &amp; VR builds on one continuously zoomable satellite map: <b>Rhenania</b> (8×5 km oval, Netherlands), <b>Albion</b> (12 km Venonis Core, UK), <b>Nordia</b> (10 km circle, Øresund · Denmark–Sweden), <b>Danubia</b> (16×16 km diamond, Danube), <b>17 Palaces &amp; Conservatory</b>, <b>Raynham</b> (Raynham, MA ~1600), and the New Roman Empire cities <b>Rome</b>, <b>Carthage</b>, <b>Lugdunum</b> (Roman Lyon) and <b>Mogontiacum</b> (Roman Mainz), linked by High-Speed Rail corridors, with the New Roman Empire provinces and the historic Roman Limes (toggle <b>Provinces</b>). Pinch or scroll anywhere to zoom smoothly into any build, or tap a gold marker.</p></div>
   <div id="info-tristate" style="display:none"><p><b>Rhenania (NL3 Groene Hart Oval)</b> — Classical Baroque Tristate City Capital &amp; Western Day Capital on the Oude Rijn (8 × 5 km oval, 24 boundary stones W-01 – W-24) built over real Groene Hart satellite terrain. Features the walkable Grand Palace Rotunda, wide tree-lined Park Boulevards, Oude Rijn Grand Canal &amp; stone bridges, outer orbital motorway ring outside the oval, and the <b>Direct Rhenania ↔ Albion North Sea Express HSR (~420 km)</b>.</p></div>
 <div id="info-palaces" style="display:none">
 <p><b>Palaces &amp; Conservatory Showcase</b> — 14 walkable classical palaces and estates built from historic architectural floor plans, plus a soaring glass-vaulted botanical conservatory.</p>
@@ -185,7 +183,6 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
     <option value="palaces">All 17 Palaces &amp; Conservatory</option>
     <option value="fowling">Raynham (1600)</option>
     <option value="href:/raynham/">Raynham restoration world ↗</option>
-    <option value="href:/dc-vr/">Washington, D.C. &amp; White House ↗</option>
   </optgroup>
 </select>
 <select id="view-select" aria-label="Camera views" style="background:rgba(19,41,75,0.90);color:#fff;border:1.5px solid rgba(197,155,39,0.55);border-radius:18px;padding:7px 11px;font-size:13.5px;font-weight:600;max-width:175px">
@@ -201,7 +198,6 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 <button class="world-only" id="hsr-toggle" aria-pressed="true">HSR: On</button>
 <button class="world-only" id="legions-toggle" aria-pressed="true">Legions: On</button>
 <button class="world-only" id="provinces-toggle" aria-pressed="true">Provinces: On</button>
-<a id="dc-jump-btn" class="hud-link world-only" href="/dc-vr/">Open D.C. 3D/VR →</a>
 <button class="pbr-only" id="light-mode-btn" title="Switch Golden Hour / Noon / Dusk lighting">Golden Hour</button>
 <button id="night">Night</button>
 <a class="hud-link" href="https://joshfreeman.org/">Home</a>
@@ -211,7 +207,7 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
   <button id="zoom-out" type="button" title="Zoom out">−</button>
   <div id="alt-badge">VR</div>
 </div>
-<script type="module" src="app.js?v=raynham1"></script>
+<script type="module" src="app.js?v=nodc1"></script>
 <script>
 (function(){
   var info=document.getElementById('info'), hud=document.getElementById('hud');

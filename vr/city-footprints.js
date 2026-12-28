@@ -651,7 +651,6 @@ export function installRealisticFootprints({ THREE, cityPlanGroup, planStrokes, 
     urban: (x, z) => Math.hypot(x + 0.6, z) < 3.0,
     landmarks: [[0, 0, 0.4, 0.34]],
   });
-  generic('dc', 'square', { radius: 5.6, seed: 59, pitch: 0.26, density: 0.85, rot: 0, extent: 8.4 });
   // Franconia: German-EU administrative capital, 16-pointed radial star (~14 km across), Unterfranken
   const fg = prep('franconia');
   if (fg) addFootprintMesh(THREE, fg, paintFranconia());
