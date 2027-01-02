@@ -7,12 +7,13 @@ import * as THREE from 'three';
 // ============================================================================
 
 // Deterministic hash & 2D value/FBM noise for organic stone, marble, grass, water
-const _hash2Cache = new Map();
+const _hash2Tables = []; // one 128 x 128 table per seed: same values as the formula below, computed once
 function hash2(x, y, seed = 1) {
-  if (Number.isInteger(x) && Number.isInteger(y) && Number.isInteger(seed) && x >= 0 && x < 4096 && y >= 0 && y < 4096 && seed >= 0 && seed < 256) {
-    const k = ((seed * 4096 + x) * 4096) + y;
-    let v = _hash2Cache.get(k);
-    if (v === undefined) { const n = Math.sin(x * 127.1 + y * 311.7 + seed * 74.7) * 43758.5453123; v = n - Math.floor(n); _hash2Cache.set(k, v); }
+  if (x >= 0 && x < 128 && y >= 0 && y < 128 && seed >= 0 && seed < 256 && (x | 0) === x && (y | 0) === y && (seed | 0) === seed) {
+    const t = _hash2Tables[seed] || (_hash2Tables[seed] = new Float64Array(16384).fill(-1));
+    const k = (x << 7) | y;
+    let v = t[k];
+    if (v < 0) { const n = Math.sin(x * 127.1 + y * 311.7 + seed * 74.7) * 43758.5453123; v = t[k] = n - Math.floor(n); }
     return v;
   }
   let n = Math.sin(x * 127.1 + y * 311.7 + seed * 74.7) * 43758.5453123;
@@ -583,6 +584,16 @@ function buildHammeredMetalNormalCanvas(w = 256, h = 256, seed = 241) {
 // ============================================================================
 let _cachedPbrLib = null;
 
+// Materials shared by every world that must look the same from both sides (banners, trim, flat water).
+// Runs after each world is built, so the result does not depend on which worlds were visited first.
+export function settleSharedMaterials() {
+  if (!_cachedPbrLib) return;
+  for (const k of ['cream', 'gold', 'crimson', 'water']) {
+    const m = _cachedPbrLib[k];
+    if (m.side !== THREE.DoubleSide) { m.side = THREE.DoubleSide; m.needsUpdate = true; }
+  }
+}
+
 export function createPbrLibrary(renderer) {
   if (_cachedPbrLib) return _cachedPbrLib;
   const maxAniso = renderer ? Math.min(8, renderer.capabilities.getMaxAnisotropy()) : 4;
@@ -985,6 +996,9 @@ function syncAllWaterForPreset(p, fogScale = 1.0) {
     m.uniforms.uFogDensity.value = p.fogDensity * fogScale;
   }
 }
+
+// Resets shared water to its standard haze for a light mode, whichever worlds happen to be built.
+export function syncWaterForMode(mode) { syncAllWaterForPreset(SKY_PRESETS[mode] || SKY_PRESETS.noon); }
 
 function tickAllWater(t) {
   for (const m of _waterMaterials) {

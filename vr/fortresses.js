@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { makeVrPortal } from './danubia.js?v=danubia4';
+import { makeVrPortal } from './danubia.js?v=lazy1';
 
 // ============================================================================
 // CENTRAL EUROPEAN FORTRESS CITIES — TIER-SCALED 3D/VR WORLDS

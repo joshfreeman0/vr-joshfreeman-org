@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { makeVrPortal } from './danubia.js?v=danubia3';
+import { makeVrPortal } from './danubia.js?v=lazy1';
 
 const GROUND_Y = 22.0;
 

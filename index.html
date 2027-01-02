@@ -29,10 +29,19 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="world.json?v=1600-2" as="fetch" crossorigin>
-<link rel="preload" href="height.png?v=1600-2" as="image">
-<link rel="preload" href="terrain.jpg?v=1600-2" as="image">
+<script>(function(){ // start fetching only what the requested world needs
+var s='';try{var q=new URLSearchParams(location.search);s=(q.get('spot')||q.get('world')||'').toLowerCase();}catch(e){}
+var add=function(h,as,cors){var l=document.createElement('link');l.rel='preload';l.as=as;if(cors)l.crossOrigin='anonymous';l.href=h;document.head.appendChild(l);};
+if(!s||s==='fowling'){add('world.json?v=1600-2','fetch',1);add('height.png?v=1600-2','image');add('terrain.jpg?v=1600-2','image',1);}
+else if(s==='danubia'){add('danubia-geo.json?v=danubia1','fetch',1);add('realism-assets/danubia-eox-core.jpg','image',1);add('realism-assets/danubia-eox-outer.jpg','image',1);add('realism-assets/danubia-height.png','image');}
+})();</script>
 <script type="importmap">{ "imports": { "three": "./lib/three.module.min.js" } }</script>
+<link rel="modulepreload" href="lib/three.module.min.js">
+<link rel="modulepreload" href="app.js?v=lazy1">
+<link rel="modulepreload" href="danubia.js?v=lazy1">
+<link rel="modulepreload" href="pbr-realism.js?v=lazy1">
+<link rel="modulepreload" href="realism-round2.js?v=lazy1">
+<link rel="modulepreload" href="world-map.js?v=lazy1">
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#d6dccf;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;touch-action:none}
 canvas{display:block}
@@ -92,7 +101,7 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 </head>
 <body>
 <div id="info" class="hide"><button id="info-toggle" aria-label="Show or hide info">ⓘ</button>
-<div id="info-head"><img id="info-logo" src="logo.jpg" alt="VR logo"><h1 id="info-title">VR</h1></div>
+<div id="info-head"><img id="info-logo" loading="lazy" src="logo.jpg" alt="VR logo"><h1 id="info-title">VR</h1></div>
 <div id="info-fp">
 <p>Pine Swamp, Raynham / Taunton MA, as it may have looked about 1600: the pond open again, no landfills, no roads and no bridges. Ground shape is USGS 3DEP elevation (heights ×2) with every landfill, gravel pit, fill pad, highway, road bed and rail bed rebuilt as natural ground.</p>
 <ul><li>Summer village on the east shore (later remembered as King Philip's camp)</li><li>Spring fishing camp on the Taunton River, with a fish weir</li><li>North shore camp on the north shore</li><li>Footpaths toward Nemasket, Titicut and Cohannet</li><li>Rivers and brooks: Taunton River, Mill River, Forge River, Pine Swamp Brook, Dam Lot Brook, and the great pond to the west</li><li>Old-growth pine, oak, chestnut and cedar swamp</li></ul>
@@ -207,7 +216,7 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
   <button id="zoom-out" type="button" title="Zoom out">−</button>
   <div id="alt-badge">VR</div>
 </div>
-<script type="module" src="app.js?v=nodc1"></script>
+<script type="module" src="app.js?v=lazy1"></script>
 <script>
 (function(){
   var info=document.getElementById('info'), hud=document.getElementById('hud');

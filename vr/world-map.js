@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { buildProvincesLayer } from './provinces-layer.js?v=worldpan1';
-import { installRealisticFootprints, scaleLegionNodes } from './city-footprints.js?v=nodc1';
+import { installRealisticFootprints, scaleLegionNodes } from './city-footprints.js?v=lazy1';
 import { buildKsiaz } from './ksiaz.js?v=ksiaz1';
 
 // ============================================================================
@@ -1119,21 +1119,25 @@ export function buildWorldMap() {
   const ksiaz = buildKsiaz({ latLonToXZ, groundY: 3.37 });
   group.add(ksiaz.root);
 
-  // 3c. Realistic satellite-blended city footprints (cityfoot1): hides the flat plan fills above and
-  // draws painted aerial footprints with soft edges instead. Plan geometry above is kept, only hidden.
-  installRealisticFootprints({ THREE, cityPlanGroup, planStrokes, plans: footprintPlans });
-
   // 3d. New Roman Empire provinces layer (classical provinces, beyond-Limes / global provinces, historic Limes)
   let provincesLayer = null;
   let provincesWanted = true;
-  const provincesReady = buildProvincesLayer({ latLonToXZ, visible: provincesWanted })
-    .then((pl) => {
-      provincesLayer = pl;
-      pl.setVisible(provincesWanted);
-      group.add(pl.group);
-      return pl;
-    })
-    .catch((err) => { console.warn('Provinces layer failed to load', err); return null; });
+  // Detailed footprints and provinces are only visible on the map, so they wait until it is first opened.
+  let activated = false, provincesReady = null;
+  function activate() {
+    if (activated) return;
+    activated = true;
+    // Painted satellite-style footprints replace the flat plan fills; the plan geometry is kept, only hidden.
+    installRealisticFootprints({ THREE, cityPlanGroup, planStrokes, plans: footprintPlans });
+    provincesReady = buildProvincesLayer({ latLonToXZ, visible: provincesWanted })
+      .then((pl) => {
+        provincesLayer = pl;
+        pl.setVisible(provincesWanted);
+        group.add(pl.group);
+        return pl;
+      })
+      .catch((err) => { console.warn('Provinces layer failed to load', err); return null; });
+  }
   function setProvincesVisible(v) {
     provincesWanted = !!v;
     if (provincesLayer) provincesLayer.setVisible(provincesWanted);
@@ -1497,7 +1501,8 @@ export function buildWorldMap() {
     getHsrVisible,
     setLegionsVisible,
     getLegionsVisible,
-    provincesReady,
+    activate,
+    get provincesReady() { return provincesReady; },
     railRoutes: RAIL_ROUTES,
     ksiaz,
   };
