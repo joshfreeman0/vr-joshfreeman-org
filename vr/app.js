@@ -2,38 +2,21 @@ import * as THREE from 'three';
 import { OrbitControls } from './lib/OrbitControls.js';
 import { VRButton } from './lib/VRButton.js';
 import { installAlwaysVrButton } from './vr-button.js?v=vrbtn3';
-import { buildDanubia, makeVrPortal } from './danubia.js?v=real1';
-import { buildNordia } from './nordia.js?v=real1';
-import { buildScandia } from './scandia.js?v=real1';
-import { buildMagdeburg } from './magdeburg.js?v=real1';
-import { createRealismEnvironment, createRealisticWaterMaterial, createOrganicConiferGeometry, createOrganicBroadleafGeometry, createTreeMaterials, enablePbrShadows } from './pbr-realism.js?v=real1';
-import { buildAlbion } from './albion.js?v=real1';
-import { buildNL3 } from './nl3.js?v=real1';
-import { buildWorldMap } from './world-map.js?v=nodc1';
-import { updateFloatingLabels } from './realism-round2.js?v=realpub2';
-import { buildRoma } from './roma.js?v=vesta1';
-import { buildCarthage } from './carthage.js?v=world3';
-import { buildLugdunum } from './lugdunum.js?v=world3';
-import { buildMogontiacum } from './mogontiacum.js?v=world3';
-import { buildFlorentia } from './florentia.js?v=imp1';
-import { buildFortressWorld } from './fortresses.js?v=imp1';
-import { buildPalacesShowcase, PALACE_SPOTS, resolvePalaceSpot } from './palaces.js?v=imp1';
+import { buildDanubia, makeVrPortal } from './danubia.js?v=lazy1';
+import { createRealismEnvironment, createRealisticWaterMaterial, createOrganicConiferGeometry, createOrganicBroadleafGeometry, createTreeMaterials, enablePbrShadows, syncWaterForMode, settleSharedMaterials } from './pbr-realism.js?v=lazy1';
+import { buildWorldMap } from './world-map.js?v=lazy1';
+import { updateFloatingLabels } from './realism-round2.js?v=lazy1';
+import { buildPalacesShowcase, PALACE_SPOTS, resolvePalaceSpot } from './palaces.js?v=lazy1';
 
 const $ = (id) => document.getElementById(id);
 const status = (t) => { const s = $('status'); if (s) { s.textContent = t; s.classList.toggle('loading', /^(Loading|Building)\b/.test(t || '')); } };
 
 
 // Raynham, about the year 1600: no landfills, no roads, no bridges. Footpaths, old-growth woods and Wampanoag villages.
-const world = await (await fetch('world.json?v=1600-2')).json();
-const M = world.meta;
-// ---------- heights (R,G = height, B = water flag: 255 pond, 128 river) ----------
-const himg = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = 'height.png?v=1600-2'; });
-const cv = document.createElement('canvas'); cv.width = M.gw; cv.height = M.gh;
-const cx = cv.getContext('2d', { willReadFrequently: true }); cx.drawImage(himg, 0, 0);
-const px = cx.getImageData(0, 0, M.gw, M.gh).data;
-const HGT = new Float32Array(M.gw * M.gh), WET = new Uint8Array(M.gw * M.gh);
-for (let i = 0; i < HGT.length; i++) { HGT[i] = M.lo + ((px[i * 4] << 8) | px[i * 4 + 1]) / 65535 * (M.hi - M.lo); const bb = px[i * 4 + 2]; WET[i] = bb > 230 ? 1 : bb > 170 ? 3 : bb > 60 ? 2 : 0; }
+// Raynham's own data (terrain heights, woods, villages) is loaded by buildRaynham() the first time Raynham is opened.
+let world = null, M = null, HGT = null, WET = null;
 function heightAt(x, z) {
+  if (!HGT) return 0;
   let c = (x - M.x0) / M.cell - 0.5, r = (z - M.z0) / M.cell - 0.5;
   c = Math.max(0, Math.min(M.gw - 1.001, c)); r = Math.max(0, Math.min(M.gh - 1.001, r));
   const c0 = Math.floor(c), r0 = Math.floor(r), fc = c - c0, fr = r - r0;
@@ -41,7 +24,7 @@ function heightAt(x, z) {
   const a = HGT[i], b = HGT[i + 1], d = HGT[i + M.gw], e = HGT[i + M.gw + 1];
   return (a * (1 - fc) + b * fc) * (1 - fr) + (d * (1 - fc) + e * fc) * fr;
 }
-function wetAt(x, z) { const c = Math.max(0, Math.min(M.gw - 1, Math.round((x - M.x0) / M.cell - 0.5))), r = Math.max(0, Math.min(M.gh - 1, Math.round((z - M.z0) / M.cell - 0.5))); return WET[r * M.gw + c]; }
+function wetAt(x, z) { if (!WET) return 0; const c = Math.max(0, Math.min(M.gw - 1, Math.round((x - M.x0) / M.cell - 0.5))), r = Math.max(0, Math.min(M.gh - 1, Math.round((z - M.z0) / M.cell - 0.5))); return WET[r * M.gw + c]; }
 const ROMAN_WORLDS = {
   roma:        { label: 'Rome',        title: 'VR · Rome',        banner: 'ROMA · IMPERIAL ROME' },
   carthage:    { label: 'Carthage',    title: 'VR · Carthage',    banner: 'CARTHAGO · PUNIC–ROMAN CARTHAGE' },
@@ -99,27 +82,12 @@ const _urlSpot = (new URLSearchParams(location.search).get('spot') || new URLSea
 const REMOVED_DC_SPOTS = new Set(['dc', 'washington', 'washington-dc', 'whitehouse', 'white-house']);
 if (_urlSpot && _urlSpot !== 'fowling' && !REMOVED_DC_SPOTS.has(_urlSpot)) { fpGroup.visible = false; status('Loading ' + _urlSpot.charAt(0).toUpperCase() + _urlSpot.slice(1) + '…'); }
 
-// ---------- terrain ----------
-const tex = new THREE.TextureLoader().load('terrain.jpg?v=1600-2', () => status(''));
-tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
-const tw = (M.gw - 1) * M.cell, td = (M.gh - 1) * M.cell;
-const tg = new THREE.PlaneGeometry(tw, td, M.gw - 1, M.gh - 1); tg.rotateX(-Math.PI / 2);
-{ const pos = tg.attributes.position; for (let i = 0; i < pos.count; i++) pos.setY(i, HGT[i]); tg.computeVertexNormals(); }
-const terrain = new THREE.Mesh(tg, new THREE.MeshLambertMaterial({ map: tex }));
-terrain.position.set(M.x0 + M.cell / 2 + tw / 2, 0, M.z0 + M.cell / 2 + td / 2);
-fpGroup.add(terrain);
-const ground = [terrain];
-
 // ---------- water: the restored pond, the great pond to the west, the tidal Taunton River, brooks ----------
+const ground = [];
 function shapeFrom(p) { const s = new THREE.Shape(p.outer.map(([x, z]) => new THREE.Vector2(x, -z))); for (const h of p.holes) s.holes.push(new THREE.Path(h.map(([x, z]) => new THREE.Vector2(x, -z)))); return s; }
 const ripC = document.createElement('canvas'); ripC.width = ripC.height = 128; { const g = ripC.getContext('2d'); const id = g.createImageData(128, 128); for (let i = 0; i < id.data.length; i += 4) { const v = 110 + Math.random() * 40; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } g.putImageData(id, 0, 0); }
 const ripT = new THREE.CanvasTexture(ripC); ripT.wrapS = ripT.wrapT = THREE.RepeatWrapping; ripT.repeat.set(0.02, 0.02);
 const waterMat = createRealisticWaterMaterial({ waveScale: 0.42, opacity: 0.96 });
-const wg = new THREE.ShapeGeometry(world.water.map(shapeFrom)); wg.rotateX(-Math.PI / 2);
-const water = new THREE.Mesh(wg, waterMat); water.position.y = 0.05; fpGroup.add(water); ground.push(water);
-if (world.river.length) { const rg = new THREE.ShapeGeometry(world.river.map(shapeFrom)); rg.rotateX(-Math.PI / 2); const river = new THREE.Mesh(rg, waterMat); river.position.y = M.riverY + 0.05; fpGroup.add(river); ground.push(river); }
-if (world.lake && world.lake.length) { const lg = new THREE.ShapeGeometry(world.lake.map(shapeFrom)); lg.rotateX(-Math.PI / 2); const lake = new THREE.Mesh(lg, waterMat); lake.position.y = M.lakeY + 0.05; fpGroup.add(lake); ground.push(lake); }
-
 // ---------- helpers ----------
 const mat = (c, o = {}) => new THREE.MeshLambertMaterial({ color: c, ...o });
 function label(text, x, y, z, size = 1, opts = {}) {
@@ -167,60 +135,6 @@ function instances(geo, material, list, colorFn) {
 }
 const hash = (i) => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 
-// ---------- old-growth forest: white pine, oak and chestnut, Atlantic white cedar ----------
-{
-  const T = world.trees; const pine = T.filter(t => t[3] === 0), hard = T.filter(t => t[3] === 1), cedar = T.filter(t => t[3] === 2);
-  const treeMats = createTreeMaterials(renderer);
-  const pineOrg = createOrganicConiferGeometry({ height: 18.5, radius: 4.5, tiers: 5, seed: 11 });
-  const cedarOrg = createOrganicConiferGeometry({ height: 14.5, radius: 2.3, tiers: 6, seed: 29 });
-  const hardOrg = createOrganicBroadleafGeometry({ height: 15.5, radius: 5.8, seed: 47, detail: 0 });
-  const pineFMat = treeMats.coniferMat.clone(); pineFMat.color.set(0xffffff);
-  const hardFMat = treeMats.broadleafMat.clone(); hardFMat.color.set(0xffffff);
-  const trunkFMat = treeMats.trunkMat.clone(); trunkFMat.color.set(0xffffff);
-  const place = (t, i) => [t[0], t[2] - 0.3, t[1], i, 0.8 + hash(i) * 0.55, 0.9 + hash(i + 3) * 0.35];
-  const vary = (base, amt) => (c, i) => { c.set(base); c.offsetHSL((hash(i + 7) - 0.5) * 0.03 * amt, 0, (hash(i + 11) - 0.5) * 0.1 * amt); };
-  const pl = pine.map(place), hl = hard.map(place), cl = cedar.map(place);
-  instances(pineOrg.foliageGeo, pineFMat, pl, vary(0x2e5034, 1.1));
-  instances(hardOrg.foliageGeo, hardFMat, hl, (c, i) => { c.set(hash(i + 5) < 0.35 ? 0x587638 : 0x456832); c.offsetHSL((hash(i + 7) - 0.5) * 0.05, 0, (hash(i + 11) - 0.5) * 0.12); });
-  instances(cedarOrg.foliageGeo, pineFMat, cl, vary(0x25422e, 1.0));
-  instances(pineOrg.trunkGeo, trunkFMat, [...pl, ...cl], vary(0x55412c, 0.6));
-  instances(hardOrg.trunkGeo, trunkFMat, hl, vary(0x523e2a, 0.6));
-}
-
-// ---------- reeds and cattails along the marsh and shore ----------
-{
-  const inPoly = (x, z, poly) => { let ins = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, zi] = poly[i], [xj, zj] = poly[j]; if (((zi > z) !== (zj > z)) && (x < (xj - xi) * (z - zi) / (zj - zi) + xi)) ins = !ins; } return ins; };
-  const reeds = [], heads = [];
-  let n = 0;
-  for (const m of world.marsh) {
-    let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const [x, z] of m.outer) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); }
-    const area = (x1 - x0) * (z1 - z0); const tries = Math.min(9000, area / 150);
-    for (let i = 0; i < tries && reeds.length < 9000; i++) { n++; const x = x0 + hash(n) * (x1 - x0), z = z0 + hash(n + 0.5) * (z1 - z0); if (!inPoly(x, z, m.outer)) continue;
-      const y = groundAt(x, z); for (let k = 0; k < 3; k++) { const ox = (hash(n + k * 2.1) - 0.5) * 3, oz = (hash(n + k * 3.7) - 0.5) * 3; reeds.push([x + ox, y - 0.1, z + oz, hash(n + k), 0.8 + hash(n + k + 9) * 0.6, 1]); if (hash(n + k + 4) < 0.35) heads.push([x + ox, y + 1.9 * (0.8 + hash(n + k + 9) * 0.6), z + oz, 0, 1]); } }
-  }
-  // a fringe of reeds and cattails along the open-water shoreline
-  for (const w of world.water) { const R = w.outer; for (let i = 1; i < R.length; i++) { const [xa, za] = R[i - 1], [xb, zb] = R[i]; const seg = Math.hypot(xb - xa, zb - za); const nseg = Math.floor(seg / 3);
-    for (let k = 0; k < nseg && reeds.length < 20000; k++) { n++; if (hash(n) < 0.25) continue; const f = k / nseg; const nx = -(zb - za) / seg, nz = (xb - xa) / seg; const off = (hash(n + 0.3) - 0.5) * 10; const x = xa + (xb - xa) * f + nx * off, z = za + (zb - za) * f + nz * off; const y = Math.max(heightAt(x, z), -0.4);
-      for (let q = 0; q < 3; q++) { const ox = (hash(n + q * 2.1) - 0.5) * 2.5, oz = (hash(n + q * 3.7) - 0.5) * 2.5, sc = 0.8 + hash(n + q + 9) * 0.6; reeds.push([x + ox, y - 0.1, z + oz, hash(n + q), sc, 1]); if (hash(n + q + 4) < 0.4) heads.push([x + ox, y - 0.1 + 1.9 * sc, z + oz, 0, 1]); } } } }
-  const reedG = new THREE.ConeGeometry(0.12, 2.4, 3); reedG.translate(0, 1.2, 0);
-  const headG = new THREE.CylinderGeometry(0.09, 0.09, 0.45, 5);
-  instances(reedG, mat(0xffffff), reeds, (c, i) => { c.set(hash(i) < 0.5 ? 0x8a8a3e : 0x6d8436); });
-  instances(headG, mat(0x5b3a1e), heads);
-}
-
-// ---------- footpaths (no roads, no bridges) ----------
-{
-  const pos = [], idx = []; let base = 0;
-  for (const t of world.trails) {
-    const P = t.pts.map(([x, z]) => [x, groundAt(x, z), z]); const w = t.name === 'landing' ? 1.6 : 1.3;
-    const g = ribbonGeo(P, w, 0.14); pos.push(...g.pos); idx.push(...g.idx.map(v => v + base)); base += g.pos.length / 3;
-  }
-  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
-  const pm = new THREE.MeshLambertMaterial({ color: 0x7a5f3e, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
-  fpGroup.add(new THREE.Mesh(geo, pm));
-  const named = {}; for (const t of world.trails) if (t.name !== 'landing' && !named[t.name]) { named[t.name] = 1; const p = t.pts[Math.floor(t.pts.length * 0.5)]; label(t.name, p[0], groundAt(p[0], p[1]) + 14, p[1], 0.55, { bg: 'rgba(95,70,40,0.62)' }); }
-}
-
 // ---------- Wampanoag villages ----------
 const mkTex = (draw, w = 256, h = 256) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
 const matTex = mkTex((g, w, h) => { g.fillStyle = '#b39a6c'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 16) { g.fillStyle = y % 32 ? '#a48a5c' : '#c2aa7a'; g.fillRect(0, y, w, 14); g.strokeStyle = 'rgba(70,50,30,.5)'; for (let x = 0; x < w; x += 6) { g.beginPath(); g.moveTo(x, y); g.lineTo(x + 3, y + 14); g.stroke(); } } });
@@ -240,6 +154,7 @@ const canoeG = (() => { const g = new THREE.CylinderGeometry(0.42, 0.42, 6.2, 12
 const canoeEndG = (() => { const g = new THREE.CircleGeometry(0.42, 10, Math.PI, Math.PI); return g; })();
 const canoeM = new THREE.MeshLambertMaterial({ color: 0x4a3322, side: THREE.DoubleSide });
 const fires = [], fireLights = [], smokeSets = [];
+let SV = null, RV = null, FV = null;
 function smokeAt(list, x, y, z, n = 10) { for (let i = 0; i < n; i++) list.push({ x, y, z, t: i / n, s: hash(x + i) }); }
 function buildVillage(v, o) {
   const V = { x: v.x, z: v.z }; V.y = groundAt(V.x, V.z);
@@ -297,57 +212,8 @@ function buildVillage(v, o) {
   if (o.canoeSign) signBoard(o.canoeSign, shore.x - Math.sin(dir) * 12 + Math.cos(dir) * 8, shore.z - Math.cos(dir) * 12 - Math.sin(dir) * 8, dir + Math.PI, 2.8, 1.5, 'Mishoon landing');
   return { V, shore };
 }
-const SV = buildVillage(world.villages.summer, { seed: 1, houses: 12, ring: 30, longhouse: true, extraFires: 2, racks: 5, fields: [26, 16], canoes: 5,
-  title: 'Summer village at Raynham (about 1600)', signTitle: 'Summer Village, about 1600',
-  sign: [
-    'The Massachusetts Heritage Landscape Inventory (Raynham Reconnaissance Report) says Pine Swamp was a large pond in the 1600s and that King Philip had a summer camp here. In 1600 Metacom (King Philip) was not yet born; his father Ousamequin (Massasoit) led the Pokanoket Wampanoag.',
-    'Wampanoag families moved with the seasons: summer villages beside fields and fishing water, winter camps in sheltered woods. Wetus were domes of bent saplings covered with woven cattail mats in summer and bark in winter. The nush wetu (long house) held several families.',
-    'J. W. Barber (1839) wrote that "the Raynham, still so called, has become a thick swamp," and that Indian weapons were found on its borders. This village is a respectful interpretation; its exact layout is not from an excavation or survey.'
-  ], signH: 3.4,
-  canoeSign: ['A mishoon was a dugout canoe, made by burning and scraping out a single pine or chestnut log. Barber (1839) recorded an old man\'s memory of paddling a canoe and fishing on Raynham.'] });
-const RV = buildVillage(world.villages.river, { seed: 20, houses: 6, ring: 16, longhouse: false, extraFires: 1, racks: 6, fields: [12, 8], canoes: 4,
-  title: 'Fishing camp on the Taunton River', signTitle: 'Spring Fishing Camp',
-  sign: ['Each spring, herring (alewives) ran up the Taunton River, the Great River of the Wampanoag, toward Nemasket. Families camped on the bluffs to catch them with nets and stake weirs, then split and smoked the fish on racks for the year ahead.',
-    'Wampanoag communities such as Cohannet, Nemasket and Titicut lived along these rivers, linked by footpaths and canoe routes. This camp is an interpretation, not a mapped site.'] });
-const FV = buildVillage(world.villages.fowling, { seed: 40, houses: 4, ring: 12, longhouse: false, extraFires: 0, racks: 2, fields: null, canoes: 3,
-  title: 'North shore camp, north shore', signTitle: 'North shore camp',
-  sign: ['The pond was named for its waterfowl. In fall and spring, ducks and geese rested here by the thousands, and hunters came by canoe and footpath with bows, nets and decoys.',
-    'Small bark wetus like these sheltered hunting parties for a few days or weeks. This camp is an interpretation, not a mapped site.'], signH: 2.4 });
-// fish weir: a V of stakes in the river below the fishing camp
-{ const s = RV.shore, d = Math.atan2(s.x - RV.V.x, s.z - RV.V.z); const stakes = []; const ox = s.x + Math.sin(d) * 10, oz = s.z + Math.cos(d) * 10;
-  for (const side of [-1, 1]) for (let i = 0; i < 26; i++) { const a = d + side * 1.15; const x = ox + Math.sin(a) * i * 0.9 + Math.sin(d) * i * 0.35, z = oz + Math.cos(a) * i * 0.9 + Math.cos(d) * i * 0.35; stakes.push([x, M.riverY - 1, z, 0, 1, 2.6 + hash(i) * 0.6]); }
-  instances(poleG, wood, stakes); }
-
 // ---------- rivers and brooks (MassDEP hydrography, joined the way the water runs) ----------
 const streamMat = new THREE.MeshPhongMaterial({ color: 0x2c5f78, specular: 0x9ab8c8, shininess: 70, bumpMap: ripT, bumpScale: 0.4, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });
-{
-  const pos = [], idx = []; let base = 0; const reeds = [], best = {};
-  for (const s of world.streams) {
-    const P = s.pts; if (P.length < 2) continue;
-    let len = 0; for (let i = 1; i < P.length; i++) len += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]);
-    if (s.name !== 'brook' && (!best[s.name] || best[s.name].len < len)) best[s.name] = { len, s };
-    for (let i = 0; i < P.length; i++) {
-      const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)];
-      let dx = b[0] - a[0], dz = b[1] - a[1]; const l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l;
-      const hw = s.w / 2, nx = -dz * hw, nz = dx * hw; const [x, z] = P[i];
-      const wc = wetAt(x, z); const y = wc ? groundAt(x, z) - 0.3 : Math.min(groundAt(x + nx, z + nz), groundAt(x - nx, z - nz), groundAt(x, z)) + 0.28;
-      pos.push(x + nx, y, z + nz, x - nx, y, z - nz);
-      if (i > 0) { const k = base + i * 2; idx.push(k - 2, k - 1, k, k - 1, k + 1, k); }
-      if (!wc && i % 2 === 0) for (const side of [-1, 1]) { const h = hash(x * 3.1 + z * 1.7 + side); if (h < 0.55) continue; const o = hw + 0.6 + h * 1.6; const rx = x + side * (-dz) * o, rz = z + side * dx * o; reeds.push([rx, groundAt(rx, rz) - 0.1, rz, h * 6, 0.7 + h * 0.6, 1]); }
-    }
-    base += P.length * 2;
-  }
-  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
-  fpGroup.add(new THREE.Mesh(geo, streamMat));
-  const reedG = new THREE.ConeGeometry(0.12, 2.2, 3); reedG.translate(0, 1.1, 0);
-  instances(reedG, mat(0xffffff), reeds, (c, i) => { c.set(hash(i + 0.7) < 0.5 ? 0x8a8a3e : 0x6d8436); });
-  for (const n in best) { const P = best[n].s.pts, p = P[Math.floor(P.length * 0.45)]; label(n, p[0], groundAt(p[0], p[1]) + 16, p[1], 0.75, { bg: 'rgba(20,60,110,0.7)' }); }
-}
-{ const k = world.lake && world.lake[0]; if (k) { let cx = 0, cz = 0; for (const [x, z] of k.outer) { cx += x; cz += z; } cx /= k.outer.length; cz /= k.outer.length; label('Great pond (today Lake Sabbatia)', cx, M.lakeY + 30, cz, 1.0, { bg: 'rgba(20,60,110,0.7)' }); } }
-
-// ---------- pond labels ----------
-label('Raynham, about 1600 (estimated)', 0, 40, 0, 1.4, { bg: 'rgba(20,60,110,0.78)' });
-{ const r = world.river[0]; if (r) { const p = r.outer[Math.floor(r.outer.length * 0.3)]; label('Taunton River (Great River)', p[0], M.riverY + 30, p[1], 1.0, { bg: 'rgba(20,60,110,0.7)' }); } }
 
 // ---------- day / night ----------
 let night = false;
@@ -391,6 +257,7 @@ function setMagdeburgLight(mode) {
   for (const w of [magdeburg, danubia, nordia, scandia, albion, nl3]) {
     if (w && w.setLightMode) w.setLightMode(applied);
   }
+  syncWaterForMode(applied);
   const btn = $('light-mode-btn');
   if (btn) btn.textContent = realismEnv.getLabel();
   return applied;
@@ -454,117 +321,275 @@ if (typeof matchMedia === 'function' && matchMedia('(hover: hover) and (pointer:
   setInterval(() => { if (!(window.__fp && window.__fp.ready)) return; hint.style.display = (flyOn || renderer.xr.isPresenting) ? 'none' : 'block'; }, 500);
 }
 const views = {
-  southfill: { p: [-1289, groundAt(-1029, 463) + 220, 723], t: [-1029, groundAt(-1029, 463), 463] },
-  eastfill: { p: [511, groundAt(771, 13) + 220, 273], t: [771, groundAt(771, 13), 13] },
-  nwfill: { p: [-2489, groundAt(-2229, -987) + 220, -727], t: [-2229, groundAt(-2229, -987), -987] },
-  forge: { p: [1161, groundAt(1421, 1163) + 220, 1423], t: [1421, groundAt(1421, 1163), 1163] },
-  mill: { p: [-2789, groundAt(-2529, 1413) + 220, 1673], t: [-2529, groundAt(-2529, 1413), 1413] },
-  outlet: { p: [861, groundAt(1121, -587) + 220, -327], t: [1121, groundAt(1121, -587), -587] },
   overview: { p: [-1000, 1150, 2000], t: [0, 0, 300] },
-  village: { p: [SV.V.x - 80, SV.V.y + 45, SV.V.z + 85], t: [SV.V.x, SV.V.y, SV.V.z] },
-  landing: { p: [SV.shore.x - 40, SV.V.y + 20, SV.shore.z + 50], t: [SV.shore.x, 0, SV.shore.z] },
-  river: { p: [RV.V.x - 70, RV.V.y + 40, RV.V.z - 80], t: [RV.V.x, RV.V.y, RV.V.z] },
-  fowling: { p: [FV.V.x + 60, FV.V.y + 35, FV.V.z - 70], t: [FV.V.x, FV.V.y, FV.V.z] },
 };
-danubia = await buildDanubia(waterMat, renderer);
-danubia.group.visible = false;
-scene.add(danubia.group);
-Object.assign(views, danubia.views);
-nordia = await buildNordia(waterMat, renderer);
-nordia.group.visible = false;
-scene.add(nordia.group);
-Object.assign(views, nordia.views);
-scandia = await buildScandia(waterMat, renderer);
-scandia.group.visible = false;
-scene.add(scandia.group);
-Object.assign(views, scandia.views);
-magdeburg = await buildMagdeburg(waterMat, renderer);
-magdeburg.group.visible = false;
-scene.add(magdeburg.group);
-Object.assign(views, magdeburg.views);
-albion = await buildAlbion(waterMat, renderer);
-albion.group.visible = false;
-scene.add(albion.group);
-Object.assign(views, albion.views);
-nl3 = await buildNL3(renderer);
-nl3.group.visible = false;
-scene.add(nl3.group);
-Object.assign(views, nl3.views);
-// world3: Imperial Rome, Carthage, Lugdunum, Mogontiacum (lazy-safe: built up front like the other capitals)
-roma = await buildRoma();
-carthage = await buildCarthage();
-lugdunum = await buildLugdunum();
-mogontiacum = await buildMogontiacum();
-florentia = await buildFlorentia();
-constantinople = await buildFortressWorld('constantinople');
-prague = await buildFortressWorld('prague');
-warsaw = await buildFortressWorld('warsaw');
-olomouc = await buildFortressWorld('olomouc');
-wroclaw = await buildFortressWorld('wroclaw');
-regensburg = await buildFortressWorld('regensburg');
-for (const [id, w] of Object.entries(romanWorlds())) {
-  w.group.visible = false;
-  scene.add(w.group);
-  for (const [k, v] of Object.entries(w.views || {})) views[id + ':' + k] = v;
+const fpPortals = [];
+
+// ---------- Raynham, about 1600 (built on first visit) ----------
+async function buildRaynham() {
+  world = await (await fetch('world.json?v=1600-2')).json();
+  M = world.meta;
+  // ---------- heights (R,G = height, B = water flag: 255 pond, 128 river) ----------
+  const himg = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = 'height.png?v=1600-2'; });
+  const cv = document.createElement('canvas'); cv.width = M.gw; cv.height = M.gh;
+  const cx = cv.getContext('2d', { willReadFrequently: true }); cx.drawImage(himg, 0, 0);
+  const px = cx.getImageData(0, 0, M.gw, M.gh).data;
+  HGT = new Float32Array(M.gw * M.gh); WET = new Uint8Array(M.gw * M.gh);
+  for (let i = 0; i < HGT.length; i++) { HGT[i] = M.lo + ((px[i * 4] << 8) | px[i * 4 + 1]) / 65535 * (M.hi - M.lo); const bb = px[i * 4 + 2]; WET[i] = bb > 230 ? 1 : bb > 170 ? 3 : bb > 60 ? 2 : 0; }
+
+  // ---------- terrain ----------
+  const tex = new THREE.TextureLoader().load('terrain.jpg?v=1600-2');
+  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const tw = (M.gw - 1) * M.cell, td = (M.gh - 1) * M.cell;
+  const tg = new THREE.PlaneGeometry(tw, td, M.gw - 1, M.gh - 1); tg.rotateX(-Math.PI / 2);
+  { const pos = tg.attributes.position; for (let i = 0; i < pos.count; i++) pos.setY(i, HGT[i]); tg.computeVertexNormals(); }
+  const terrain = new THREE.Mesh(tg, new THREE.MeshLambertMaterial({ map: tex }));
+  terrain.position.set(M.x0 + M.cell / 2 + tw / 2, 0, M.z0 + M.cell / 2 + td / 2);
+  fpGroup.add(terrain);
+  ground.push(terrain);
+
+  const wg = new THREE.ShapeGeometry(world.water.map(shapeFrom)); wg.rotateX(-Math.PI / 2);
+  const water = new THREE.Mesh(wg, waterMat); water.position.y = 0.05; fpGroup.add(water); ground.push(water);
+  if (world.river.length) { const rg = new THREE.ShapeGeometry(world.river.map(shapeFrom)); rg.rotateX(-Math.PI / 2); const river = new THREE.Mesh(rg, waterMat); river.position.y = M.riverY + 0.05; fpGroup.add(river); ground.push(river); }
+  if (world.lake && world.lake.length) { const lg = new THREE.ShapeGeometry(world.lake.map(shapeFrom)); lg.rotateX(-Math.PI / 2); const lake = new THREE.Mesh(lg, waterMat); lake.position.y = M.lakeY + 0.05; fpGroup.add(lake); ground.push(lake); }
+
+
+  // ---------- old-growth forest: white pine, oak and chestnut, Atlantic white cedar ----------
+  {
+    const T = world.trees; const pine = T.filter(t => t[3] === 0), hard = T.filter(t => t[3] === 1), cedar = T.filter(t => t[3] === 2);
+    const treeMats = createTreeMaterials(renderer);
+    const pineOrg = createOrganicConiferGeometry({ height: 18.5, radius: 4.5, tiers: 5, seed: 11 });
+    const cedarOrg = createOrganicConiferGeometry({ height: 14.5, radius: 2.3, tiers: 6, seed: 29 });
+    const hardOrg = createOrganicBroadleafGeometry({ height: 15.5, radius: 5.8, seed: 47, detail: 0 });
+    const pineFMat = treeMats.coniferMat.clone(); pineFMat.color.set(0xffffff);
+    const hardFMat = treeMats.broadleafMat.clone(); hardFMat.color.set(0xffffff);
+    const trunkFMat = treeMats.trunkMat.clone(); trunkFMat.color.set(0xffffff);
+    const place = (t, i) => [t[0], t[2] - 0.3, t[1], i, 0.8 + hash(i) * 0.55, 0.9 + hash(i + 3) * 0.35];
+    const vary = (base, amt) => (c, i) => { c.set(base); c.offsetHSL((hash(i + 7) - 0.5) * 0.03 * amt, 0, (hash(i + 11) - 0.5) * 0.1 * amt); };
+    const pl = pine.map(place), hl = hard.map(place), cl = cedar.map(place);
+    instances(pineOrg.foliageGeo, pineFMat, pl, vary(0x2e5034, 1.1));
+    instances(hardOrg.foliageGeo, hardFMat, hl, (c, i) => { c.set(hash(i + 5) < 0.35 ? 0x587638 : 0x456832); c.offsetHSL((hash(i + 7) - 0.5) * 0.05, 0, (hash(i + 11) - 0.5) * 0.12); });
+    instances(cedarOrg.foliageGeo, pineFMat, cl, vary(0x25422e, 1.0));
+    instances(pineOrg.trunkGeo, trunkFMat, [...pl, ...cl], vary(0x55412c, 0.6));
+    instances(hardOrg.trunkGeo, trunkFMat, hl, vary(0x523e2a, 0.6));
+  }
+
+  // ---------- reeds and cattails along the marsh and shore ----------
+  {
+    const inPoly = (x, z, poly) => { let ins = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, zi] = poly[i], [xj, zj] = poly[j]; if (((zi > z) !== (zj > z)) && (x < (xj - xi) * (z - zi) / (zj - zi) + xi)) ins = !ins; } return ins; };
+    const reeds = [], heads = [];
+    let n = 0;
+    for (const m of world.marsh) {
+      let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const [x, z] of m.outer) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); }
+      const area = (x1 - x0) * (z1 - z0); const tries = Math.min(9000, area / 150);
+      for (let i = 0; i < tries && reeds.length < 9000; i++) { n++; const x = x0 + hash(n) * (x1 - x0), z = z0 + hash(n + 0.5) * (z1 - z0); if (!inPoly(x, z, m.outer)) continue;
+        const y = groundAt(x, z); for (let k = 0; k < 3; k++) { const ox = (hash(n + k * 2.1) - 0.5) * 3, oz = (hash(n + k * 3.7) - 0.5) * 3; reeds.push([x + ox, y - 0.1, z + oz, hash(n + k), 0.8 + hash(n + k + 9) * 0.6, 1]); if (hash(n + k + 4) < 0.35) heads.push([x + ox, y + 1.9 * (0.8 + hash(n + k + 9) * 0.6), z + oz, 0, 1]); } }
+    }
+    // a fringe of reeds and cattails along the open-water shoreline
+    for (const w of world.water) { const R = w.outer; for (let i = 1; i < R.length; i++) { const [xa, za] = R[i - 1], [xb, zb] = R[i]; const seg = Math.hypot(xb - xa, zb - za); const nseg = Math.floor(seg / 3);
+      for (let k = 0; k < nseg && reeds.length < 20000; k++) { n++; if (hash(n) < 0.25) continue; const f = k / nseg; const nx = -(zb - za) / seg, nz = (xb - xa) / seg; const off = (hash(n + 0.3) - 0.5) * 10; const x = xa + (xb - xa) * f + nx * off, z = za + (zb - za) * f + nz * off; const y = Math.max(heightAt(x, z), -0.4);
+        for (let q = 0; q < 3; q++) { const ox = (hash(n + q * 2.1) - 0.5) * 2.5, oz = (hash(n + q * 3.7) - 0.5) * 2.5, sc = 0.8 + hash(n + q + 9) * 0.6; reeds.push([x + ox, y - 0.1, z + oz, hash(n + q), sc, 1]); if (hash(n + q + 4) < 0.4) heads.push([x + ox, y - 0.1 + 1.9 * sc, z + oz, 0, 1]); } } } }
+    const reedG = new THREE.ConeGeometry(0.12, 2.4, 3); reedG.translate(0, 1.2, 0);
+    const headG = new THREE.CylinderGeometry(0.09, 0.09, 0.45, 5);
+    instances(reedG, mat(0xffffff), reeds, (c, i) => { c.set(hash(i) < 0.5 ? 0x8a8a3e : 0x6d8436); });
+    instances(headG, mat(0x5b3a1e), heads);
+  }
+
+  // ---------- footpaths (no roads, no bridges) ----------
+  {
+    const pos = [], idx = []; let base = 0;
+    for (const t of world.trails) {
+      const P = t.pts.map(([x, z]) => [x, groundAt(x, z), z]); const w = t.name === 'landing' ? 1.6 : 1.3;
+      const g = ribbonGeo(P, w, 0.14); pos.push(...g.pos); idx.push(...g.idx.map(v => v + base)); base += g.pos.length / 3;
+    }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+    const pm = new THREE.MeshLambertMaterial({ color: 0x7a5f3e, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+    fpGroup.add(new THREE.Mesh(geo, pm));
+    const named = {}; for (const t of world.trails) if (t.name !== 'landing' && !named[t.name]) { named[t.name] = 1; const p = t.pts[Math.floor(t.pts.length * 0.5)]; label(t.name, p[0], groundAt(p[0], p[1]) + 14, p[1], 0.55, { bg: 'rgba(95,70,40,0.62)' }); }
+  }
+
+  SV = buildVillage(world.villages.summer, { seed: 1, houses: 12, ring: 30, longhouse: true, extraFires: 2, racks: 5, fields: [26, 16], canoes: 5,
+    title: 'Summer village at Raynham (about 1600)', signTitle: 'Summer Village, about 1600',
+    sign: [
+      'The Massachusetts Heritage Landscape Inventory (Raynham Reconnaissance Report) says Pine Swamp was a large pond in the 1600s and that King Philip had a summer camp here. In 1600 Metacom (King Philip) was not yet born; his father Ousamequin (Massasoit) led the Pokanoket Wampanoag.',
+      'Wampanoag families moved with the seasons: summer villages beside fields and fishing water, winter camps in sheltered woods. Wetus were domes of bent saplings covered with woven cattail mats in summer and bark in winter. The nush wetu (long house) held several families.',
+      'J. W. Barber (1839) wrote that "the Raynham, still so called, has become a thick swamp," and that Indian weapons were found on its borders. This village is a respectful interpretation; its exact layout is not from an excavation or survey.'
+    ], signH: 3.4,
+    canoeSign: ['A mishoon was a dugout canoe, made by burning and scraping out a single pine or chestnut log. Barber (1839) recorded an old man\'s memory of paddling a canoe and fishing on Raynham.'] });
+  RV = buildVillage(world.villages.river, { seed: 20, houses: 6, ring: 16, longhouse: false, extraFires: 1, racks: 6, fields: [12, 8], canoes: 4,
+    title: 'Fishing camp on the Taunton River', signTitle: 'Spring Fishing Camp',
+    sign: ['Each spring, herring (alewives) ran up the Taunton River, the Great River of the Wampanoag, toward Nemasket. Families camped on the bluffs to catch them with nets and stake weirs, then split and smoked the fish on racks for the year ahead.',
+      'Wampanoag communities such as Cohannet, Nemasket and Titicut lived along these rivers, linked by footpaths and canoe routes. This camp is an interpretation, not a mapped site.'] });
+  FV = buildVillage(world.villages.fowling, { seed: 40, houses: 4, ring: 12, longhouse: false, extraFires: 0, racks: 2, fields: null, canoes: 3,
+    title: 'North shore camp, north shore', signTitle: 'North shore camp',
+    sign: ['The pond was named for its waterfowl. In fall and spring, ducks and geese rested here by the thousands, and hunters came by canoe and footpath with bows, nets and decoys.',
+      'Small bark wetus like these sheltered hunting parties for a few days or weeks. This camp is an interpretation, not a mapped site.'], signH: 2.4 });
+  // fish weir: a V of stakes in the river below the fishing camp
+  { const s = RV.shore, d = Math.atan2(s.x - RV.V.x, s.z - RV.V.z); const stakes = []; const ox = s.x + Math.sin(d) * 10, oz = s.z + Math.cos(d) * 10;
+    for (const side of [-1, 1]) for (let i = 0; i < 26; i++) { const a = d + side * 1.15; const x = ox + Math.sin(a) * i * 0.9 + Math.sin(d) * i * 0.35, z = oz + Math.cos(a) * i * 0.9 + Math.cos(d) * i * 0.35; stakes.push([x, M.riverY - 1, z, 0, 1, 2.6 + hash(i) * 0.6]); }
+    instances(poleG, wood, stakes); }
+
+  {
+    const pos = [], idx = []; let base = 0; const reeds = [], best = {};
+    for (const s of world.streams) {
+      const P = s.pts; if (P.length < 2) continue;
+      let len = 0; for (let i = 1; i < P.length; i++) len += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]);
+      if (s.name !== 'brook' && (!best[s.name] || best[s.name].len < len)) best[s.name] = { len, s };
+      for (let i = 0; i < P.length; i++) {
+        const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)];
+        let dx = b[0] - a[0], dz = b[1] - a[1]; const l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l;
+        const hw = s.w / 2, nx = -dz * hw, nz = dx * hw; const [x, z] = P[i];
+        const wc = wetAt(x, z); const y = wc ? groundAt(x, z) - 0.3 : Math.min(groundAt(x + nx, z + nz), groundAt(x - nx, z - nz), groundAt(x, z)) + 0.28;
+        pos.push(x + nx, y, z + nz, x - nx, y, z - nz);
+        if (i > 0) { const k = base + i * 2; idx.push(k - 2, k - 1, k, k - 1, k + 1, k); }
+        if (!wc && i % 2 === 0) for (const side of [-1, 1]) { const h = hash(x * 3.1 + z * 1.7 + side); if (h < 0.55) continue; const o = hw + 0.6 + h * 1.6; const rx = x + side * (-dz) * o, rz = z + side * dx * o; reeds.push([rx, groundAt(rx, rz) - 0.1, rz, h * 6, 0.7 + h * 0.6, 1]); }
+      }
+      base += P.length * 2;
+    }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+    fpGroup.add(new THREE.Mesh(geo, streamMat));
+    const reedG = new THREE.ConeGeometry(0.12, 2.2, 3); reedG.translate(0, 1.1, 0);
+    instances(reedG, mat(0xffffff), reeds, (c, i) => { c.set(hash(i + 0.7) < 0.5 ? 0x8a8a3e : 0x6d8436); });
+    for (const n in best) { const P = best[n].s.pts, p = P[Math.floor(P.length * 0.45)]; label(n, p[0], groundAt(p[0], p[1]) + 16, p[1], 0.75, { bg: 'rgba(20,60,110,0.7)' }); }
+  }
+  { const k = world.lake && world.lake[0]; if (k) { let cx = 0, cz = 0; for (const [x, z] of k.outer) { cx += x; cz += z; } cx /= k.outer.length; cz /= k.outer.length; label('Great pond (today Lake Sabbatia)', cx, M.lakeY + 30, cz, 1.0, { bg: 'rgba(20,60,110,0.7)' }); } }
+
+  // ---------- pond labels ----------
+  label('Raynham, about 1600 (estimated)', 0, 40, 0, 1.4, { bg: 'rgba(20,60,110,0.78)' });
+  { const r = world.river[0]; if (r) { const p = r.outer[Math.floor(r.outer.length * 0.3)]; label('Taunton River (Great River)', p[0], M.riverY + 30, p[1], 1.0, { bg: 'rgba(20,60,110,0.7)' }); } }
+
+  Object.assign(views, {
+    southfill: { p: [-1289, groundAt(-1029, 463) + 220, 723], t: [-1029, groundAt(-1029, 463), 463] },
+    eastfill: { p: [511, groundAt(771, 13) + 220, 273], t: [771, groundAt(771, 13), 13] },
+    nwfill: { p: [-2489, groundAt(-2229, -987) + 220, -727], t: [-2229, groundAt(-2229, -987), -987] },
+    forge: { p: [1161, groundAt(1421, 1163) + 220, 1423], t: [1421, groundAt(1421, 1163), 1163] },
+    mill: { p: [-2789, groundAt(-2529, 1413) + 220, 1673], t: [-2529, groundAt(-2529, 1413), 1413] },
+    outlet: { p: [861, groundAt(1121, -587) + 220, -327], t: [1121, groundAt(1121, -587), -587] },
+    village: { p: [SV.V.x - 80, SV.V.y + 45, SV.V.z + 85], t: [SV.V.x, SV.V.y, SV.V.z] },
+    landing: { p: [SV.shore.x - 40, SV.V.y + 20, SV.shore.z + 50], t: [SV.shore.x, 0, SV.shore.z] },
+    river: { p: [RV.V.x - 70, RV.V.y + 40, RV.V.z - 80], t: [RV.V.x, RV.V.y, RV.V.z] },
+    fowling: { p: [FV.V.x + 60, FV.V.y + 35, FV.V.z - 70], t: [FV.V.x, FV.V.y, FV.V.z] },
+  });
+
+  // VR Portals inside Raynham (near Summer Village spawn) to enter Danubia or Palaces without leaving VR
+  const fpPortal = makeVrPortal(
+    'danubia', 'Danubia', 'European Federal Capital',
+    SV.V.x - 14, fpGroundAt(SV.V.x - 14, SV.V.z + 5), SV.V.z + 5,
+    faceTo(SV.V.x - 14, SV.V.z + 5, SV.V.x - 6, SV.V.z + 9)
+  );
+  const fpPalacePortal = makeVrPortal(
+    'palaces', 'Palaces', '17 Palaces & Conservatory',
+    SV.V.x - 12, fpGroundAt(SV.V.x - 12, SV.V.z + 13), SV.V.z + 13,
+    faceTo(SV.V.x - 12, SV.V.z + 13, SV.V.x - 6, SV.V.z + 9)
+  );
+  fpGroup.add(fpPortal.group, fpPalacePortal.group);
+
+  const fpNordiaPortal = makeVrPortal('nordia', 'Nordia', 'Nordic Federal Capital', SV.V.x - 16, fpGroundAt(SV.V.x - 16, SV.V.z - 3), SV.V.z - 3, faceTo(SV.V.x - 16, SV.V.z - 3, SV.V.x, SV.V.z));
+  fpGroup.add(fpNordiaPortal.group);
+  const fpScandiaPortal = makeVrPortal('scandia', 'Scandia', 'Svinesund · Norway–Sweden', SV.V.x - 24, fpGroundAt(SV.V.x - 24, SV.V.z - 3), SV.V.z - 3, faceTo(SV.V.x - 24, SV.V.z - 3, SV.V.x, SV.V.z));
+  fpGroup.add(fpScandiaPortal.group);
+  const fpMagdeburgPortal = makeVrPortal('magdeburg', 'Magdeburg', 'Elbe–Mittelland · Imperial Capital', SV.V.x - 24, fpGroundAt(SV.V.x - 24, SV.V.z + 5), SV.V.z + 5, faceTo(SV.V.x - 24, SV.V.z + 5, SV.V.x, SV.V.z));
+  fpGroup.add(fpMagdeburgPortal.group);
+  const fpAlbionPortal = makeVrPortal('albion', 'Albion', 'UK Federal Capital · Venonis Core', SV.V.x + 16, fpGroundAt(SV.V.x + 16, SV.V.z - 3), SV.V.z - 3, faceTo(SV.V.x + 16, SV.V.z - 3, SV.V.x, SV.V.z));
+  fpGroup.add(fpAlbionPortal.group);
+  // Raynham → Tristate / NL3 Groene Hart Oval (Tristate City Capital)
+  const fpNl3Portal = makeVrPortal('tristate', 'Rhenania', 'Tristate Capital · Groene Hart Oval', SV.V.x + 16, fpGroundAt(SV.V.x + 16, SV.V.z + 5), SV.V.z + 5, faceTo(SV.V.x + 16, SV.V.z + 5, SV.V.x, SV.V.z));
+  fpGroup.add(fpNl3Portal.group);
+  fpPortals.push(fpPortal.hitMesh, fpPalacePortal.hitMesh, fpNordiaPortal.hitMesh, fpScandiaPortal.hitMesh, fpMagdeburgPortal.hitMesh, fpAlbionPortal.hitMesh, fpNl3Portal.hitMesh);
 }
 
-// VR Portals inside Raynham (near Summer Village spawn) to enter Danubia or Palaces without leaving VR
-const fpPortal = makeVrPortal(
-  'danubia', 'Danubia', 'European Federal Capital',
-  SV.V.x - 14, fpGroundAt(SV.V.x - 14, SV.V.z + 5), SV.V.z + 5,
-  faceTo(SV.V.x - 14, SV.V.z + 5, SV.V.x - 6, SV.V.z + 9)
-);
-const fpPalacePortal = makeVrPortal(
-  'palaces', 'Palaces', '17 Palaces & Conservatory',
-  SV.V.x - 12, fpGroundAt(SV.V.x - 12, SV.V.z + 13), SV.V.z + 13,
-  faceTo(SV.V.x - 12, SV.V.z + 13, SV.V.x - 6, SV.V.z + 9)
-);
-fpGroup.add(fpPortal.group, fpPalacePortal.group);
+function addDanubiaPortals() {
+  // VR Portal inside Danubia (Grand Mall) to enter Palaces without leaving VR
+  const danPalacePortal = makeVrPortal(
+    'palaces', 'Palaces', '17 Palaces & Conservatory',
+    22, danubia.groundAt(22, 18), 18,
+    faceTo(22, 18, 0, 26)
+  );
+  danubia.group.add(danPalacePortal.group);
+  danubia.portals.push(danPalacePortal.hitMesh);
+  const danNordiaPortal = makeVrPortal('nordia', 'Nordia', 'Nordic Federal Capital', -22, danubia.groundAt(-22, 18), 18, faceTo(-22, 18, 0, 26));
+  danubia.group.add(danNordiaPortal.group);
+  danubia.portals.push(danNordiaPortal.hitMesh);
+  const danMagdeburgPortal = makeVrPortal('magdeburg', 'Magdeburg', 'North-Central European Capital · 606 km NW', -22, danubia.groundAt(-22, 34), 34, faceTo(-22, 34, 0, 26));
+  danubia.group.add(danMagdeburgPortal.group);
+  danubia.portals.push(danMagdeburgPortal.hitMesh);
+  const danAlbionPortal = makeVrPortal('albion', 'Albion', 'UK Federal Capital · Venonis Core', 0, danubia.groundAt(0, 28), 28, faceTo(0, 28, 0, 12));
+  danubia.group.add(danAlbionPortal.group);
+  danubia.portals.push(danAlbionPortal.hitMesh);
+}
 
-// VR Portal inside Danubia (Grand Mall) to enter Palaces without leaving VR
-const danPalacePortal = makeVrPortal(
-  'palaces', 'Palaces', '17 Palaces & Conservatory',
-  22, danubia.groundAt(22, 18), 18,
-  faceTo(22, 18, 0, 26)
-);
-danubia.group.add(danPalacePortal.group);
-danubia.portals.push(danPalacePortal.hitMesh);
-const danNordiaPortal = makeVrPortal('nordia', 'Nordia', 'Nordic Federal Capital', -22, danubia.groundAt(-22, 18), 18, faceTo(-22, 18, 0, 26));
-danubia.group.add(danNordiaPortal.group);
-danubia.portals.push(danNordiaPortal.hitMesh);
-const fpNordiaPortal = makeVrPortal('nordia', 'Nordia', 'Nordic Federal Capital', SV.V.x - 16, fpGroundAt(SV.V.x - 16, SV.V.z - 3), SV.V.z - 3, faceTo(SV.V.x - 16, SV.V.z - 3, SV.V.x, SV.V.z));
-fpGroup.add(fpNordiaPortal.group);
-const fpScandiaPortal = makeVrPortal('scandia', 'Scandia', 'Svinesund · Norway–Sweden', SV.V.x - 24, fpGroundAt(SV.V.x - 24, SV.V.z - 3), SV.V.z - 3, faceTo(SV.V.x - 24, SV.V.z - 3, SV.V.x, SV.V.z));
-fpGroup.add(fpScandiaPortal.group);
-const fpMagdeburgPortal = makeVrPortal('magdeburg', 'Magdeburg', 'Elbe–Mittelland · Imperial Capital', SV.V.x - 24, fpGroundAt(SV.V.x - 24, SV.V.z + 5), SV.V.z + 5, faceTo(SV.V.x - 24, SV.V.z + 5, SV.V.x, SV.V.z));
-fpGroup.add(fpMagdeburgPortal.group);
-const danMagdeburgPortal = makeVrPortal('magdeburg', 'Magdeburg', 'North-Central European Capital · 606 km NW', -22, danubia.groundAt(-22, 34), 34, faceTo(-22, 34, 0, 26));
-danubia.group.add(danMagdeburgPortal.group);
-danubia.portals.push(danMagdeburgPortal.hitMesh);
-const danAlbionPortal = makeVrPortal('albion', 'Albion', 'UK Federal Capital · Venonis Core', 0, danubia.groundAt(0, 28), 28, faceTo(0, 28, 0, 12));
-danubia.group.add(danAlbionPortal.group);
-danubia.portals.push(danAlbionPortal.hitMesh);
-const fpAlbionPortal = makeVrPortal('albion', 'Albion', 'UK Federal Capital · Venonis Core', SV.V.x + 16, fpGroundAt(SV.V.x + 16, SV.V.z - 3), SV.V.z - 3, faceTo(SV.V.x + 16, SV.V.z - 3, SV.V.x, SV.V.z));
-fpGroup.add(fpAlbionPortal.group);
-// Raynham → Tristate / NL3 Groene Hart Oval (Tristate City Capital)
-const fpNl3Portal = makeVrPortal('tristate', 'Rhenania', 'Tristate Capital · Groene Hart Oval', SV.V.x + 16, fpGroundAt(SV.V.x + 16, SV.V.z + 5), SV.V.z + 5, faceTo(SV.V.x + 16, SV.V.z + 5, SV.V.x, SV.V.z));
-fpGroup.add(fpNl3Portal.group);
+// ---------- worlds load on first visit ----------
+// Only the world being opened is downloaded and built. Building every capital up front cost phones
+// about 10 MB of unused terrain and most of the loading time.
+const addWorld = (w) => { w.group.visible = false; scene.add(w.group); Object.assign(views, w.views); };
+const addRomanWorld = (id, w) => { w.group.visible = false; scene.add(w.group); for (const [k, v] of Object.entries(w.views || {})) views[id + ':' + k] = v; };
+const buildFortress = async (id) => (await import('./fortresses.js?v=lazy1')).buildFortressWorld(id);
+const WORLD_LOADERS = {
+  fowling: async () => { await buildRaynham(); },
+  danubia: async () => { const w = await buildDanubia(waterMat, renderer); addWorld(w); danubia = w; addDanubiaPortals(); },
+  nordia: async () => { const w = await (await import('./nordia.js?v=lazy1')).buildNordia(waterMat, renderer); addWorld(w); nordia = w; },
+  scandia: async () => { const w = await (await import('./scandia.js?v=lazy1')).buildScandia(waterMat, renderer); addWorld(w); scandia = w; },
+  magdeburg: async () => { const w = await (await import('./magdeburg.js?v=lazy1')).buildMagdeburg(waterMat, renderer); addWorld(w); magdeburg = w; },
+  albion: async () => { const w = await (await import('./albion.js?v=lazy1')).buildAlbion(waterMat, renderer); addWorld(w); albion = w; },
+  tristate: async () => { const w = await (await import('./nl3.js?v=lazy1')).buildNL3(renderer); addWorld(w); nl3 = w; },
+  roma: async () => { const w = await (await import('./roma.js?v=lazy1')).buildRoma(); addRomanWorld('roma', w); roma = w; },
+  carthage: async () => { const w = await (await import('./carthage.js?v=lazy1')).buildCarthage(); addRomanWorld('carthage', w); carthage = w; },
+  lugdunum: async () => { const w = await (await import('./lugdunum.js?v=lazy1')).buildLugdunum(); addRomanWorld('lugdunum', w); lugdunum = w; },
+  mogontiacum: async () => { const w = await (await import('./mogontiacum.js?v=lazy1')).buildMogontiacum(); addRomanWorld('mogontiacum', w); mogontiacum = w; },
+  florentia: async () => { const w = await (await import('./florentia.js?v=lazy1')).buildFlorentia(); addRomanWorld('florentia', w); florentia = w; },
+  constantinople: async () => { const w = await buildFortress('constantinople'); addRomanWorld('constantinople', w); constantinople = w; },
+  prague: async () => { const w = await buildFortress('prague'); addRomanWorld('prague', w); prague = w; },
+  warsaw: async () => { const w = await buildFortress('warsaw'); addRomanWorld('warsaw', w); warsaw = w; },
+  olomouc: async () => { const w = await buildFortress('olomouc'); addRomanWorld('olomouc', w); olomouc = w; },
+  wroclaw: async () => { const w = await buildFortress('wroclaw'); addRomanWorld('wroclaw', w); wroclaw = w; },
+  regensburg: async () => { const w = await buildFortress('regensburg'); addRomanWorld('regensburg', w); regensburg = w; },
+  palaces: async () => { await ensurePalaces(); },
+};
+const WORLD_NAMES = { fowling: 'Raynham', danubia: 'Danubia', nordia: 'Nordia', scandia: 'Scandia', magdeburg: 'Magdeburg', albion: 'Albion', tristate: 'Rhenania', palaces: 'Palaces' };
+const worldName = (id) => WORLD_NAMES[id] || (ROMAN_WORLDS[id] && ROMAN_WORLDS[id].label) || id;
+const readyWorlds = new Set(['world']), loadingWorlds = {};
+let worldRequest = 0, pendingWorld = null;
+function ensureWorld(name) {
+  if (!loadingWorlds[name]) {
+    loadingWorlds[name] = (async () => {
+      await new Promise((r) => setTimeout(r, 30)); // let the loading message paint before the build starts
+      await WORLD_LOADERS[name]();
+      settleSharedMaterials();
+      readyWorlds.add(name);
+    })().catch((err) => { delete loadingWorlds[name]; throw err; });
+  }
+  return loadingWorlds[name];
+}
+// Resolves true once the world is built, or false if it failed or the visitor picked another world meanwhile.
+async function requestWorld(name) {
+  const req = ++worldRequest;
+  pendingWorld = name;
+  status('Loading ' + worldName(name) + '\u2026');
+  try {
+    await ensureWorld(name);
+    if (req !== worldRequest) return false;
+    status('');
+    return true;
+  } catch (err) {
+    console.error(err);
+    if (req === worldRequest) status('Could not load ' + worldName(name) + '. Check your connection and try again.');
+    return false;
+  } finally {
+    if (req === worldRequest) pendingWorld = null;
+  }
+}
 
 async function ensurePalaces() {
   if (palaces) return palaces;
   if (!palacesLoading) {
-    status('Loading 17 Palaces & Botanical Conservatory…');
     palacesLoading = buildPalacesShowcase().then((p) => {
       palaces = p;
       palaces.group.visible = (activeWorld === 'palaces');
       scene.add(palaces.group);
       Object.assign(views, palaces.views);
-      status('');
       return palaces;
     }).catch((err) => {
       palacesLoading = null;
-      status('Failed to load Palaces showcase.');
-      console.error(err);
       throw err;
     });
   }
@@ -572,7 +597,7 @@ async function ensurePalaces() {
 }
 
 const activeGroundMeshes = () => (romanOf(activeWorld)) ? romanOf(activeWorld).groundMeshes : (activeWorld === 'danubia' && danubia) ? danubia.groundMeshes : (activeWorld === 'nordia' && nordia) ? nordia.groundMeshes : (activeWorld === 'scandia' && scandia) ? scandia.groundMeshes : (activeWorld === 'magdeburg' && magdeburg) ? magdeburg.groundMeshes : (activeWorld === 'albion' && albion) ? albion.groundMeshes : (activeWorld === 'tristate' && nl3) ? nl3.groundMeshes : (activeWorld === 'palaces' && palaces) ? palaces.groundMeshes : ground;
-const activePortals = () => (romanOf(activeWorld)) ? romanOf(activeWorld).portals : (activeWorld === 'danubia' && danubia) ? danubia.portals : (activeWorld === 'nordia' && nordia) ? nordia.portals : (activeWorld === 'scandia' && scandia) ? scandia.portals : (activeWorld === 'magdeburg' && magdeburg) ? magdeburg.portals : (activeWorld === 'albion' && albion) ? albion.portals : (activeWorld === 'tristate' && nl3) ? nl3.portals : (activeWorld === 'palaces' && palaces) ? palaces.portals : [fpPortal.hitMesh, fpPalacePortal.hitMesh, fpNordiaPortal.hitMesh, fpScandiaPortal.hitMesh, fpMagdeburgPortal.hitMesh, fpAlbionPortal.hitMesh, fpNl3Portal.hitMesh];
+const activePortals = () => (romanOf(activeWorld)) ? romanOf(activeWorld).portals : (activeWorld === 'danubia' && danubia) ? danubia.portals : (activeWorld === 'nordia' && nordia) ? nordia.portals : (activeWorld === 'scandia' && scandia) ? scandia.portals : (activeWorld === 'magdeburg' && magdeburg) ? magdeburg.portals : (activeWorld === 'albion' && albion) ? albion.portals : (activeWorld === 'tristate' && nl3) ? nl3.portals : (activeWorld === 'palaces' && palaces) ? palaces.portals : fpPortals;
 const activeXrSpots = () => (romanOf(activeWorld) && romanOf(activeWorld).xrSpots && romanOf(activeWorld).xrSpots.length) ? romanOf(activeWorld).xrSpots : (activeWorld === 'danubia' && danubia) ? danubia.xrSpots : (activeWorld === 'nordia' && nordia) ? nordia.xrSpots : (activeWorld === 'scandia' && scandia) ? scandia.xrSpots : (activeWorld === 'magdeburg' && magdeburg) ? magdeburg.xrSpots : (activeWorld === 'albion' && albion) ? albion.xrSpots : (activeWorld === 'tristate' && nl3) ? nl3.xrSpots : (activeWorld === 'palaces' && palaces) ? palaces.xrSpots : xrSpots;
 
 function showBanner(text) {
@@ -590,11 +615,12 @@ const unitsPerKmFor = (name) => { const b = worldMap.getBuild(name === 'tristate
 
 // Zoom into a build from the World Map: keep the same altitude & viewing direction so the
 // transition is continuous (world km -> local build units).
-function enterBuildFromMap(build, distKm) {
+async function enterBuildFromMap(build, distKm) {
   handoffCooldownUntil = performance.now() + 700;
   const dir = camera.position.clone().sub(controls.target).normalize();
   if (dir.y < 0.3) { dir.y = 0.6; dir.normalize(); }
-  switchWorld(build.id, { instant: true, fromWorldMap: true });
+  if (!(await switchWorld(build.id, { instant: true, fromWorldMap: true }))) { handoffCooldownUntil = performance.now() + 5000; return; }
+  handoffCooldownUntil = performance.now() + 700;
   const upk = build.unitsPerKm || 1000;
   const d = Math.max(0.3, Math.min(31, distKm)) * upk;
   const t = controls.target.clone();
@@ -657,14 +683,16 @@ function enterWorldMap(opts = {}) {
 
 async function switchWorld(name, opts = {}) {
   name = resolveWorldTarget(name);
-  if (name !== 'world' && name !== 'danubia' && name !== 'nordia' && name !== 'scandia' && name !== 'magdeburg' && name !== 'albion' && name !== 'tristate' && name !== 'fowling' && name !== 'palaces' && !isRomanWorld(name)) return;
-  if (isRomanWorld(name) && !romanOf(name)) return;
-  if (name === 'palaces') await ensurePalaces();
+  if (name !== 'world' && !WORLD_LOADERS[name]) return false;
+  // Worlds that are already built switch straight away, with no await, so callers can set the camera right after.
+  if (!readyWorlds.has(name)) { if (!(await requestWorld(name))) return false; }
+  else { worldRequest++; if (pendingWorld) { pendingWorld = null; status(''); } }
   activeWorld = name;
   worldMap.group.visible = (name === 'world');
+  if (name === 'world') worldMap.activate();
   syncDesktopMouseButtons();
   fpGroup.visible = (name === 'fowling');
-  danubia.group.visible = (name === 'danubia');
+  if (danubia) danubia.group.visible = (name === 'danubia');
   if (nordia) nordia.group.visible = (name === 'nordia');
   if (scandia) scandia.group.visible = (name === 'scandia');
   if (magdeburg) magdeburg.group.visible = (name === 'magdeburg');
@@ -753,6 +781,7 @@ async function switchWorld(name, opts = {}) {
       }
     }
   }
+  return true;
 }
 
 async function goToPalace(spotId, opts = {}) {
@@ -934,6 +963,7 @@ async function flyBetweenWorlds(targetWorld) {
     await switchWorld(targetWorld);
     return;
   }
+  if (!readyWorlds.has(targetWorld) && !(await requestWorld(targetWorld))) return;
   const destViewKey = targetWorld === 'albion' ? 'a-overview' : targetWorld === 'tristate' ? 't-arrival' : targetWorld === 'danubia' ? 'd-city' : targetWorld === 'nordia' ? 'n-overview' : targetWorld === 'scandia' ? 's-overview' : 'overview';
   const startP = camera.position.clone();
   const startT = controls.target.clone();
@@ -954,10 +984,10 @@ renderer.domElement.addEventListener('dblclick', (e) => { if (flyOn) return; ndc
 // ---------- WebXR ----------
 installAlwaysVrButton(renderer); // always-visible VR button (note on browsers without WebXR)
 const xrSpots = [
-  () => ({ x: SV.V.x - 6, z: SV.V.z + 9, face: [SV.V.x, SV.V.z] }),
-  () => ({ x: SV.shore.x - Math.sin(Math.atan2(SV.shore.x - SV.V.x, SV.shore.z - SV.V.z)) * 8, z: SV.shore.z - Math.cos(Math.atan2(SV.shore.x - SV.V.x, SV.shore.z - SV.V.z)) * 8, face: [SV.shore.x, SV.shore.z] }),
-  () => ({ x: RV.V.x - 5, z: RV.V.z + 8, face: [RV.shore.x, RV.shore.z] }),
-  () => ({ x: FV.V.x + 5, z: FV.V.z - 6, face: [FV.shore.x, FV.shore.z] }),
+  () => SV && ({ x: SV.V.x - 6, z: SV.V.z + 9, face: [SV.V.x, SV.V.z] }),
+  () => SV && ({ x: SV.shore.x - Math.sin(Math.atan2(SV.shore.x - SV.V.x, SV.shore.z - SV.V.z)) * 8, z: SV.shore.z - Math.cos(Math.atan2(SV.shore.x - SV.V.x, SV.shore.z - SV.V.z)) * 8, face: [SV.shore.x, SV.shore.z] }),
+  () => SV && ({ x: RV.V.x - 5, z: RV.V.z + 8, face: [RV.shore.x, RV.shore.z] }),
+  () => SV && ({ x: FV.V.x + 5, z: FV.V.z - 6, face: [FV.shore.x, FV.shore.z] }),
 ];
 let spotIdx = 0;
 function placeRig(s) { if (!s) return; const y = s.y ?? groundAt(s.x, s.z); rig.position.set(s.x, y, s.z); const yaw = (typeof s.yaw === 'number') ? s.yaw : Math.atan2(-(s.face[0] - s.x), -(s.face[1] - s.z)); rig.rotation.set(0, yaw, 0); if (s.banner && renderer.xr.isPresenting) showBanner(s.banner); }
@@ -1150,7 +1180,7 @@ renderer.setAnimationLoop(() => {
 
     // Seamless continuous zoom handoff: Local 3D <-> Unified World Map
     const nowMs = performance.now();
-    if (!fly && !worldFlight && !flyOn && nowMs > handoffCooldownUntil) {
+    if (!fly && !worldFlight && !flyOn && !pendingWorld && nowMs > handoffCooldownUntil) {
       if (activeWorld !== 'world' && camDist / unitsPerKmFor(activeWorld) > 32) {
         const dir = camera.position.clone().sub(controls.target).normalize();
         enterWorldMap({ focusBuild: activeWorld, distKm: 33.5, dir, instant: true });
@@ -1229,18 +1259,18 @@ const initSpot = _urlSpot || null;
 syncViewSelect('fowling');
 const initPalace = resolvePalaceSpot(initSpot);
 if (initSpot === 'ksiaz') { focusMapOnlyBuild(worldMap.getBuild('ksiaz'), { instant: true }); status(''); }
-else if (REMOVED_DC_SPOTS.has(initSpot)) { document.body.classList.add('pbr-capital'); realismEnv.activate('noon', PBR_CAPITAL_OPTS.fowling); setMagdeburgLight('noon'); status(''); }
+else if (REMOVED_DC_SPOTS.has(initSpot)) { await requestWorld('fowling'); document.body.classList.add('pbr-capital'); realismEnv.activate('noon', PBR_CAPITAL_OPTS.fowling); setMagdeburgLight('noon'); }
 else if (initSpot === 'franconia' || initSpot === 'franken') { focusMapOnlyBuild(worldMap.getBuild('franconia'), { instant: true }); status(''); }
-else if (initSpot === 'world' || initSpot === 'map') { switchWorld('world', { instant: true, keepUrl: initSpot === 'world' }); status(''); }
-else if (initSpot === 'danubia') { switchWorld('danubia', { instant: true, keepUrl: true }); status(''); }
-else if (initSpot === 'nordia') { switchWorld('nordia', { instant: true, keepUrl: true }); status(''); }
-else if (initSpot === 'scandia' || initSpot === 'svinesund') { switchWorld('scandia', { instant: true, keepUrl: initSpot === 'scandia' }); status(''); }
-else if (initSpot === 'magdeburg' || initSpot === 'elbe') { switchWorld('magdeburg', { instant: true, keepUrl: initSpot === 'magdeburg' }); status(''); }
-else if (initSpot === 'rhenania' || initSpot === 'tristate' || initSpot === 'nl3') { switchWorld('tristate', { instant: true, keepUrl: initSpot === 'rhenania' }); status(''); } // ?spot=tristate and ?spot=nl3 are aliases -> URL bar becomes ?spot=rhenania
-else if (initSpot === 'venonis' || initSpot === 'albion') { switchWorld('albion', { instant: true, keepUrl: initSpot === 'albion' }); // ?spot=venonis is an alias -> URL bar becomes ?spot=albion
-  status(''); }
-else if (initPalace) { await switchWorld('palaces', { spot: initPalace, instant: true, keepUrl: true }); status(''); }
-else if (initSpot === 'vesta' || initSpot === 'vestals' || initSpot === 'house-of-the-vestals') { await switchWorld('roma', { instant: true, keepUrl: true }); await (roma && roma.group.userData.modelsReady); goTo(initSpot === 'house-of-the-vestals' ? 'roma:t-atrium-close' : 'roma:t-vesta-close'); status(''); } // ?spot=vesta -> Temple of Vesta & House of the Vestals close-up
-else if (isRomanWorld(resolveWorldTarget(initSpot))) { const target = resolveWorldTarget(initSpot); await switchWorld(target, { instant: true, keepUrl: initSpot === target }); status(''); }
-else { document.body.classList.add('pbr-capital'); realismEnv.activate('noon', PBR_CAPITAL_OPTS.fowling); setMagdeburgLight('noon'); }
+else if (initSpot === 'world' || initSpot === 'map') { await switchWorld('world', { instant: true, keepUrl: initSpot === 'world' }); status(''); }
+else if (initSpot === 'danubia') { await switchWorld('danubia', { instant: true, keepUrl: true }); }
+else if (initSpot === 'nordia') { await switchWorld('nordia', { instant: true, keepUrl: true }); }
+else if (initSpot === 'scandia' || initSpot === 'svinesund') { await switchWorld('scandia', { instant: true, keepUrl: initSpot === 'scandia' }); }
+else if (initSpot === 'magdeburg' || initSpot === 'elbe') { await switchWorld('magdeburg', { instant: true, keepUrl: initSpot === 'magdeburg' }); }
+else if (initSpot === 'rhenania' || initSpot === 'tristate' || initSpot === 'nl3') { await switchWorld('tristate', { instant: true, keepUrl: initSpot === 'rhenania' }); } // ?spot=tristate and ?spot=nl3 are aliases -> URL bar becomes ?spot=rhenania
+else if (initSpot === 'venonis' || initSpot === 'albion') { await switchWorld('albion', { instant: true, keepUrl: initSpot === 'albion' }); // ?spot=venonis is an alias -> URL bar becomes ?spot=albion
+}
+else if (initPalace) { await switchWorld('palaces', { spot: initPalace, instant: true, keepUrl: true }); }
+else if (initSpot === 'vesta' || initSpot === 'vestals' || initSpot === 'house-of-the-vestals') { if (await switchWorld('roma', { instant: true, keepUrl: true })) { await roma.group.userData.modelsReady; goTo(initSpot === 'house-of-the-vestals' ? 'roma:t-atrium-close' : 'roma:t-vesta-close'); } } // ?spot=vesta -> Temple of Vesta & House of the Vestals close-up
+else if (isRomanWorld(resolveWorldTarget(initSpot))) { const target = resolveWorldTarget(initSpot); await switchWorld(target, { instant: true, keepUrl: initSpot === target }); }
+else { await requestWorld('fowling'); document.body.classList.add('pbr-capital'); realismEnv.activate('noon', PBR_CAPITAL_OPTS.fowling); setMagdeburgLight('noon'); }
 window.__fp = { goTo, goToPalace, setNight, setFly, switchWorld, flyBetweenWorlds, enterWorldMap, focusWorldRegion, zoomBy, worldMap, activeWorld: () => activeWorld, romanWorlds: () => Object.fromEntries(Object.entries(romanWorlds()).map(([k, w]) => [k, !!w])), isFlying: () => flyOn, camPos: () => camera.position.toArray(), rigPos: () => rig.position.toArray(), palaceSpots: () => PALACE_SPOTS.map(s => s.id), setLightMode: setMagdeburgLight, lightMode: () => realismEnv.getMode(), ready: true, sceneRef: () => scene, camRef: () => camera, perf: () => ({ calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }), albionTrains: () => albion && albion.group.userData.trains ? albion.group.userData.trains.map(t => t.children.map(c => c.position.toArray().map(Math.round))) : null };

@@ -583,26 +583,22 @@ export function installRealisticFootprints({ THREE, cityPlanGroup, planStrokes, 
   const groups = {};
   for (const g of cityPlanGroup.children) if (g.userData && g.userData.buildId) groups[g.userData.buildId] = g;
   const strokeSet = new Set(planStrokes || []);
-  const jobs = [];
+  const jobs = []; // painted one at a time so the map stays responsive; each flat plan shows until its painted one is ready
 
-  const prep = (id) => {
-    const g = groups[id];
-    if (!g) return null;
-    for (const ch of g.children) ch.visible = false; // old flat plan kept in the scene, just hidden
-    return g;
-  };
+  const prep = (id) => groups[id] || null;
+  const hidePlan = (g) => { for (const ch of g.children) ch.visible = false; }; // old flat plan kept in the scene, just hidden
 
   // Danubia: painted from its own master-plan geo (districts, water, avenues, landmarks), 16 x 16 km diamond.
   const dg = prep('danubia');
   if (dg) {
-    jobs.push(fetch('danubia-geo.json?v=danubia1').then((r) => (r.ok ? r.json() : null)).catch(() => null)
-      .then((geo) => addFootprintMesh(THREE, dg, paintDanubia(geo))));
+    jobs.push(() => fetch('danubia-geo.json?v=danubia1').then((r) => (r.ok ? r.json() : null)).catch(() => null)
+      .then((geo) => { const art = paintDanubia(geo); hidePlan(dg); addFootprintMesh(THREE, dg, art); }));
   }
 
   const generic = (id, kind, opt) => {
     const g = prep(id);
     if (!g) return;
-    addFootprintMesh(THREE, g, paintGenericCity(kind, opt));
+    jobs.push(() => { const art = paintGenericCity(kind, opt); hidePlan(g); addFootprintMesh(THREE, g, art); });
   };
 
   const nd = (plans && plans.nordia) || null;
@@ -653,6 +649,11 @@ export function installRealisticFootprints({ THREE, cityPlanGroup, planStrokes, 
   });
   // Franconia: German-EU administrative capital, 16-pointed radial star (~14 km across), Unterfranken
   const fg = prep('franconia');
-  if (fg) addFootprintMesh(THREE, fg, paintFranconia());
-  return Promise.all(jobs);
+  if (fg) jobs.push(() => { const art = paintFranconia(); hidePlan(fg); addFootprintMesh(THREE, fg, art); });
+  return (async () => {
+    for (const job of jobs) {
+      await new Promise((r) => setTimeout(r, 120));
+      try { await job(); } catch (err) { console.warn('City footprint failed', err); }
+    }
+  })();
 }

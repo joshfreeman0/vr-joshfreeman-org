@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { createPbrLibrary, enablePbrShadows, createOrganicBroadleafGeometry, createTreeMaterials } from './pbr-realism.js?v=real1';
-import { makeVrPortal } from './danubia.js?v=danubia3';
+import { createPbrLibrary, enablePbrShadows, createOrganicBroadleafGeometry, createTreeMaterials } from './pbr-realism.js?v=lazy1';
+import { makeVrPortal } from './danubia.js?v=lazy1';
 
 function faceTo(x, z, tx, tz) {
   return Math.atan2(tx - x, tz - z);

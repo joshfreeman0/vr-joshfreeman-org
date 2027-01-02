@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { createPbrLibrary, enablePbrShadows, createOrganicConiferGeometry, createOrganicBroadleafGeometry, createTreeMaterials } from './pbr-realism.js?v=real1';
+import { createPbrLibrary, enablePbrShadows, createOrganicConiferGeometry, createOrganicBroadleafGeometry, createTreeMaterials } from './pbr-realism.js?v=lazy1';
 import { loadDanubiaRealGround, makeRealGroundMaterial, buildRealTerrainMesh, blendSatelliteInto, RG_CENTRE_ELEV, RG_UNITS_PER_M } from './danubia-real-ground.js?v=rg1';
-import { GeoBatch, BuildingBatch, trs, hipRoofGeo, gableRoofGeo, surfaceMaterial, facadeMaterial, roofMaterial, blobShadows, LIGHT_DETAIL, placeTreesLOD, placePhotoTrees, addMacroVariation, surfaceTexture } from './realism-round2.js?v=realpub2';
+import { GeoBatch, BuildingBatch, trs, hipRoofGeo, gableRoofGeo, surfaceMaterial, facadeMaterial, roofMaterial, blobShadows, LIGHT_DETAIL, placeTreesLOD, placePhotoTrees, addMacroVariation, surfaceTexture } from './realism-round2.js?v=lazy1';
 
 const S = 120; // 1 km = 120 Three.js units (16 × 16 km diamond half-diagonal ~1358 units)
 const toX = (kx) => kx * S;
@@ -668,9 +668,9 @@ export async function buildDanubia(waterMat, renderer) {
   const mDiamond = new THREE.MeshStandardMaterial({ map: pbr.grassTerrainTex, normalMap: pbr.grassTerrainNrm, normalScale: new THREE.Vector2(0.45, 0.45), color: 0xa2ae8e, roughness: 0.92 });
   const mPlinth = pbr.cream;
   const mCapitol = pbr.marble;
-  const mMall = pbr.grass;
+  const mPark = pbr.grass.clone(); // own copy: the satellite blend below must not reach other worlds' lawns
+  const mMall = mPark;
   const mWetland = new THREE.MeshStandardMaterial({ map: pbr.grassTerrainTex, color: 0x5c7c68, roughness: 0.88 });
-  const mPark = pbr.grass;
   const mWard = surfaceMaterial('street', { tile: 3.2, macro: 0.12, macroScale: 0.008, color: 0xcfc8ba });
   const mRoad = pbr.cobble;
   const mRail = pbr.wroughtIron;
@@ -1071,7 +1071,7 @@ export async function buildDanubia(waterMat, renderer) {
         // (a solid mansard here covered the courtyard, so the roof stays flat: slate deck, lawn courtyard, pavilion)
         const deck = flatPoly(f.pts, y + h + 0.06, mSlateMansard);
         group.add(deck);
-        const court = flatPoly(shrink(0.46), y + h + 0.12, pbr.grass);
+        const court = flatPoly(shrink(0.46), y + h + 0.12, mPark);
         group.add(court);
         const courtRim = ribbonLine([...shrink(0.47), shrink(0.47)[0]], 2.2, y + h + 0.5, mMarble);
         group.add(courtRim);

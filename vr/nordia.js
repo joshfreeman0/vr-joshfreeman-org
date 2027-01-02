@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { createPbrLibrary, enablePbrShadows, createOrganicConiferGeometry, createTreeMaterials, buildClassicalTownBlock } from './pbr-realism.js?v=real1';
-import { makeVrPortal } from './danubia.js?v=danubia3';
-import { buildOuterLand } from './realism-round2.js?v=realpub2';
+import { createPbrLibrary, enablePbrShadows, createOrganicConiferGeometry, createTreeMaterials, buildClassicalTownBlock } from './pbr-realism.js?v=lazy1';
+import { makeVrPortal } from './danubia.js?v=lazy1';
+import { buildOuterLand } from './realism-round2.js?v=lazy1';
 
 // ============================================================================
 // NORDIA — Nordic Federal Capital at the ØRESUND CHOKEPOINT (relocated Dec 21, 2026)

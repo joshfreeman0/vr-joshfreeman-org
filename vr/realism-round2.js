@@ -13,12 +13,13 @@ export const IS_PHONE = (typeof innerWidth !== 'undefined') && Math.min(innerWid
 export const IS_QUEST = typeof navigator !== 'undefined' && /OculusBrowser|Quest/i.test(navigator.userAgent || '');
 export const LIGHT_DETAIL = IS_PHONE || IS_QUEST;
 
-const _h2Cache = new Map(); // publish speed fix: same value, computed once for whole-number inputs
+const _h2Tables = []; // one 128 x 128 table per seed: same values as the formula below, computed once
 function h2(x, y, s = 1) {
-  if (Number.isInteger(x) && Number.isInteger(y) && Number.isInteger(s) && x >= 0 && x < 4096 && y >= 0 && y < 4096 && s >= 0 && s < 256) {
-    const k = ((s * 4096 + x) * 4096) + y;
-    let v = _h2Cache.get(k);
-    if (v === undefined) { const n = Math.sin(x * 127.1 + y * 311.7 + s * 74.7) * 43758.5453123; v = n - Math.floor(n); _h2Cache.set(k, v); }
+  if (x >= 0 && x < 128 && y >= 0 && y < 128 && s >= 0 && s < 256 && (x | 0) === x && (y | 0) === y && (s | 0) === s) {
+    const t = _h2Tables[s] || (_h2Tables[s] = new Float64Array(16384).fill(-1));
+    const k = (x << 7) | y;
+    let v = t[k];
+    if (v < 0) { const n = Math.sin(x * 127.1 + y * 311.7 + s * 74.7) * 43758.5453123; v = t[k] = n - Math.floor(n); }
     return v;
   }
   let n = Math.sin(x * 127.1 + y * 311.7 + s * 74.7) * 43758.5453123; return n - Math.floor(n);

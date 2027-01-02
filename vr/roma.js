@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from './lib/addons/loaders/GLTFLoader.js';
-import { makeVrPortal } from './danubia.js?v=danubia3';
+import { makeVrPortal } from './danubia.js?v=lazy1';
 
 // Open-license model loader (CC BY 4.0 assets by vinish.dev, self-hosted in ./models/).
 const gltfLoader = new GLTFLoader();

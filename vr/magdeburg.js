@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { makeVrPortal } from './danubia.js?v=danubia4';
-import { placePhotoTrees, buildTownhouseRows, applySatelliteGround, blobShadows, surfaceMaterial, LIGHT_DETAIL, buildOuterLand } from './realism-round2.js?v=realpub2b';
-import { createPbrLibrary, createOrganicBroadleafGeometry, createTreeMaterials, createRealisticWaterMaterial } from './pbr-realism.js?v=real1';
+import { makeVrPortal } from './danubia.js?v=lazy1';
+import { placePhotoTrees, buildTownhouseRows, applySatelliteGround, blobShadows, surfaceMaterial, LIGHT_DETAIL, buildOuterLand } from './realism-round2.js?v=lazy1';
+import { createPbrLibrary, createOrganicBroadleafGeometry, createTreeMaterials, createRealisticWaterMaterial } from './pbr-realism.js?v=lazy1';
 
 // ============================================================================
 // MAGDEBURG — NORTH-CENTRAL EUROPEAN / GERMAN IMPERIAL ADMINISTRATIVE CAPITAL

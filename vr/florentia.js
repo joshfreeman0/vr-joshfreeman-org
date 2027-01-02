@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { makeVrPortal } from './danubia.js?v=danubia4';
+import { makeVrPortal } from './danubia.js?v=lazy1';
 
 // ============================================================================
 // FLORENTIA · FLORENCE (43.7696° N, 11.2558° E)
